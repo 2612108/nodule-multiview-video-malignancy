@@ -1,0 +1,98 @@
+# Bài 6 – Study protocol v1 (target: Translational Lung Cancer Research)
+Version 1, 26/11/2026. Frozen before any analysis beyond the go/no-go test (results/gonogo.json, 24/11/2026).
+Reporting: TRIPOD+AI (prediction model development and external validation). Language: US English.
+
+Working title: "Viewing a lung nodule from many angles: rotating-plane video encoding for malignancy risk on screening CT, with external validation and reader-feature interpretability"
+
+## 1. Clinical background and question
+- Radiologists judge a nodule by scrolling through it and by looking in more than one plane. Margins, spiculation and lobulation are easier to see in some planes than in others.
+- Most deep learning models either read the axial stack or a 3D cube. They do not say which views carry the risk signal.
+- Question: when a nodule is shown to a frozen, general-purpose video model as short "rotating-plane" clips from many viewing directions, (a) is the malignancy estimate as good as an in-house 3D CNN and better than the Brock model and nodule size on external screening CT, and (b) do the views that the model weights most match the features radiologists rate (spiculation, lobulation)?
+- Clinical value claimed only if supported: a risk score with a view-level explanation that a radiologist can check, at no loss of discrimination.
+
+## 2. What is already fixed (go/no-go, 24/11/2026, LUNA25 CV, not for the paper's main claims)
+- Encoder VideoMAE-base (Kinetics-400, frozen), 13 rotation axes, 16 planes per clip, 48 mm field of view, 224 px, HU [-1000, 400].
+- Logistic probe, C = 0.1, participant-level 5-fold CV: mean single axis AUC 0.817, best axis 0.832, three orthogonal axes pooled 0.839, 13 axes pooled 0.860. Reference 3D CNN CV AUC 0.871.
+- Go criterion was met (pooled minus mean axis >= 0.01). The best-axis value was chosen on all data and is optimistic; it is not reported as a result.
+
+## 3. Data
+### 3.1 Development: LUNA25 public training set
+- 6,163 nodules, 555 malignant, 2,120 participants. 64^3 blocks at 1 mm, raw HU (cached array, same preprocessing for all models).
+- Participant-level 5-fold split: seed 42, participants shuffled, fold = rank mod 5 (identical to the split used for the in-house CNN and FMCIB probes). All tuning (probe C, view-weighting hyperparameters) is nested inside the training folds.
+### 3.2 External test: NLST nodules with expert annotations (public, IDC/TCIA + CDAS)
+- 4,519 annotated lesions; 3,468 with a usable label (1,301 malignant). Sources: LIDC-style multi-reader NLST annotations, NLSTSeg, Sybil boxes.
+- Primary external set: participants NOT in LUNA25 ("independent"): 2,617 nodules, 745 malignant, 648 participants.
+- Secondary sets: LIDC-style protocol only (1,938 nodules, 66 malignant, 356 participants); all labeled nodules (3,468).
+- No NLST data are used for training, tuning or view selection. Fold models (5) are averaged for NLST scoring.
+### 3.3 Interpretability set: LIDC-IDRI
+- 2,651 nodule clusters at 1 mm, 64^3, with up to four readers' ratings (median spiculation, lobulation, margin, texture, malignancy) and reader masks.
+- CIRDataset spike annotations (spiculation/lobulation spike points on LIDC and LUNGx) if the data can be obtained under its license; otherwise the reader ratings only.
+- LIDC is used only for interpretability (no training of the risk model).
+### 3.4 Ethics
+- All data are public and de-identified. Use follows each data license and the NLST CDAS data-use agreement. No new consent; institutional review exemption wording to be confirmed with the advisor. Declaration of Helsinki (as revised in 2013).
+
+## 4. Index models (view settings), all with the same frozen encoder and probe family
+- V1 axial-only clip: 16 consecutive axial planes through the nodule (the classic "scroll" view).
+- V2 three orthogonal rotation axes, pooled.
+- V3 13 rotation axes, mean-pooled (the go/no-go design).
+- V4 learned per-nodule view weighting: attention over the 13 axis features (small attention head, trained in the CV training folds, entropy-regularized); reports one weight vector per nodule. Variant V4-top1/top3: hard selection of the 1 or 3 highest-weighted axes (Gumbel top-k during training).
+- Encoder: VideoMAE-base primary. Optional sensitivity: VideoMAE v2 (ViT-B) and V-JEPA 2 (ViT-L), frozen, fp16, only if inference fits 12 GB at batch >= 2; otherwise dropped and stated.
+- Primary model: V4 (prespecified). V3 is the fixed-view comparator.
+
+## 5. Comparators
+- In-house 3D CNN trained on LUNA25 with the same folds (fold-averaged on NLST). Described in neutral terms in the manuscript.
+- FMCIB foundation model features + logistic probe (same folds).
+- Brock (PanCan) full model with spiculation: NLST participants' age, sex, emphysema, nodule count, upper lobe, attenuation, spiculation and diameter from the NLST radiologist record; family history not available (set to 0). Available only for nodules linked to the NLST record (955 linked). Analyses with Brock are restricted to linked nodules.
+- Nodule diameter: (a) automatic, from the segmentation used for all models; (b) annotation diameter only as a sensitivity analysis, because Sybil boxes inflate it.
+
+## 6. Hypotheses and endpoints (prespecified)
+- H1 (primary, non-inferiority): on the independent NLST set, AUC(V4) - AUC(3D CNN) > -0.03 (lower bound of the paired 95% CI).
+- H2 (superiority over clinical model): on Brock-linked NLST nodules, AUC(V4) > AUC(Brock).
+- H3 (views matter): AUC(V4) - AUC(V1 axial-only) > 0 on the independent NLST set.
+- H4 (interpretability): on LIDC, the per-nodule view-weight concentration (1 - normalized entropy) and the weight given to oblique axes increase with median reader spiculation and lobulation ratings (Spearman rho > 0, P < 0.05); with CIRDataset, the top-weighted plane intersects more spike points than a random plane of the same nodule (paired Wilcoxon).
+- Holm correction across H1–H4 (four tests). Secondary analyses are reported with 95% CIs and labeled exploratory.
+- Secondary endpoints: calibration (intercept, slope, calibration plot after logistic recalibration on development data only), decision curve analysis (net benefit, threshold 1–20%), sensitivity/specificity at the Brock 10% threshold-equivalent operating point, subgroups by size (<6, 6–<8, 8–<15, >=15 mm) and attenuation (solid, part-solid, nonsolid), view-budget curve (AUC vs number of axes 1, 3, 7, 13), rotation test-retest (SD of the score under random 3D rotation of the cube, 10 rotations).
+
+## 7. Statistics
+- Unit of analysis: nodule; resampling unit: participant (patient-level bootstrap, 2,000 replicates) for all CIs and paired differences.
+- Paired AUC differences by participant-level bootstrap; DeLong as a sensitivity check (ignores clustering).
+- Two-sided tests except the non-inferiority bound in H1 (one-sided 2.5% = two-sided 95% CI lower bound).
+- P format per TLCR: P<0.001; three decimals 0.001–<0.01; two decimals >=0.01.
+- No threshold or hyperparameter is chosen on NLST or LIDC.
+
+## 8. Sample size and power (informative)
+- Independent NLST: 745 malignant / 1,872 benign nodules. With CNN AUC ~0.93 and between-model correlation ~0.7, the half-width of a paired AUC difference CI is about 0.015, enough for the 0.03 non-inferiority margin.
+- Brock-linked subset (955 nodules) gives wider intervals; H2 is powered for differences >= 0.04.
+
+## 9. Missing data and exclusions
+- NLST lesions without label (-1) excluded (1,051). Nodules whose 64^3 block is incomplete at the scan edge are kept with zero padding (same as all comparators).
+- Brock missing variables: complete-case on linked nodules; count of excluded nodules reported.
+
+## 10. Bias and leakage controls
+- Same folds, same blocks and same HU window for every model. NLST participants overlapping LUNA25 are excluded from the primary analysis.
+- View weights are learned only in development folds. LIDC ratings never enter training.
+- All numbers in the manuscript are generated from results JSON by script (no hand-typed values).
+
+## 11. GPU plan (one RTX 3060 12 GB, one job at a time; after bài 5 jobs finish)
+| Job | Content | Estimated time |
+|---|---|---|
+| J1 | LUNA25 13-axis VideoMAE-base features (cached; already done) | 0 (53 min done) |
+| J2 | LUNA25 axial-only clip features (V1) | ~5 min |
+| J3 | NLST 3,468 nodules: 13 axes + axial features | ~35 min |
+| J4 | LIDC 2,651 nodules: 13 axes + axial features | ~25 min |
+| J5 | Probes and V4 attention head (CPU/GPU light) | ~30 min |
+| J6 | Rotation test-retest (10 random rotations x NLST independent subset of 648 participants, 13 axes) | ~4–5 h (subsample 1,000 nodules) |
+| J7 | Optional VideoMAE v2 / V-JEPA 2 features (LUNA25 + NLST) | ~2–6 h each if they fit |
+| J8 | CNN and FMCIB NLST scores (already exist; re-read only) | 0 |
+Total core GPU time about 7 h; with optional encoders about 15–20 h.
+
+## 12. Deliverables
+- results/*.json for every analysis; figure and table scripts read only JSON.
+- Figures (<= 6): study flowchart; clip construction diagram; ROC (NLST independent) V1/V3/V4/CNN/FMCIB/size; Brock comparison + decision curve; view-weight maps with LIDC/CIRDataset examples; view-budget curve.
+- Supplement: TRIPOD+AI checklist with page/line numbers, encoder details, subgroup tables, sensitivity analyses.
+
+## 13. Open decisions for the user/advisor
+- Confirm TRIPOD+AI is acceptable to TLCR (journal lists TRIPOD and STARD; email editor@tlcr.org if unsure).
+- CIRDataset: download and license check (needed for the spike-hit test; otherwise H4 uses reader ratings only).
+- Ethics statement wording for public data (exempt vs not required) and NLST CDAS agreement coverage.
+- Whether to include V-JEPA 2 (large; adds 6+ GPU hours).
