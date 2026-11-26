@@ -15,3 +15,5 @@ journal/*.pdf
 journal/*_guidelines.txt
 journal/medphys_guide.txt
 results/views_example.png
+results/*per_nodule*.csv
+results/*_TEST*

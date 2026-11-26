@@ -1,0 +1,18 @@
+{
+ "vjepa2": {
+  "repo": "facebook/vjepa2-vitl-fpc64-256",
+  "weight_GB_on_hub": 6.43,
+  "needs_remote_code": false,
+  "est_fp16_inference_GB": 5.2,
+  "fits_12GB": true,
+  "library": "transformers"
+ },
+ "videomaev2": {
+  "repo": "OpenGVLab/VideoMAEv2-Base",
+  "weight_GB_on_hub": 0.34,
+  "needs_remote_code": true,
+  "est_fp16_inference_GB": 2.2,
+  "fits_12GB": true,
+  "library": null
+ }
+}
