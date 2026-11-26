@@ -1,0 +1,64 @@
+Loading weights:   0%|          | 0/184 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 54/184 [00:00<00:00, 503.91it/s]Loading weights:  97%|█████████▋| 179/184 [00:00<00:00, 930.08it/s]Loading weights: 100%|██████████| 184/184 [00:00<00:00, 884.21it/s]
+[transformers] [1mVideoMAEModel LOAD REPORT[0m from: MCG-NJU/videomae-base
+Key                                                                  | Status     |  | 
+---------------------------------------------------------------------+------------+--+-
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.bias             | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.key.weight   | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.bias   | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.bias   | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.weight | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.weight    | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.output.dense.weight              | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.weight          | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.output.dense.bias                | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.weight | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.weight           | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.weight        | UNEXPECTED |  | 
+decoder.head.bias                                                    | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.bias            | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.bias          | UNEXPECTED |  | 
+decoder.norm.weight                                                  | UNEXPECTED |  | 
+decoder.head.weight                                                  | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.bias      | UNEXPECTED |  | 
+decoder.norm.bias                                                    | UNEXPECTED |  | 
+encoder_to_decoder.weight                                            | UNEXPECTED |  | 
+mask_token                                                           | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+axis 0 done 4.5 min
+axis 1 done 8.6 min
+axis 2 done 12.6 min
+axis 3 done 16.7 min
+axis 4 done 20.8 min
+axis 5 done 24.9 min
+axis 6 done 28.9 min
+axis 7 done 33.0 min
+axis 8 done 37.1 min
+axis 9 done 41.2 min
+axis 10 done 45.2 min
+axis 11 done 49.3 min
+axis 12 done 53.4 min
+{
+ "auc_per_axis": [
+  0.806362210998445,
+  0.8204145300792948,
+  0.8307382632275643,
+  0.8164269833314056,
+  0.8101968230712882,
+  0.8203949313079127,
+  0.8319794116513092,
+  0.8224582642556966,
+  0.8100140083021681,
+  0.8146618087416946,
+  0.8061385922298904,
+  0.8136776933852541,
+  0.821019842952796
+ ],
+ "mean_axis": 0.8172679510411321,
+ "oracle_axis": 0.8319794116513092,
+ "pooled_13": 0.8595144002775957,
+ "orthogonal_3_pooled": 0.8385586549459589,
+ "ref_cnn_luna25_cv": 0.871,
+ "go": true
+}

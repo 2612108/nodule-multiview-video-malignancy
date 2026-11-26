@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+weights/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.nii*
+*.dcm
+pylib/
+venv*/
+.env
+journal/*.pdf
+journal/*_guidelines.txt
+journal/medphys_guide.txt
+results/views_example.png
