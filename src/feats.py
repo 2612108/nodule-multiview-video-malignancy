@@ -48,7 +48,7 @@ def source(name):
     if name == "nlst":
         X = np.load("/home/smart/paper_fm/feats/nlst_raw64.npy", mmap_mode="r"); return len(X), lambda i, j: np.asarray(X[i:j], np.float32)
     if name == "lidc":
-        I = pd.read_csv(f"{LIDC1}/index.csv"); I.to_csv(f"{C}/lidc_index.csv", index=False)
+        I = pd.read_csv("/media/smart/USB_SSD/cf/lat_lidc_meta.csv", dtype={"nid": str}); I.to_csv(f"{C}/lidc_index.csv", index=False)  # clean 2,651-row index (lidc1mm/index.csv has stray rows); same order as bài-5 latents
         return len(I), lambda i, j: np.stack([np.load(f"{LIDC1}/{n}.npz")["ct"].transpose(2, 0, 1) for n in I.nid.values[i:j]]).astype(np.float32)  # (z, y, x) as encode_v2.py
     if name == "cir":
         X = np.load(f"{C}/cir_blocks.npy", mmap_mode="r"); return len(X), lambda i, j: np.asarray(X[i:j], np.float32)

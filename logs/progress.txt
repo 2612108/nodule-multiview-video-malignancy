@@ -1,2 +1,12 @@
 2026-11-24 19:57:44 gonogo start
 2026-11-24 20:53:13 gonogo exit 0
+2026-11-26 19:14:21 run_queue start
+2026-11-26 19:14:21 feats_luna25_axial start
+2026-11-26 19:17:34 feats luna25 videomae-base done (6163 blocks, 1 views)
+2026-11-26 19:17:35 feats_luna25_axial exit 0
+2026-11-26 19:17:35 feats_nlst start
+2026-11-26 19:37:25 feats nlst videomae-base done (4519 blocks, 14 views)
+2026-11-26 19:37:26 feats_nlst exit 0
+2026-11-26 19:37:26 feats_lidc start
+2026-11-26 19:37:41 feats_lidc exit 1
+2026-11-26 19:37:41 run_queue STOPPED at feats_lidc
