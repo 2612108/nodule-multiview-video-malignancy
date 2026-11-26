@@ -96,3 +96,9 @@ Total core GPU time about 7 h; with optional encoders about 15–20 h.
 - CIRDataset: download and license check (needed for the spike-hit test; otherwise H4 uses reader ratings only).
 - Ethics statement wording for public data (exempt vs not required) and NLST CDAS agreement coverage.
 - Whether to include V-JEPA 2 (large; adds 6+ GPU hours).
+
+## Amendment A1 (26/11/2026, user/advisor decisions)
+- Reporting guideline: STARD 2015 (named by TLCR; user choice). Checklist with page/line numbers as supplementary file; Introduction sentence "We present this article in accordance with the STARD reporting checklist."; footnote "The authors have completed the STARD reporting checklist." TRIPOD+AI items on model development are still reported in Methods where relevant.
+- CIRDataset (Choi, Dahiya, Nadeem, MICCAI 2022; Zenodo 10.5281/zenodo.6762573) is open access under CC BY 4.0: no access request needed; cite the dataset and the method paper (Choi et al., Comput Methods Programs Biomed 2021;200:105839). Downloaded to /media/smart/USB_SSD/paper6/cirdataset_dl (LCSR nrrd + npy patches). H4 spike-hit test is therefore in scope.
+- Video encoders: VideoMAE-base (primary, as in go/no-go) plus VideoMAE v2 and V-JEPA 2 as secondary encoders (user: time is not a constraint). Encoder comparison is secondary and Holm-adjusted separately.
+- Funding: none. Ethics: one standard sentence (public de-identified data; IRB and consent not required) + TLCR Ethical statements A/B wording.

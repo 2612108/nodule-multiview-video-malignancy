@@ -7,7 +7,7 @@ Indexing (site): SCIE, Scopus, PubMed/PMC, DOAJ. IF 3.4 (2025). JCR quartile NOT
 - [ ] No fixed word limit; concise. State main-text word count at submission.
 - [ ] Abstract 200-450 words, structured: Background / Methods / Results / Conclusions; no citations/undefined abbreviations; dataset identifiers (repository + DOI) at end of abstract.
 - [ ] Keywords 3-5.
-- [ ] Introduction subheadings: Background; Rationale and knowledge gap; Objective. Ends: "We present this article in accordance with the TRIPOD+AI reporting checklist (available at ...)." (TRIPOD or STARD named by journal; confirm TRIPOD+AI acceptable - editor@tlcr.org if unsure.)
+- [ ] Introduction subheadings: Background; Rationale and knowledge gap; Objective. Ends: "We present this article in accordance with the STARD reporting checklist (available at ...)." (STARD chosen 26/11/2026 by user/advisor.)
 - [ ] Methods (ethics statement here too), Results (no interpretation), Discussion (key findings; strengths and limitations; comparison with similar research; explanation; implications), Conclusions (one paragraph).
 - [ ] Figures/tables: no limit, <=10 figures recommended.
 
@@ -16,7 +16,7 @@ Indexing (site): SCIE, Scopus, PubMed/PMC, DOAJ. IF 3.4 (2025). JCR quartile NOT
 - Authors: Quang-Tuyen Lai first; Thanh-Nghia Nguyen corresponding (per standing rule).
 
 ## Footnote / statements
-- [ ] Reporting checklist: "The authors have completed the TRIPOD+AI reporting checklist." + checklist as supplementary file with page/line numbers.
+- [ ] Reporting checklist: "The authors have completed the STARD reporting checklist." + checklist as supplementary file with page/line numbers.
 - [ ] Contributions (I)-(VII) format; VI and VII = All authors.
 - [ ] Ethical statement A (accountability sentence, verbatim).
 - [ ] Ethical statement B: public de-identified data (LIDC-IDRI, LUNA25, NLST via TCIA/CDAS); Declaration of Helsinki (as revised in 2013); IRB/consent position - wording to fix (public data, exempt/waived). NLST use under CDAS data agreement - verify our agreement covers this.
