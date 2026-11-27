@@ -1,0 +1,73 @@
+{
+ "luna25": {
+  "n": 6163,
+  "n_malig": 555,
+  "n_pt": 2120,
+  "prevalence": 0.09005354535128995,
+  "fold_sizes": [
+   1228,
+   1215,
+   1221,
+   1273,
+   1226
+  ]
+ },
+ "nlst_columns": [
+  "aid",
+  "PatientID",
+  "StudyInstanceUID",
+  "series",
+  "source",
+  "label",
+  "x",
+  "y",
+  "z",
+  "diam_mm",
+  "n_obj",
+  "inside",
+  "sz",
+  "sy",
+  "in_luna25"
+ ],
+ "nlst_all_lesions": 4519,
+ "nlst_labelled": 3468,
+ "nlst_unlabelled": 1051,
+ "nlst_independent": {
+  "n": 2617,
+  "n_malig": 745,
+  "n_pt": 648,
+  "sources": {
+   "lidc_annot_nlst501": {
+    "n": 1938,
+    "n_malig": 66
+   },
+   "nlst_sybil": {
+    "n": 372,
+    "n_malig": 372
+   },
+   "nlstseg": {
+    "n": 307,
+    "n_malig": 307
+   }
+  },
+  "diam_q": [
+   4.510473905203088,
+   5.737184516148505,
+   11.98406022206264
+  ],
+  "diam_q_malig": [
+   13.857861231056685,
+   24.609375,
+   33.70328426361084
+  ],
+  "diam_q_benign": [
+   4.231877037236734,
+   4.944155737881651,
+   6.089687803495641
+  ]
+ },
+ "lidc": {
+  "n": 2651,
+  "n_pt": 875
+ }
+}

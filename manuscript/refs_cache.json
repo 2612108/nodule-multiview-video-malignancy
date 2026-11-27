@@ -1,0 +1,1640 @@
+{
+ "10.21037/tlcr-22-319": {
+  "title": "Longitudinal prediction of lung nodule invasiveness by sequential modelling with common clinical computed tomography (CT) measurements: a prediction accuracy study",
+  "journal": "Translational Lung Cancer Research",
+  "short": "Transl Lung Cancer Res",
+  "year": 2022,
+  "volume": "11",
+  "issue": "5",
+  "page": "845-857",
+  "authors": [
+   [
+    "Tao",
+    "Guangyu"
+   ],
+   [
+    "Shi",
+    "Dejun"
+   ],
+   [
+    "Yu",
+    "Lingming"
+   ],
+   [
+    "Chen",
+    "Chunji"
+   ],
+   [
+    "Zhang",
+    "Zheng"
+   ],
+   [
+    "Park",
+    "Chang Min"
+   ],
+   [
+    "Szurowska",
+    "Edyta"
+   ],
+   [
+    "Chen",
+    "Yinan"
+   ],
+   [
+    "Wang",
+    "Rui"
+   ],
+   [
+    "Yu",
+    "Hong"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.21037/tlcr-23-235": {
+  "title": "Future lung cancer prediction using low-dose chest computed tomography",
+  "journal": "Translational Lung Cancer Research",
+  "short": "Transl Lung Cancer Res",
+  "year": 2023,
+  "volume": "12",
+  "issue": "7",
+  "page": "1652-1654",
+  "authors": [
+   [
+    "Ashraf",
+    "Imran"
+   ],
+   [
+    "Hur",
+    "Soojung"
+   ],
+   [
+    "Park",
+    "Yongwan"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.21037/tlcr-2026-1-0205": {
+  "title": "Development and validation of a dual-attention deep learning prediction model for noninvasive differentiation of pulmonary invasive mucinous adenocarcinoma from inflammatory pulmonary nodules",
+  "journal": "Translational Lung Cancer Research",
+  "short": "Transl Lung Cancer Res",
+  "year": 2026,
+  "volume": "15",
+  "issue": "6",
+  "page": "169-169",
+  "authors": [
+   [
+    "Xie",
+    "Jiading"
+   ],
+   [
+    "Wang",
+    "Shiqing"
+   ],
+   [
+    "Cheng",
+    "Junjie"
+   ],
+   [
+    "Wei",
+    "Qizheng"
+   ],
+   [
+    "Yang",
+    "Haitang"
+   ],
+   [
+    "Yao",
+    "Feng"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.21037/tlcr-2025-1083": {
+  "title": "A radiomics nomogram integrated with radiological features for preoperative prediction of lung nodule invasiveness: comparison with Lung-RADS",
+  "journal": "Translational Lung Cancer Research",
+  "short": "Transl Lung Cancer Res",
+  "year": 2026,
+  "volume": "15",
+  "issue": "3",
+  "page": "46-46",
+  "authors": [
+   [
+    "Miao",
+    "Siwei"
+   ],
+   [
+    "Han",
+    "Zhaojie"
+   ],
+   [
+    "Wang",
+    "Fei"
+   ],
+   [
+    "Liu",
+    "Shengwei"
+   ],
+   [
+    "Li",
+    "Ying"
+   ],
+   [
+    "Li",
+    "Kun"
+   ],
+   [
+    "Wang",
+    "Hongqian"
+   ],
+   [
+    "Gao",
+    "Shuaixiang"
+   ],
+   [
+    "Xiong",
+    "Xiaolin"
+   ],
+   [
+    "Luo",
+    "Hao"
+   ],
+   [
+    "Huang",
+    "Chencui"
+   ],
+   [
+    "Qiu",
+    "Yang"
+   ],
+   [
+    "Wang",
+    "Peng"
+   ],
+   [
+    "Wang",
+    "Haidong"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.21037/tlcr-2026-0344": {
+  "title": "A narrative review on CT-based evaluation and prediction of lung nodule growth: current status and future directions",
+  "journal": "Translational Lung Cancer Research",
+  "short": "Transl Lung Cancer Res",
+  "year": 2026,
+  "volume": "15",
+  "issue": "6",
+  "page": "184-184",
+  "authors": [
+   [
+    "Jiang",
+    "Qinling"
+   ],
+   [
+    "Jiang",
+    "Xin\u2019ang"
+   ],
+   [
+    "Wu",
+    "Xufan"
+   ],
+   [
+    "Lei",
+    "Yuyan"
+   ],
+   [
+    "Jia",
+    "Ningyang"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.21037/tlcr-2025-313": {
+  "title": "Artificial intelligence in medical education for pulmonary nodule management: a narrative review",
+  "journal": "Translational Lung Cancer Research",
+  "short": "Transl Lung Cancer Res",
+  "year": 2025,
+  "volume": "14",
+  "issue": "9",
+  "page": "4068-4077",
+  "authors": [
+   [
+    "Pan",
+    "Weixuan"
+   ],
+   [
+    "Li",
+    "Shuofeng"
+   ],
+   [
+    "Tian",
+    "Binhe"
+   ],
+   [
+    "Zheng",
+    "Yongchang"
+   ],
+   [
+    "Wang",
+    "Hanping"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.21037/tlcr-22-59": {
+  "title": "Prediction of future imagery of lung nodule as growth modeling with follow-up computed tomography scans using deep learning: a retrospective cohort study",
+  "journal": "Translational Lung Cancer Research",
+  "short": "Transl Lung Cancer Res",
+  "year": 2022,
+  "volume": "11",
+  "issue": "2",
+  "page": "250-262",
+  "authors": [
+   [
+    "Tao",
+    "Guangyu"
+   ],
+   [
+    "Zhu",
+    "Li"
+   ],
+   [
+    "Chen",
+    "Qunhui"
+   ],
+   [
+    "Yin",
+    "Lekang"
+   ],
+   [
+    "Li",
+    "Yamin"
+   ],
+   [
+    "Yang",
+    "Jiancheng"
+   ],
+   [
+    "Ni",
+    "Bingbing"
+   ],
+   [
+    "Zhang",
+    "Zheng"
+   ],
+   [
+    "Koo",
+    "Chi Wan"
+   ],
+   [
+    "Patil",
+    "Pradnya D."
+   ],
+   [
+    "Chen",
+    "Yinan"
+   ],
+   [
+    "Yu",
+    "Hong"
+   ],
+   [
+    "Xu",
+    "Yi"
+   ],
+   [
+    "Ye",
+    "Xiaodan"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.48550/arXiv.2203.12602": {
+  "error": "HTTP Error 404: Not Found"
+ },
+ "10.48550/arXiv.2506.09985": {
+  "error": "HTTP Error 404: Not Found"
+ },
+ "10.48550/arXiv.1705.06950": {
+  "error": "HTTP Error 404: Not Found"
+ },
+ "10.2307/2531595": {
+  "title": "Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach",
+  "journal": "Biometrics",
+  "short": "Biometrics",
+  "year": 1988,
+  "volume": "44",
+  "issue": "3",
+  "page": "837",
+  "authors": [
+   [
+    "DeLong",
+    "Elizabeth R."
+   ],
+   [
+    "DeLong",
+    "David M."
+   ],
+   [
+    "Clarke-Pearson",
+    "Daniel L."
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1177/0272989X06295361": {
+  "title": "Decision Curve Analysis: A Novel Method for Evaluating Prediction Models",
+  "journal": "Medical Decision Making",
+  "short": "Med Decis Making",
+  "year": 2006,
+  "volume": "26",
+  "issue": "6",
+  "page": "565-574",
+  "authors": [
+   [
+    "Vickers",
+    "Andrew J."
+   ],
+   [
+    "Elkin",
+    "Elena B."
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1186/s12916-019-1466-7": {
+  "title": "Calibration: the Achilles heel of predictive analytics",
+  "journal": "BMC Medicine",
+  "short": "BMC Med",
+  "year": 2019,
+  "volume": "17",
+  "issue": "1",
+  "page": "230",
+  "authors": [
+   [
+    null,
+    null
+   ],
+   [
+    "Van Calster",
+    "Ben"
+   ],
+   [
+    "McLernon",
+    "David J."
+   ],
+   [
+    "van Smeden",
+    "Maarten"
+   ],
+   [
+    "Wynants",
+    "Laure"
+   ],
+   [
+    "Steyerberg",
+    "Ewout W."
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1016/j.cmpb.2021.105839": {
+  "error": "HTTP Error 404: Not Found"
+ },
+ "10.5281/zenodo.6762573": {
+  "error": "HTTP Error 404: Not Found"
+ },
+ "10.1109/TMI.2016.2536809": {
+  "title": "Pulmonary Nodule Detection in CT Images: False Positive Reduction Using Multi-View Convolutional Networks",
+  "journal": "IEEE Transactions on Medical Imaging",
+  "short": "IEEE Trans. Med. Imaging",
+  "year": 2016,
+  "volume": "35",
+  "issue": "5",
+  "page": "1160-1169",
+  "authors": [
+   [
+    "Setio",
+    "Arnaud Arindra Adiyoso"
+   ],
+   [
+    "Ciompi",
+    "Francesco"
+   ],
+   [
+    "Litjens",
+    "Geert"
+   ],
+   [
+    "Gerke",
+    "Paul"
+   ],
+   [
+    "Jacobs",
+    "Colin"
+   ],
+   [
+    "van Riel",
+    "Sarah J."
+   ],
+   [
+    "Wille",
+    "Mathilde Marie Winkler"
+   ],
+   [
+    "Naqibullah",
+    "Matiullah"
+   ],
+   [
+    "Sanchez",
+    "Clara I."
+   ],
+   [
+    "van Ginneken",
+    "Bram"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1016/j.patcog.2016.05.029": {
+  "title": "Multi-crop Convolutional Neural Networks for lung nodule malignancy suspiciousness classification",
+  "journal": "Pattern Recognition",
+  "short": "Pattern Recognition",
+  "year": 2017,
+  "volume": "61",
+  "issue": null,
+  "page": "663-673",
+  "authors": [
+   [
+    "Shen",
+    "Wei"
+   ],
+   [
+    "Zhou",
+    "Mu"
+   ],
+   [
+    "Yang",
+    "Feng"
+   ],
+   [
+    "Yu",
+    "Dongdong"
+   ],
+   [
+    "Dong",
+    "Di"
+   ],
+   [
+    "Yang",
+    "Caiyun"
+   ],
+   [
+    "Zang",
+    "Yali"
+   ],
+   [
+    "Tian",
+    "Jie"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1001/archinte.1997.00440290031002": {
+  "title": "The Probability of Malignancy in Solitary Pulmonary Nodules",
+  "journal": "Archives of Internal Medicine",
+  "short": "Arch Intern Med",
+  "year": 1997,
+  "volume": "157",
+  "issue": "8",
+  "page": "849",
+  "authors": [
+   [
+    "Swensen",
+    "Stephen J."
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1136/thoraxjnl-2019-214104": {
+  "title": "External validation of a convolutional neural network artificial intelligence tool to predict malignancy in pulmonary nodules",
+  "journal": "Thorax",
+  "short": "Thorax",
+  "year": 2020,
+  "volume": "75",
+  "issue": "4",
+  "page": "306-312",
+  "authors": [
+   [
+    "Baldwin",
+    "David R"
+   ],
+   [
+    "Gustafson",
+    "Jennifer"
+   ],
+   [
+    "Pickup",
+    "Lyndsey"
+   ],
+   [
+    "Arteta",
+    "Carlos"
+   ],
+   [
+    "Novotny",
+    "Petr"
+   ],
+   [
+    "Declerck",
+    "Jerome"
+   ],
+   [
+    "Kadir",
+    "Timor"
+   ],
+   [
+    "Figueiras",
+    "Catarina"
+   ],
+   [
+    "Sterba",
+    "Albert"
+   ],
+   [
+    "Exell",
+    "Alan"
+   ],
+   [
+    "Potesil",
+    "Vaclav"
+   ],
+   [
+    "Holland",
+    "Paul"
+   ],
+   [
+    "Spence",
+    "Hazel"
+   ],
+   [
+    "Clubley",
+    "Alison"
+   ],
+   [
+    "O'Dowd",
+    "Emma"
+   ],
+   [
+    "Clark",
+    "Matthew"
+   ],
+   [
+    "Ashford-Turner",
+    "Victoria"
+   ],
+   [
+    "Callister",
+    "Matthew EJ"
+   ],
+   [
+    "Gleeson",
+    "Fergus V"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1164/rccm.201903-0505OC": {
+  "title": "Assessing the Accuracy of a Deep Learning Method to Risk Stratify Indeterminate Pulmonary Nodules",
+  "journal": "American Journal of Respiratory and Critical Care Medicine",
+  "short": "",
+  "year": 2020,
+  "volume": "202",
+  "issue": "2",
+  "page": "241-249",
+  "authors": [
+   [
+    "Massion",
+    "Pierre P."
+   ],
+   [
+    "Antic",
+    "Sanja"
+   ],
+   [
+    "Ather",
+    "Sarim"
+   ],
+   [
+    "Arteta",
+    "Carlos"
+   ],
+   [
+    "Brabec",
+    "Jan"
+   ],
+   [
+    "Chen",
+    "Heidi"
+   ],
+   [
+    "Declerck",
+    "Jerome"
+   ],
+   [
+    "Dufek",
+    "David"
+   ],
+   [
+    "Hickes",
+    "William"
+   ],
+   [
+    "Kadir",
+    "Timor"
+   ],
+   [
+    "Kunst",
+    "Jonas"
+   ],
+   [
+    "Landman",
+    "Bennett A."
+   ],
+   [
+    "Munden",
+    "Reginald F."
+   ],
+   [
+    "Novotny",
+    "Petr"
+   ],
+   [
+    "Peschl",
+    "Heiko"
+   ],
+   [
+    "Pickup",
+    "Lyndsey C."
+   ],
+   [
+    "Santos",
+    "Catarina"
+   ],
+   [
+    "Smith",
+    "Gary T."
+   ],
+   [
+    "Talwar",
+    "Ambika"
+   ],
+   [
+    "Gleeson",
+    "Fergus"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1136/thoraxjnl-2017-211372": {
+  "title": "Brock malignancy risk calculator for pulmonary nodules: validation outside a lung cancer screening population",
+  "journal": "Thorax",
+  "short": "Thorax",
+  "year": 2018,
+  "volume": "73",
+  "issue": "9",
+  "page": "857-863",
+  "authors": [
+   [
+    "Chung",
+    "Kaman"
+   ],
+   [
+    "Mets",
+    "Onno M"
+   ],
+   [
+    "Gerke",
+    "Paul K"
+   ],
+   [
+    "Jacobs",
+    "Colin"
+   ],
+   [
+    "den Harder",
+    "Annemarie M"
+   ],
+   [
+    "Scholten",
+    "Ernst T"
+   ],
+   [
+    "Prokop",
+    "Mathias"
+   ],
+   [
+    "de Jong",
+    "Pim A"
+   ],
+   [
+    "van Ginneken",
+    "Bram"
+   ],
+   [
+    "Schaefer-Prokop",
+    "Cornelia M"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1148/ryai.2020190043": {
+  "title": "On the Interpretability of Artificial Intelligence in Radiology:                     Challenges and Opportunities",
+  "journal": "Radiology: Artificial Intelligence",
+  "short": "Radiology: Artificial Intelligence",
+  "year": 2020,
+  "volume": "2",
+  "issue": "3",
+  "page": "e190043",
+  "authors": [
+   [
+    "Reyes",
+    "Mauricio"
+   ],
+   [
+    "Meier",
+    "Raphael"
+   ],
+   [
+    "Pereira",
+    "S\u00e9rgio"
+   ],
+   [
+    "Silva",
+    "Carlos A."
+   ],
+   [
+    "Dahlweid",
+    "Fried-Michael"
+   ],
+   [
+    "Tengg-Kobligk",
+    "Hendrik von"
+   ],
+   [
+    "Summers",
+    "Ronald M."
+   ],
+   [
+    "Wiest",
+    "Roland"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.52202/068431-0732": {
+  "title": "VideoMAE: Masked Autoencoders Are Data-Efficient Learners for Self-Supervised Video Pre-Training",
+  "journal": "Advances in Neural Information Processing Systems 35",
+  "short": "",
+  "year": 2022,
+  "volume": null,
+  "issue": null,
+  "page": "10078-10093",
+  "authors": [
+   [
+    "Tong",
+    "Zhan"
+   ],
+   [
+    "Song",
+    "Yibing"
+   ],
+   [
+    "Wang",
+    "Jue"
+   ],
+   [
+    "Wang",
+    "Limin"
+   ]
+  ],
+  "type": "proceedings-article"
+ },
+ "10.1007/978-3-031-16443-9_2": {
+  "title": "CIRDataset: A Large-Scale Dataset for\u00a0Clinically-Interpretable Lung Nodule Radiomics and\u00a0Malignancy Prediction",
+  "journal": "Lecture Notes in Computer Science",
+  "short": "",
+  "year": 2022,
+  "volume": null,
+  "issue": null,
+  "page": "13-22",
+  "authors": [
+   [
+    "Choi",
+    "Wookjin"
+   ],
+   [
+    "Dahiya",
+    "Navdeep"
+   ],
+   [
+    "Nadeem",
+    "Saad"
+   ]
+  ],
+  "type": "book-chapter"
+ },
+ "10.1016/j.cmpb.2020.105839": {
+  "title": "Reproducible and Interpretable Spiculation Quantification for Lung Cancer Screening",
+  "journal": "Computer Methods and Programs in Biomedicine",
+  "short": "Computer Methods and Programs in Biomedicine",
+  "year": 2021,
+  "volume": "200",
+  "issue": null,
+  "page": "105839",
+  "authors": [
+   [
+    "Choi",
+    "Wookjin"
+   ],
+   [
+    "Nadeem",
+    "Saad"
+   ],
+   [
+    "Alam",
+    "Sadegh R."
+   ],
+   [
+    "Deasy",
+    "Joseph O."
+   ],
+   [
+    "Tannenbaum",
+    "Allen"
+   ],
+   [
+    "Lu",
+    "Wei"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1016/j.eswa.2019.01.048": {
+  "title": "An interpretable deep hierarchical semantic convolutional neural network for lung nodule malignancy classification",
+  "journal": "Expert Systems with Applications",
+  "short": "Expert Systems with Applications",
+  "year": 2019,
+  "volume": "128",
+  "issue": null,
+  "page": "84-95",
+  "authors": [
+   [
+    "Shen",
+    "Shiwen"
+   ],
+   [
+    "Han",
+    "Simon X"
+   ],
+   [
+    "Aberle",
+    "Denise R"
+   ],
+   [
+    "Bui",
+    "Alex A"
+   ],
+   [
+    "Hsu",
+    "William"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1038/s41746-026-03249-2": {
+  "title": "Video-based assessment of surgical skills using frozen pretrained video foundation models",
+  "journal": "npj Digital Medicine",
+  "short": "npj Digit. Med.",
+  "year": 2026,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "authors": [
+   [
+    "Lee",
+    "Sangrock"
+   ],
+   [
+    "Rahul",
+    "FNU"
+   ],
+   [
+    "De",
+    "Suvranu"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1109/JBHI.2021.3049452": {
+  "title": "Reinventing 2D Convolutions for 3D Images",
+  "journal": "IEEE Journal of Biomedical and Health Informatics",
+  "short": "IEEE J. Biomed. Health Inform.",
+  "year": 2021,
+  "volume": "25",
+  "issue": "8",
+  "page": "3009-3018",
+  "authors": [
+   [
+    "Yang",
+    "Jiancheng"
+   ],
+   [
+    "Huang",
+    "Xiaoyang"
+   ],
+   [
+    "He",
+    "Yi"
+   ],
+   [
+    "Xu",
+    "Jingwei"
+   ],
+   [
+    "Yang",
+    "Canqian"
+   ],
+   [
+    "Xu",
+    "Guozheng"
+   ],
+   [
+    "Ni",
+    "Bingbing"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1148/radiol.231988": {
+  "title": "A 20-year Follow-up of the International Early Lung Cancer Action                     Program (I-ELCAP)",
+  "journal": "Radiology",
+  "short": "Radiology",
+  "year": 2023,
+  "volume": "309",
+  "issue": "2",
+  "page": "e231988",
+  "authors": [
+   [
+    "Henschke",
+    "Claudia I."
+   ],
+   [
+    "Yip",
+    "Rowena"
+   ],
+   [
+    "Shaham",
+    "Dorith"
+   ],
+   [
+    "Markowitz",
+    "Steven"
+   ],
+   [
+    "Cervera Deval",
+    "Jos\u00e9"
+   ],
+   [
+    "Zulueta",
+    "Javier J."
+   ],
+   [
+    "Seijo",
+    "Luis M."
+   ],
+   [
+    "Aylesworth",
+    "Cheryl"
+   ],
+   [
+    "Klingler",
+    "Karl"
+   ],
+   [
+    "Andaz",
+    "Shahriyour"
+   ],
+   [
+    "Chin",
+    "Cynthia"
+   ],
+   [
+    "Smith",
+    "James P."
+   ],
+   [
+    "Taioli",
+    "Emanuela"
+   ],
+   [
+    "Altorki",
+    "Nasser"
+   ],
+   [
+    "Flores",
+    "Raja M."
+   ],
+   [
+    "Yankelevitz",
+    "David F."
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    "Henschke",
+    "Claudia I."
+   ],
+   [
+    "Yankelevitz",
+    "David F."
+   ],
+   [
+    "Yip",
+    "Rowena"
+   ],
+   [
+    "Jirapatnakul",
+    "Artit"
+   ],
+   [
+    "Flores",
+    "Raja"
+   ],
+   [
+    "Kaufman",
+    "Andrew"
+   ],
+   [
+    "Wolf",
+    "Andrea"
+   ],
+   [
+    "Nicastri",
+    "Daniel"
+   ],
+   [
+    "Harkin",
+    "Timothy"
+   ],
+   [
+    "Zulueta",
+    "Javier J."
+   ],
+   [
+    "Taioli",
+    "Emanuela"
+   ],
+   [
+    "Reeves",
+    "Anthony P."
+   ],
+   [
+    "Altorki",
+    "Nasser K."
+   ],
+   [
+    "Smith",
+    "James P."
+   ],
+   [
+    "Libby",
+    "Daniel M."
+   ],
+   [
+    "Pasmantier",
+    "Mark"
+   ],
+   [
+    "Markowitz",
+    "Steven"
+   ],
+   [
+    "Miller",
+    "Albert"
+   ],
+   [
+    "Cervera Deval",
+    "Jose"
+   ],
+   [
+    "Shaham",
+    "Dorith"
+   ],
+   [
+    "Seijo",
+    "Luis"
+   ],
+   [
+    "Bastarika",
+    "Gorka"
+   ],
+   [
+    "Montuenga",
+    "Luis M"
+   ],
+   [
+    "Aylesworth",
+    "Cheryl"
+   ],
+   [
+    "Klingler",
+    "Karl"
+   ],
+   [
+    "Sch\u00f6b",
+    "Othmar"
+   ],
+   [
+    "Andaz",
+    "Shahriyour"
+   ],
+   [
+    "Straznicka",
+    "Michaela"
+   ],
+   [
+    "Chin",
+    "Cynthia"
+   ],
+   [
+    "Weiser",
+    "Todd"
+   ],
+   [
+    "Sone",
+    "Shusuke"
+   ],
+   [
+    "Hanaoka",
+    "Takaomi"
+   ],
+   [
+    "Roberts",
+    "Heidi"
+   ],
+   [
+    "Patsios",
+    "Demetris"
+   ],
+   [
+    "Scopetuolo",
+    "M."
+   ],
+   [
+    "Brown",
+    "Andrew"
+   ],
+   [
+    "Bauer",
+    "Thomas"
+   ],
+   [
+    "Canitano",
+    "Stefano"
+   ],
+   [
+    "Giunta",
+    "Salvatore"
+   ],
+   [
+    "Wu",
+    "Ning"
+   ],
+   [
+    "Cole",
+    "Enser"
+   ],
+   [
+    "Meyers",
+    "Patrick"
+   ],
+   [
+    "Yeh",
+    "Diana"
+   ],
+   [
+    "Luedke",
+    "Dan"
+   ],
+   [
+    "Liu",
+    "Xueguo"
+   ],
+   [
+    "Herzog",
+    "Gary"
+   ],
+   [
+    "Aye",
+    "Ralph"
+   ],
+   [
+    "Rifkin",
+    "Matthew"
+   ],
+   [
+    "Veronesi",
+    "Giula"
+   ],
+   [
+    "Infante",
+    "Maurizio"
+   ],
+   [
+    "Vafai",
+    "Davood"
+   ],
+   [
+    "Kopel",
+    "Samuel"
+   ],
+   [
+    "Taylor",
+    "Jana"
+   ],
+   [
+    "Thurer",
+    "Richard"
+   ],
+   [
+    "Villamizar",
+    "Nestor"
+   ],
+   [
+    "Austin",
+    "John H. M."
+   ],
+   [
+    "Pearson",
+    "Gregory D. N."
+   ],
+   [
+    "Klippenstein",
+    "Donald"
+   ],
+   [
+    "Litwin",
+    "Alan"
+   ],
+   [
+    "Loud",
+    "Peter A."
+   ],
+   [
+    "Kohman",
+    "Leslie J."
+   ],
+   [
+    "Scalzetti",
+    "Ernest M."
+   ],
+   [
+    "Khan",
+    "Arfa"
+   ],
+   [
+    "Shah",
+    "Rakesh"
+   ],
+   [
+    "Mayfield",
+    "William"
+   ],
+   [
+    "Frumiento",
+    "Carmine"
+   ],
+   [
+    "Smith",
+    "Michael V."
+   ],
+   [
+    "Thorsen",
+    "M. Kristin"
+   ],
+   [
+    "Hansen",
+    "Richard"
+   ],
+   [
+    "Naidich",
+    "David"
+   ],
+   [
+    "McGuinness",
+    "Georgeann"
+   ],
+   [
+    "Widmann",
+    "Mark"
+   ],
+   [
+    "Korst",
+    "Robert"
+   ],
+   [
+    "Lowry",
+    "Joseph"
+   ],
+   [
+    "Salvatore",
+    "Mary"
+   ],
+   [
+    "Walsh",
+    "James"
+   ],
+   [
+    "Bertsch",
+    "David"
+   ],
+   [
+    "Scheinberg",
+    "Paul"
+   ],
+   [
+    "Sheppard",
+    "Barry"
+   ],
+   [
+    "Cecchi",
+    "Gary"
+   ],
+   [
+    "Ginsberg",
+    "Michelle S."
+   ],
+   [
+    "Slater",
+    "Dennis"
+   ],
+   [
+    "Welch",
+    "Laura"
+   ],
+   [
+    "Grannis",
+    "Fred"
+   ],
+   [
+    "Rotter",
+    "Arnold"
+   ],
+   [
+    "Connery",
+    "Cliff"
+   ],
+   [
+    "Matalon",
+    "Terence A.S."
+   ],
+   [
+    "Cheung",
+    "Edson H."
+   ],
+   [
+    "Glassberg",
+    "Robert"
+   ],
+   [
+    "Olsen",
+    "David"
+   ],
+   [
+    "Mullen",
+    "David"
+   ],
+   [
+    "Odzer",
+    "Shari-Lynn"
+   ],
+   [
+    "Wiernik",
+    "Peter H."
+   ],
+   [
+    "Ray",
+    "Daniel"
+   ],
+   [
+    "DeCunzo",
+    "Louis"
+   ],
+   [
+    "Cohen",
+    "Seth"
+   ],
+   [
+    "Pass",
+    "Harvey"
+   ],
+   [
+    "Endress",
+    "Carmen"
+   ],
+   [
+    "Vacca",
+    "Anthony"
+   ],
+   [
+    "Kondapaneni",
+    "M."
+   ],
+   [
+    "Lim",
+    "Melissa"
+   ],
+   [
+    "Kalafer",
+    "Michael"
+   ],
+   [
+    "Green",
+    "Jeremy"
+   ],
+   [
+    "Yoder",
+    "Mark"
+   ],
+   [
+    "Shah",
+    "Palmi"
+   ],
+   [
+    "Camacho",
+    "Elmer"
+   ],
+   [
+    "O\u2019Brien",
+    "James"
+   ],
+   [
+    "Willey",
+    "James C."
+   ],
+   [
+    "Rifkin",
+    "Matthew"
+   ],
+   [
+    "Gordon",
+    "David"
+   ],
+   [
+    "Koch",
+    "Albert"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1016/j.chest.2023.10.028": {
+  "title": "ACR Lung-RADS v2022: Assessment Categories and Management Recommendations",
+  "journal": "CHEST",
+  "short": "CHEST",
+  "year": 2024,
+  "volume": "165",
+  "issue": "3",
+  "page": "738-753",
+  "authors": [
+   [
+    "Christensen",
+    "Jared"
+   ],
+   [
+    "Prosper",
+    "Ashley Elizabeth"
+   ],
+   [
+    "Wu",
+    "Carol C."
+   ],
+   [
+    "Chung",
+    "Jonathan"
+   ],
+   [
+    "Lee",
+    "Elizabeth"
+   ],
+   [
+    "Elicker",
+    "Brett"
+   ],
+   [
+    "Hunsaker",
+    "Andetta R."
+   ],
+   [
+    "Petranovic",
+    "Milena"
+   ],
+   [
+    "Sandler",
+    "Kim L."
+   ],
+   [
+    "Stiles",
+    "Brendon"
+   ],
+   [
+    "Mazzone",
+    "Peter"
+   ],
+   [
+    "Yankelevitz",
+    "David"
+   ],
+   [
+    "Aberle",
+    "Denise"
+   ],
+   [
+    "Chiles",
+    "Caroline"
+   ],
+   [
+    "Kazerooni",
+    "Ella"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1109/ism.2018.00012": {
+  "title": "Malignancy Classification of Lung Nodule Based on Accumulated Multi Planar Views and Canonical Correlation Analysis",
+  "journal": "2018 IEEE International Symposium on Multimedia (ISM)",
+  "short": "",
+  "year": 2018,
+  "volume": null,
+  "issue": null,
+  "page": "21-24",
+  "authors": [
+   [
+    "Abdelrahman",
+    "Shimaa A."
+   ],
+   [
+    "Abdelwahab",
+    "Moataz M."
+   ],
+   [
+    "Sayed",
+    "Mohammed S."
+   ]
+  ],
+  "type": "proceedings-article"
+ },
+ "10.1056/NEJMoa1102873": {
+  "title": "Reduced Lung-Cancer Mortality with Low-Dose Computed Tomographic Screening",
+  "journal": "New England Journal of Medicine",
+  "short": "N Engl J Med",
+  "year": 2011,
+  "volume": "365",
+  "issue": "5",
+  "page": "395-409",
+  "authors": [
+   [
+    null,
+    null
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1201/9780429246593": {
+  "title": "An Introduction to the Bootstrap",
+  "journal": "",
+  "short": "",
+  "year": 1994,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "authors": [
+   [
+    "Efron",
+    "Bradley"
+   ],
+   [
+    "Tibshirani",
+    "R.J."
+   ]
+  ],
+  "type": "book"
+ },
+ "10.7937/Y2DX-E334": {
+  "error": "HTTP Error 404: Not Found"
+ }
+}
