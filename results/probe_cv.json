@@ -1,0 +1,88 @@
+{
+ "encoder": "videomae-base",
+ "C_grid": [
+  0.001,
+  0.003,
+  0.01,
+  0.03,
+  0.1,
+  1.0
+ ],
+ "settings": {
+  "V1": {
+   "luna25_oof_auc": 0.7871589492488208,
+   "C_per_fold": [
+    0.003,
+    0.01,
+    0.01,
+    0.03,
+    0.03
+   ],
+   "external_sets": [
+    "cir",
+    "lidc",
+    "nlst"
+   ]
+  },
+  "V2": {
+   "luna25_oof_auc": 0.8446601380267571,
+   "C_per_fold": [
+    0.003,
+    0.01,
+    0.003,
+    0.003,
+    0.003
+   ],
+   "external_sets": [
+    "cir",
+    "lidc",
+    "nlst"
+   ]
+  },
+  "V3": {
+   "luna25_oof_auc": 0.8625175103777103,
+   "C_per_fold": [
+    0.003,
+    0.03,
+    0.003,
+    0.01,
+    0.003
+   ],
+   "external_sets": [
+    "cir",
+    "lidc",
+    "nlst"
+   ]
+  },
+  "B1": {
+   "luna25_oof_auc": 0.8232753081183894,
+   "C_per_fold": [
+    0.003,
+    0.003,
+    0.003,
+    0.003,
+    0.003
+   ],
+   "external_sets": [
+    "cir",
+    "lidc",
+    "nlst"
+   ]
+  },
+  "B7": {
+   "luna25_oof_auc": 0.8579320404570049,
+   "C_per_fold": [
+    0.003,
+    0.03,
+    0.003,
+    0.003,
+    0.003
+   ],
+   "external_sets": [
+    "cir",
+    "lidc",
+    "nlst"
+   ]
+  }
+ }
+}

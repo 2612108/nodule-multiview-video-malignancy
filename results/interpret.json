@@ -1,0 +1,62 @@
+{
+ "tag": "",
+ "lidc": {
+  "n": 2651,
+  "concentration_vs_spiculation": {
+   "rho": -0.16761797598722353,
+   "p": 3.696782898898069e-18,
+   "n": 2651
+  },
+  "oblique_weight_vs_spiculation": {
+   "rho": 0.27689520712651794,
+   "p": 7.257246923443839e-48,
+   "n": 2651
+  },
+  "concentration_vs_lobulation": {
+   "rho": -0.1678627996110746,
+   "p": 3.300601519330814e-18,
+   "n": 2651
+  },
+  "oblique_weight_vs_lobulation": {
+   "rho": 0.2575599504317293,
+   "p": 1.9677807052022037e-41,
+   "n": 2651
+  },
+  "concentration_vs_margin": {
+   "rho": 0.10823001576535912,
+   "p": 2.3193172025737003e-08,
+   "n": 2651
+  },
+  "oblique_weight_vs_margin": {
+   "rho": -0.04760453235312742,
+   "p": 0.014234546194346429,
+   "n": 2651
+  },
+  "concentration_vs_malignancy": {
+   "rho": -0.13671579753336652,
+   "p": 1.5594195567286266e-12,
+   "n": 2651
+  },
+  "oblique_weight_vs_malignancy": {
+   "rho": 0.22805101765169727,
+   "p": 1.281218186941637e-32,
+   "n": 2651
+  }
+ },
+ "H4": {
+  "p": 3.696782898898069e-18,
+  "both_positive": false,
+  "supported": false,
+  "rule": "Spearman rho > 0 for concentration vs both median spiculation and lobulation; H4 p = max of the two p values"
+ },
+ "cir": {
+  "n_nodules": 883,
+  "n_with_spikes_ge20": 790,
+  "mean_cov_top": 0.922759212694652,
+  "mean_cov_others": 0.9048748801122279,
+  "median_diff": 0.0005099176646706227,
+  "frac_top_better": 0.5164556962025316,
+  "wilcoxon_p": 8.244477090060146e-26,
+  "cir_weight_concentration_mean": 0.11294492334127426
+ }
+}

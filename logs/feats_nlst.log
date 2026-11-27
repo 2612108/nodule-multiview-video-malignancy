@@ -1,42 +1,28 @@
-Loading weights:   0%|          | 0/184 [00:00<?, ?it/s]Loading weights: 100%|██████████| 184/184 [00:00<00:00, 3918.30it/s]
+Loading weights:   0%|          | 0/184 [00:00<?, ?it/s]Loading weights: 100%|██████████| 184/184 [00:00<00:00, 3970.26it/s]
 [transformers] [1mVideoMAEModel LOAD REPORT[0m from: MCG-NJU/videomae-base
 Key                                                                  | Status     |  | 
 ---------------------------------------------------------------------+------------+--+-
-decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.weight          | UNEXPECTED |  | 
-encoder_to_decoder.weight                                            | UNEXPECTED |  | 
-decoder.head.bias                                                    | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.output.dense.bias                | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.key.weight   | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.bias   | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.weight | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.weight | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.output.dense.weight              | UNEXPECTED |  | 
-decoder.head.weight                                                  | UNEXPECTED |  | 
-mask_token                                                           | UNEXPECTED |  | 
 decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.bias             | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.bias   | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.bias      | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.bias          | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.output.dense.weight              | UNEXPECTED |  | 
+encoder_to_decoder.weight                                            | UNEXPECTED |  | 
+mask_token                                                           | UNEXPECTED |  | 
 decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.weight    | UNEXPECTED |  | 
-decoder.norm.weight                                                  | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.weight           | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.weight        | UNEXPECTED |  | 
 decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.bias            | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.key.weight   | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.weight | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.bias   | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.bias          | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.output.dense.bias                | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.weight          | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.bias   | UNEXPECTED |  | 
 decoder.norm.bias                                                    | UNEXPECTED |  | 
+decoder.head.weight                                                  | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.weight           | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.bias      | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.weight        | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.weight | UNEXPECTED |  | 
+decoder.norm.weight                                                  | UNEXPECTED |  | 
+decoder.head.bias                                                    | UNEXPECTED |  | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-nlst axial (4519, 768) 1.4 min
-nlst axis0 (4519, 768) 2.8 min
-nlst axis1 (4519, 768) 4.2 min
-nlst axis2 (4519, 768) 5.6 min
-nlst axis3 (4519, 768) 7.0 min
-nlst axis4 (4519, 768) 8.4 min
-nlst axis5 (4519, 768) 9.8 min
-nlst axis6 (4519, 768) 11.2 min
-nlst axis7 (4519, 768) 12.6 min
-nlst axis8 (4519, 768) 14.0 min
-nlst axis9 (4519, 768) 15.4 min
-nlst axis10 (4519, 768) 16.8 min
-nlst axis11 (4519, 768) 18.2 min
-nlst axis12 (4519, 768) 19.7 min

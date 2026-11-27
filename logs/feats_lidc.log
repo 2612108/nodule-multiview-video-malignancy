@@ -1,47 +1,42 @@
-Loading weights:   0%|          | 0/184 [00:00<?, ?it/s]Loading weights: 100%|██████████| 184/184 [00:00<00:00, 3707.81it/s]
+Loading weights:   0%|          | 0/184 [00:00<?, ?it/s]Loading weights: 100%|██████████| 184/184 [00:00<00:00, 3755.65it/s]
 [transformers] [1mVideoMAEModel LOAD REPORT[0m from: MCG-NJU/videomae-base
 Key                                                                  | Status     |  | 
 ---------------------------------------------------------------------+------------+--+-
-decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.weight        | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.bias   | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.output.dense.bias                | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.weight           | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.bias          | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.output.dense.weight              | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.bias             | UNEXPECTED |  | 
 decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.weight    | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.weight          | UNEXPECTED |  | 
+decoder.head.weight                                                  | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.bias          | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.output.dense.bias                | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.bias            | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.weight           | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.key.weight   | UNEXPECTED |  | 
+decoder.head.bias                                                    | UNEXPECTED |  | 
+mask_token                                                           | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.bias   | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.bias      | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.bias   | UNEXPECTED |  | 
 decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.weight | UNEXPECTED |  | 
 decoder.norm.weight                                                  | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.bias      | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.bias             | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.weight        | UNEXPECTED |  | 
 encoder_to_decoder.weight                                            | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.weight          | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.output.dense.weight              | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.weight | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.key.weight   | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.bias   | UNEXPECTED |  | 
-mask_token                                                           | UNEXPECTED |  | 
-decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.bias            | UNEXPECTED |  | 
-decoder.head.bias                                                    | UNEXPECTED |  | 
-decoder.head.weight                                                  | UNEXPECTED |  | 
 decoder.norm.bias                                                    | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.weight | UNEXPECTED |  | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-Traceback (most recent call last):
-  File "/home/smart/paper6/src/feats.py", line 79, in <module>
-    main()
-  File "/home/smart/paper6/src/feats.py", line 73, in main
-    Fm = encode(get, n, G, enc, kw, size, dev, bs=a.bs, half=not a.dry); np.save(f, Fm)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/smart/lung-nodule-ai-8001/backend/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/smart/paper6/src/p6common.py", line 63, in encode
-    v = torch.from_numpy(get_batch(i, min(i + bs, n))).to(dev); v = ((v.clamp(-1000, 400) + 1000) / 1400)[:, None]
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/smart/paper6/src/feats.py", line 52, in <lambda>
-    return len(I), lambda i, j: np.stack([np.load(f"{LIDC1}/{n}.npz")["ct"].transpose(2, 0, 1) for n in I.nid.values[i:j]]).astype(np.float32)  # (z, y, x) as encode_v2.py
-                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/smart/lung-nodule-ai-8001/backend/venv/lib/python3.12/site-packages/numpy/lib/npyio.py", line 427, in load
-    fid = stack.enter_context(open(os_fspath(file), "rb"))
-                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/media/smart/USB_SSD/cf/lidc1mm/39.npz'
+lidc axial (2651, 768) 1.0 min
+lidc axis0 (2651, 768) 2.0 min
+lidc axis1 (2651, 768) 3.0 min
+lidc axis2 (2651, 768) 4.0 min
+lidc axis3 (2651, 768) 5.0 min
+lidc axis4 (2651, 768) 5.9 min
+lidc axis5 (2651, 768) 6.9 min
+lidc axis6 (2651, 768) 7.9 min
+lidc axis7 (2651, 768) 8.9 min
+lidc axis8 (2651, 768) 9.8 min
+lidc axis9 (2651, 768) 10.8 min
+lidc axis10 (2651, 768) 11.8 min
+lidc axis11 (2651, 768) 12.7 min
+lidc axis12 (2651, 768) 13.7 min
