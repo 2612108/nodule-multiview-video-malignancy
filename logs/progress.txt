@@ -39,3 +39,15 @@
 2026-11-27 00:17:12 budget done: B1 0.855; V2 0.873; B7 0.886; V3 0.891; V4top1 0.859; V4top3 0.864; V4 0.864
 2026-11-27 00:17:13 budget exit 0
 2026-11-27 00:17:13 run_queue DONE
+2026-11-27 00:53:46 vjepa2_luna25 start
+2026-11-27 03:45:02 feats luna25 vjepa2 done (6163 blocks, 14 views)
+2026-11-27 03:45:03 vjepa2_luna25 exit 0
+2026-11-27 03:45:03 vjepa2_nlst start
+2026-11-27 05:02:11 probes_vjepa2_TEST done: V1 0.825
+2026-11-27 05:49:07 feats nlst vjepa2 done (4519 blocks, 14 views)
+2026-11-27 05:49:08 vjepa2_nlst exit 0
+2026-11-27 05:49:08 VJEPA2 QUEUE DONE
+2026-11-27 06:04:26 probes_vjepa2 done: V1 0.825, V2 0.878, V3 0.890, B1 0.858, B7 0.886
+2026-11-27 06:05:47 view_attention_vjepa2 done: LUNA25 OOF V4 0.870, V4top1 0.855, V4top3 0.867
+2026-11-27 06:12:50 eval_external_vjepa2 done: independent AUC V4 0.889, CNN 0.928; H1 supported=False, H2 supported=False, H3 supported=True
+2026-11-27 06:14:27 encoder_compare done: V1 VideoMAE 0.770 V-JEPA2 0.851; V2 VideoMAE 0.873 V-JEPA2 0.894; V3 VideoMAE 0.891 V-JEPA2 0.904; V4 VideoMAE 0.864 V-JEPA2 0.889

@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  61%|██████    | 359/587 [00:00<00:00, 3589.50it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 3247.26it/s]
+nlst axial (4519, 1024) 8.9 min
+nlst axis0 (4519, 1024) 17.7 min
+nlst axis1 (4519, 1024) 26.6 min
+nlst axis2 (4519, 1024) 35.4 min
+nlst axis3 (4519, 1024) 44.3 min
+nlst axis4 (4519, 1024) 53.1 min
+nlst axis5 (4519, 1024) 61.9 min
+nlst axis6 (4519, 1024) 70.8 min
+nlst axis7 (4519, 1024) 79.7 min
+nlst axis8 (4519, 1024) 88.5 min
+nlst axis9 (4519, 1024) 97.3 min
+nlst axis10 (4519, 1024) 106.2 min
+nlst axis11 (4519, 1024) 115.0 min
+nlst axis12 (4519, 1024) 123.9 min
