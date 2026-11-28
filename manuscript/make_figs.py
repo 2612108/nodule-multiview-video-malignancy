@@ -44,18 +44,19 @@ def fig1():
 # Figure 3: AUC forest, primary external set, both encoders
 def fig3():
     A, AJ, AV = E["sets"]["independent"]["auc"], EJ["sets"]["independent"]["auc"], J("external_videomaev2.json")["sets"]["independent"]["auc"]
-    rows = [("3D CNN", A["CNN"], None, None), ("FMCIB probe", A["FMCIB"], None, None), ("Nodule size", A["Size"], None, None)]
+    RV = J("review_p6.json")["size"]["independent"]["auc"]
+    rows = [("3D CNN", A["CNN"], None, None), ("FMCIB probe", A["FMCIB"], None, None), ("Annotated diameter", RV["size_annot"], None, None), ("Automatic diameter", A["Size"], None, None)]
     rows += [(f"{k} {lab}", A[k], AJ[k], AV[k]) for k, lab in [("V1", "axial only"), ("V2", "3 axes"), ("V3", "13 axes, mean"), ("V4", "learned views")]]
-    fig, ax = plt.subplots(figsize=(3.5, 3.4)); y = list(range(len(rows)))[::-1]
+    fig, ax = plt.subplots(figsize=(3.5, 3.7)); y = list(range(len(rows)))[::-1]
     for yi, (lab, a, b, c) in zip(y, rows):
         if b is None:
-            ax.errorbar(a["est"], yi, xerr=[[a["est"] - a["ci"][0]], [a["ci"][1] - a["est"]]], fmt="s", color=C4, ms=4, lw=1)
+            ax.errorbar(a["est"], yi, xerr=[[a["est"] - a["ci"][0]], [a["ci"][1] - a["est"]]], fmt="^", color=C4, ms=4.5, lw=1, label="Comparators" if lab == "3D CNN" else None)
         else:
             ax.errorbar(a["est"], yi + 0.22, xerr=[[a["est"] - a["ci"][0]], [a["ci"][1] - a["est"]]], fmt="o", color=C1, ms=4, lw=1, label="VideoMAE" if lab.startswith("V1") else None)
             ax.errorbar(b["est"], yi, xerr=[[b["est"] - b["ci"][0]], [b["ci"][1] - b["est"]]], fmt="D", color=C2, ms=4, lw=1, label="V-JEPA 2" if lab.startswith("V1") else None)
             ax.errorbar(c["est"], yi - 0.22, xerr=[[c["est"] - c["ci"][0]], [c["ci"][1] - c["est"]]], fmt="s", color=C3, ms=3.5, lw=1, label="VideoMAE v2" if lab.startswith("V1") else None)
     ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows]); ax.set_xlabel("AUC (95% CI), NLST independent set")
-    ax.axvline(A["CNN"]["est"], color=GRID, lw=0.8, zorder=0); ax.grid(axis="x", color=GRID, lw=0.5); ax.legend(frameon=False, loc="upper left", fontsize=7)
+    ax.axvline(A["CNN"]["est"], color=MUTED, lw=0.9, ls="--", zorder=0); ax.grid(axis="x", color=GRID, lw=0.5); ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.35, -0.13), ncol=2, fontsize=6.5)
     save(fig, "Figure_3")
 
 
@@ -64,13 +65,13 @@ def fig4():
     fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.4))
     d = E["calibration_V4_independent"]["deciles"]; ax = axs[0]
     ax.plot([0, 1], [0, 1], color=GRID, lw=0.8); ax.plot([x["pred"] for x in d], [x["obs"] for x in d], "o-", color=C1, ms=3, lw=1)
-    ax.set_xlabel("Predicted risk (V4)"); ax.set_ylabel("Observed proportion malignant"); ax.set_title("a  Calibration", loc="left", fontsize=8)
+    ax.set_xlabel("Predicted risk (V4)"); ax.set_ylabel("Observed proportion malignant"); ax.set_title("(A) Calibration", loc="left", fontsize=8)
     dc = E["decision_curve"]; t = dc["thresholds"]; ax = axs[1]
     ax.plot(t, dc["treat_all"], color=C4, lw=1, ls="--", label="Treat all"); ax.plot(t, dc["V4"], color=C1, lw=1.2, label="V4"); ax.plot(t, dc["CNN"], color=C3, lw=1.2, label="3D CNN")
-    ax.axhline(0, color=INK, lw=0.6); ax.set_xlabel("Threshold probability"); ax.set_ylabel("Net benefit"); ax.set_title("b  Independent set", loc="left", fontsize=8); ax.legend(frameon=False, fontsize=6.5)
+    ax.axhline(0, color=INK, lw=0.6); ax.set_xlabel("Threshold probability"); ax.set_ylabel("Net benefit"); ax.set_title("(B) Primary external set", loc="left", fontsize=8); ax.legend(frameon=False, fontsize=6.5)
     li = dc["linked"]; ax = axs[2]
     ax.plot(t, li["treat_all"], color=C4, lw=1, ls="--", label="Treat all"); ax.plot(t, li["V4"], color=C1, lw=1.2, label="V4"); ax.plot(t, li["Brock"], color=C2, lw=1.2, label="Brock")
-    ax.axhline(0, color=INK, lw=0.6); ax.set_xlabel("Threshold probability"); ax.set_title("c  Brock-linked subset", loc="left", fontsize=8); ax.legend(frameon=False, fontsize=6.5)
+    ax.axhline(0, color=INK, lw=0.6); ax.set_xlabel("Threshold probability"); ax.set_title("(C) Brock-linked subset", loc="left", fontsize=8); ax.legend(frameon=False, fontsize=6.5)
     fig.tight_layout(); save(fig, "Figure_4")
 
 

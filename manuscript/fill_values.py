@@ -10,6 +10,7 @@ V = {}
 
 def f3(x): return f"{x:.3f}"
 def ci(d, nd=3): return f"{d['est']:.{nd}f} (95% CI: {d['ci'][0]:.{nd}f}–{d['ci'][1]:.{nd}f})"
+def cic(d, nd=3): return f"{d['est']:.{nd}f} ({d['ci'][0]:.{nd}f}–{d['ci'][1]:.{nd}f})"  # compact, for tables headed "AUC (95% CI)"
 def cis(d, nd=3): return f"{d['est']:+.{nd}f} (95% CI: {d['ci'][0]:+.{nd}f} to {d['ci'][1]:+.{nd}f})".replace("+", "+").replace("-", "−")
 def cil(lst, nd=3): return {"est": lst[0], "ci": [lst[1], lst[2]]}
 def P(p):  # TLCR P format
@@ -19,6 +20,7 @@ def P(p):  # TLCR P format
     if p > 0.99: return "P>0.99"
     return f"P={p:.3f}" if 0.045 <= p <= 0.055 else f"P={p:.2f}"
 def n(x): return f"{x:,}"
+def w(x): return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][x] if 0 <= x < 10 else n(x)  # numbers below 10 in words (TLCR)
 def pct(x, nd=1): return f"{100 * x:.{nd}f}%"
 
 
@@ -97,7 +99,7 @@ for k, d in sg.items():
     kk = re.sub(r"[^a-z0-9]+", "_", k.lower()).strip("_")
     V[f"sg_{kk}_n"] = n(d["n"]); V[f"sg_{kk}_m"] = n(d["n_malig"])
     for m in ("V4", "CNN", "FMCIB"):
-        if m in d: V[f"sg_{kk}_{m}"] = ci(d[m])
+        if m in d: V[f"sg_{kk}_{m}"] = ci(d[m]); V[f"sgc_{kk}_{m}"] = cic(d[m])
 
 # view budget
 for r in B["fixed"]: V[f"bud_f{r['n_axes']}"] = ci(r)
@@ -115,6 +117,9 @@ assert sum(a_.values()) == T1["brock_linked"]["n"]
 
 for k, d in T1.items():
     V[f"t1_{k}_white"] = pct(d["pct_white"]); V[f"t1_{k}_black"] = f"{n(d['n_black'])} participants, {pct(d['pct_black'])}"
+    V[f"t1_{k}_wn"] = f"{n(d['n_white'])} ({pct(d['pct_white'])})"; V[f"t1_{k}_bn"] = f"{n(d['n_black'])} ({pct(d['pct_black'])})"
+    V[f"t1_{k}_cur"] = f"{n(d['n_current'])} ({pct(d['pct_current'])})"; V[f"t1_{k}_ptn"] = n(d["n_pt"])
+    V[f"t1_{k}_z"] = f"{d['z_median']:.1f} ({d['z_q1']:.1f}–{d['z_q3']:.1f})" if "z_median" in d else "—"
 # sex / age subgroups (exploratory fairness check, results/subgroup_demo.json)
 SD = J("subgroup_demo.json"); _sdk = {"male": "male", "female": "female", "age <65 y": "age_65_y", "age >=65 y": "age_65_y_2"}
 for g, d in SD.items():
@@ -137,6 +142,46 @@ for key, d in EC3["diff_vs_videomae"].items():
     e, k = key.split("|"); t = "j" if e == "vjepa2" else "v"; V[f"enc3{t}_{k}"] = cis(d); V[f"enc3{t}_{k}_p"] = P(d["p_holm"])
 assert all(EC3["diff_vs_videomae"][f"videomaev2|{k}"]["ci"][1] < 0 for k in ("V1", "V2", "V3", "V4"))
 assert all(EC3["diff_vs_videomae"][f"vjepa2|{k}"]["ci"][0] > 0 for k in ("V1", "V2", "V3", "V4"))
+
+# mock-review additions (results/review_p6.json, src/review_p6.py)
+RV = J("review_p6.json"); SZ = RV["size"]
+for s_, kk in (("independent", "ind"), ("lidc_like", "lid")):
+    for m in ("size_annot", "size_auto"): V[f"sz_{kk}_{m}"] = ci(SZ[s_]["auc"][m]); V[f"sze_{kk}_{m}"] = f3(SZ[s_]["auc"][m]["est"])
+    V[f"sz_{kk}_corr"] = f"{SZ[s_]['corr_auto_annot']:.2f}"
+    for st, d in SZ[s_]["strata"].items():
+        sk = {"<6": "lt6", "6-<10": "6_10", "10-<20": "10_20", ">=20": "ge20"}[st]
+        V[f"st_{kk}_{sk}_n"] = n(d["n"]); V[f"st_{kk}_{sk}_m"] = n(d["n_malig"]); V[f"st_{kk}_{sk}_benign"] = w(d["n"] - d["n_malig"])
+        for m in ("V4", "V3", "CNN", "FMCIB", "size_annot"): V[f"st_{kk}_{sk}_{m}"] = ci(d[m]) if m in d else "—"; V[f"ste_{kk}_{sk}_{m}"] = f3(d[m]["est"]) if m in d else "—"; V[f"stc_{kk}_{sk}_{m}"] = cic(d[m]) if m in d else "—"
+assert SZ["independent"]["auc"]["size_annot"]["est"] > SZ["independent"]["auc"]["CNN"]["est"] > SZ["independent"]["auc"]["V4"]["est"]
+so_ = RV["sources_independent"]; V["lid_prev"] = pct(lid["n_malig"] / lid["n"])
+V.update(src_med_lidc=f"{so_['lidc_annot_nlst501']['diam_median']:.1f}", src_med_sybil=f"{so_['nlst_sybil']['diam_median']:.1f}", src_med_seg=f"{so_['nlstseg']['diam_median']:.1f}")
+TD = RV["years_scan_to_diagnosis_malignant"]; c_ = TD["counts"]; assert TD["n_known"] == TD["n"] == ind["n_malig"]
+V.update(tdx_0=n(c_["0"]), tdx_0p=pct(c_["0"] / TD["n"]), tdx_1=n(c_["1"]), tdx_2=n(c_["2"]), tdx_m1=w(c_.get("-1", 0)),
+         tdx_syb_later=n(TD["by_source"]["nlst_sybil"]["1"] + TD["by_source"]["nlst_sybil"]["2"]))
+assert TD["by_source"]["nlstseg"]["0"] == so_["nlstseg"]["n"] and TD["by_source"]["lidc_annot_nlst501"]["0"] == so_["lidc_annot_nlst501"]["n_malig"]
+EX = RV["excluded"]; assert EX["total"] == ST["nlst_unlabelled"]
+V.update(ex_lidc=n(EX["lidc_like_cancer_participant_not_near_cancer"]), ex_seg=n(EX["nlstseg_nodule_not_tumour"]), ex_ind=n(EX["independent"]))
+CB = RV["calibration_V4_independent"]; V.update(cal_slope_ci=f"{CB['slope']:.2f} (95% CI: {CB['slope_ci'][0]:.2f}–{CB['slope_ci'][1]:.2f})",
+                                                 cal_citl_ci=f"{CB['citl']:.2f} (95% CI: {CB['citl_ci'][0]:.2f}–{CB['citl_ci'][1]:.2f})")
+RC = RV["recalibration_in_the_large_sensitivity"]; ir = RC["thresholds"].index(0.1)
+for i_, th in enumerate(RC["thresholds"]):
+    tk = f"{int(round(th * 100))}"; V[f"rc_t{tk}_upd"] = f"{RC['nb_V4_updated'][i_]:.3f}"; V[f"rc_t{tk}_orig"] = f"{RC['nb_V4_original'][i_]:.3f}"; V[f"rc_t{tk}_all"] = f"{RC['nb_treat_all'][i_]:.3f}"
+V.update(rc_shift=f"{RC['intercept_shift']:.2f}", rc_mean_after=pct(RC["mean_pred_after"]))
+V.update(rc_mean_before=pct(RC["mean_pred_before"]), rc_nb10=f"{RC['nb_V4_updated'][ir]:.3f}", rc_nb10_all=f"{RC['nb_treat_all'][ir]:.3f}",
+         rc_nb20=f"{RC['nb_V4_updated'][-1]:.3f}", rc_nb20_all=f"{RC['nb_treat_all'][-1]:.3f}")
+cs = [d["est"] for d in RV["cnn_seed_auc_independent"].values()]; V.update(cnn_seed_min=f3(min(cs)), cnn_seed_max=f3(max(cs)))
+vr = RV["v4_inner_val_auc_runs"]; V.update(v4run_min=f3(vr["min"]), v4run_max=f3(vr["max"]), v4run_med=f3(vr["median"]))
+a4, a43 = ind["auc"]["V4"]["est"], ind["auc"]["V4top3"]["est"]; V.update(v4_4d=f"{a4:.4f}", v4top3_4d=f"{a43:.4f}")
+# H4 as prespecified is directional (rho > 0): one-sided P in that direction; Holm over H1-H4 with this P
+from math import isclose
+h4two = I["H4"]["p"]; rho_s = Li["concentration_vs_spiculation"]["rho"]; rho_l = Li["concentration_vs_lobulation"]["rho"]
+h4one = max(1 - Li["concentration_vs_spiculation"]["p"] / 2 if rho_s < 0 else Li["concentration_vs_spiculation"]["p"] / 2,
+            1 - Li["concentration_vs_lobulation"]["p"] / 2 if rho_l < 0 else Li["concentration_vs_lobulation"]["p"] / 2)
+_ps = {"H1": Hy["H1"]["p"], "H2": Hy["H2"]["p"], "H3": Hy["H3"]["p"], "H4": h4one}
+_k = sorted(_ps, key=lambda x: _ps[x]); _adj, _run = {}, 0.0
+for i_, h_ in enumerate(_k): _run = max(_run, min(1.0, (len(_k) - i_) * _ps[h_])); _adj[h_] = _run
+assert isclose(_adj["H1"], Hy["H1"]["p_holm"]) and isclose(_adj["H2"], Hy["H2"]["p_holm"]) and isclose(_adj["H3"], Hy["H3"]["p_holm"], abs_tol=1e-9)
+V["h4_p"] = P(_adj["H4"])
 
 # --------------------------------------------------------------------------------------------------- text fill
 REF = json.load(open(f"{H}/refs.json"))
@@ -171,6 +216,10 @@ if __name__ == "__main__":
         for k in sorted(V): print(f"{k} = {V[k]}")
     import datetime
     V["title"] = open(f"{H}/manuscript_src.md").readline()[2:].strip(); V["date"] = f"{datetime.date.today():%d %B %Y}".lstrip("0")
+    V.update(wc_main="0", wc_abs="0"); out, miss, order = fill("manuscript_src.md")  # first pass to count words
+    _b = out.split("<!--REFERENCES-->")[0]; _m = _b[_b.index("## Introduction"):_b.index("## Acknowledgments")]; _a = _b[_b.index("**Background:**"):_b.index("**Keywords:**")]
+    _m = re.sub(r"^#+ .*$", "", _m, flags=re.M); V.update(wc_main=n(len(re.findall(r"\S+", _m))), wc_abs=n(len(re.findall(r"\S+", _a))))
+    assert len(re.findall(r"\S+", _a)) <= 450
     out, miss, order = fill("manuscript_src.md")
     open(f"{H}/manuscript_filled.md", "w").write(out)
     for src in ("supplement_src.md", "cover_letter.md"):

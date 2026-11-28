@@ -36,3 +36,15 @@ VideoMAE-base encoder; the block was rotated about its center and all 13 clips w
 
 Holm correction over the eight comparisons. Participant-level bootstrap, two-sided. AUC, area under the receiver operating characteristic curve.
 
+
+
+## Table S4. Net benefit of V4 before and after an intercept-only update to the external prevalence (primary external set; sensitivity analysis)
+
+| Threshold probability | V4, recalibrated on LUNA25 only | V4, intercept updated to NLST prevalence | Treat all |
+|---|---|---|---|
+| 5% | {{rc_t5_orig}} | {{rc_t5_upd}} | {{rc_t5_all}} |
+| 10% | {{rc_t10_orig}} | {{rc_t10_upd}} | {{rc_t10_all}} |
+| 15% | {{rc_t15_orig}} | {{rc_t15_upd}} | {{rc_t15_all}} |
+| 20% | {{rc_t20_orig}} | {{rc_t20_upd}} | {{rc_t20_all}} |
+
+The intercept update shifted the logit by {{rc_shift}}, raising the mean predicted risk from {{rc_mean_before}} to {{rc_mean_after}}, the observed proportion of malignant nodules. Because the update uses the external outcomes, this is a sensitivity analysis and not an external validation result.
