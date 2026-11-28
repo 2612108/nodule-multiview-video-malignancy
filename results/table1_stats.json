@@ -1,0 +1,60 @@
+{
+ "luna25": {
+  "n_pt": 2120,
+  "n_linked": 2120,
+  "age_median": 62.0,
+  "age_q1": 58.0,
+  "age_q3": 66.0,
+  "n_female": 909,
+  "pct_female": 0.42877358490566037,
+  "n_white": 1975,
+  "pct_white": 0.9316037735849056,
+  "n_black": 69,
+  "pct_black": 0.032547169811320754
+ },
+ "independent": {
+  "n_pt": 648,
+  "n_linked": 648,
+  "age_median": 62.0,
+  "age_q1": 58.0,
+  "age_q3": 67.0,
+  "n_female": 246,
+  "pct_female": 0.37962962962962965,
+  "n_white": 600,
+  "pct_white": 0.9259259259259259,
+  "n_black": 24,
+  "pct_black": 0.037037037037037035
+ },
+ "lidc_like": {
+  "n_pt": 356,
+  "n_linked": 356,
+  "age_median": 61.0,
+  "age_q1": 57.0,
+  "age_q3": 66.0,
+  "n_female": 148,
+  "pct_female": 0.4157303370786517,
+  "n_white": 330,
+  "pct_white": 0.9269662921348315,
+  "n_black": 10,
+  "pct_black": 0.028089887640449437
+ },
+ "brock_linked": {
+  "n_pt": 388,
+  "n_linked": 388,
+  "age_median": 63.0,
+  "age_q1": 59.0,
+  "age_q3": 68.0,
+  "n_female": 155,
+  "pct_female": 0.39948453608247425,
+  "n_white": 361,
+  "pct_white": 0.9304123711340206,
+  "n_black": 14,
+  "pct_black": 0.03608247422680412,
+  "attenuation": {
+   "solid": 460,
+   "part_solid": 51,
+   "nonsolid": 72
+  },
+  "n": 583
+ }
+}

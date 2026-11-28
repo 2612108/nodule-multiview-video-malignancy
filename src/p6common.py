@@ -41,7 +41,34 @@ class DummyEncoder(nn.Module):
 ENCODERS = {  # name: (hub id, input kwarg, frame size)
     "videomae-base": ("MCG-NJU/videomae-base", "pixel_values", 224),
     "vjepa2": ("facebook/vjepa2-vitl-fpc64-256", "pixel_values_videos", 256),
+    "videomaev2": ("OpenGVLab/VideoMAEv2-Base", "pixel_values", 224),
 }
+VMAEV2_REV = "78c337a418cc4adaf7f1ff6c7ba343418393966b"  # pinned hub commit; remote code reviewed 28/11/2026 (pure ViT definition)
+
+
+class VideoMAEv2Wrap(nn.Module):
+    """VideoMAE v2 (remote code) takes (B, C, T, H, W) and returns the fc_norm mean-pooled feature; wrap it to the shared
+    interface (pixel_values (B, T, C, H, W) -> last_hidden_state (B, 1, 768)), so encode() mean(1) returns that feature."""
+    def __init__(self, m):
+        super().__init__(); self.m = m
+
+    def forward(self, pixel_values=None):
+        return type("O", (), {"last_hidden_state": self.m.forward_features(pixel_values.permute(0, 2, 1, 3, 4))[:, None]})()
+
+
+def load_videomaev2(hub):
+    """transformers 5.x from_pretrained breaks on this 4.38-era remote code (missing all_tied_weights_keys), so the backbone class
+    is built from the pinned, reviewed modeling file and the safetensors weights are loaded directly (strict)."""
+    import importlib.util; from huggingface_hub import hf_hub_download; from safetensors.torch import load_file
+    d = os.path.dirname(hf_hub_download(hub, "modeling_videomaev2.py", revision=VMAEV2_REV))
+    cfg = json.load(open(hf_hub_download(hub, "config.json", revision=VMAEV2_REV)))["model_config"]
+    src = open(f"{d}/modeling_videomaev2.py").read().replace("from .modeling_config import VideoMAEv2Config", "VideoMAEv2Config = None")
+    mod = type(sys)("videomaev2_pinned"); exec(compile(src, f"{d}/modeling_videomaev2.py", "exec"), mod.__dict__)
+    net = mod.VisionTransformer(**{k: v for k, v in cfg.items()})
+    sd = load_file(hf_hub_download(hub, "model.safetensors", revision=VMAEV2_REV)); sd = {k[len("model."):] if k.startswith("model.") else k: v for k, v in sd.items()}
+    miss, unexp = net.load_state_dict(sd, strict=False)
+    assert not unexp and all(k.startswith("head") for k in miss), (miss, unexp)
+    return net
 
 
 def load_encoder(name, dev, dry=False):
@@ -51,6 +78,8 @@ def load_encoder(name, dev, dry=False):
         from transformers import VideoMAEModel; m = VideoMAEModel.from_pretrained(hub)
     elif name == "vjepa2":
         from transformers import VJEPA2Model; m = VJEPA2Model.from_pretrained(hub)
+    elif name == "videomaev2":
+        m = VideoMAEv2Wrap(load_videomaev2(hub))
     return m.to(dev).half().eval(), kw, size
 
 

@@ -8,9 +8,9 @@
 
 ^1^ Faculty of Electrical and Electronics Engineering, HCMC University of Technology and Engineering (HCMUTE), Ho Chi Minh City, Vietnam
 
-**Correspondence to:** Thanh-Nghia Nguyen, PhD. Faculty of Electrical and Electronics Engineering, HCMC University of Technology and Engineering (HCMUTE), 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam. Email: nghiant@hcmute.edu.vn. ORCID: 0000-0001-7366-2257. Telephone: TODO.
+**Correspondence to:** Thanh-Nghia Nguyen, PhD. Faculty of Electrical and Electronics Engineering, HCMC University of Technology and Engineering (HCMUTE), 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam. Email: nghiant@hcmute.edu.vn. ORCID: 0000-0001-7366-2257. Telephone: [AUTHORS TO FILL].
 
-Quang-Tuyen Lai, ORCID 0009-0003-9898-9696. Degrees: TODO (both authors).
+Quang-Tuyen Lai, ORCID 0009-0003-9898-9696. Degrees: [AUTHORS TO FILL] (both authors).
 
 ---
 
@@ -40,7 +40,7 @@ Radiologists do not read a nodule as a fixed cube. They scroll through it and ch
 
 ### Objective
 
-We developed a nodule malignancy risk model from rotating-plane clips encoded by a frozen video model and validated it externally in the National Lung Screening Trial (NLST). We prespecified four hypotheses: that learned view weighting (V4) is non-inferior to an in-house 3D CNN (H1), better than the Brock model (H2) and better than an axial-only clip (H3), and that its view weights concentrate on fewer, more oblique directions in nodules with more spiculation and lobulation (H4). We present this article in accordance with the TRIPOD+AI reporting checklist (available at TODO) (34).
+We developed a nodule malignancy risk model from rotating-plane clips encoded by a frozen video model and validated it externally in the National Lung Screening Trial (NLST). We prespecified four hypotheses: that learned view weighting (V4) is non-inferior to an in-house 3D CNN (H1), better than the Brock model (H2) and better than an axial-only clip (H3), and that its view weights concentrate on fewer, more oblique directions in nodules with more spiculation and lobulation (H4). We present this article in accordance with the TRIPOD+AI reporting checklist (available as a supplementary file) (34). The intended use is research: a malignancy risk estimate for a screen-detected nodule whose center is known, to be read alongside clinical risk models; the model is not intended for clinical use without local validation.
 
 ## Methods
 
@@ -50,7 +50,7 @@ This was a retrospective prediction model development and external validation st
 
 **Development set.** The LUNA25 public training set (35,36), built from NLST CT examinations following the LUNA16 design (37), provided 6,163 annotated nodules (555 malignant, 9.0%) from 2,120 participants. All model fitting and tuning used participant-level five-fold cross-validation with a fixed split (participants shuffled with seed 42), the same split used for every comparator.
 
-**External test set.** CT examinations and three expert annotation collections for NLST participants (38) were retrieved from the National Cancer Institute Imaging Data Commons (39,40): NLST-Sybil tumor boxes (13,41), NLSTSeg lesion segmentations (42), and LIDC-protocol multi-reader nodule annotations in 501 participants (LIDC-annot-NLST501) (43,44). The reference standard was the NLST outcome record: a lesion was malignant if it was an annotated cancer, and benign if it was an LIDC-protocol nodule in a participant never diagnosed with lung cancer during the trial. Of 4,519 annotated lesions, 1,051 had no reliable reference standard and were excluded, leaving 3,468 nodules (1,301 malignant) in 970 participants. Because LUNA25 is drawn from NLST, the 322 participants (851 nodules) who were also in LUNA25 were excluded from the primary analysis. The primary external set therefore comprised 2,617 nodules (745 malignant, 28.5%) from 648 participants (Figure 1). Malignant nodules came from NLST-Sybil (n=372), NLSTSeg (n=307) and the LIDC-protocol readings (n=66); all 1,872 benign nodules came from the LIDC-protocol readings. Two secondary external sets were analyzed: LIDC-protocol nodules only (1,938 nodules, 66 malignant, 356 participants), in which benign and malignant nodules were annotated the same way, and all labelled nodules. NLST data were never used for training, tuning or view selection.
+**External test set.** CT examinations and three expert annotation collections for NLST participants (38) were retrieved from the National Cancer Institute Imaging Data Commons (39,40): NLST-Sybil tumor boxes (13,41), NLSTSeg lesion segmentations (42), and LIDC-protocol multi-reader nodule annotations in 501 participants (LIDC-annot-NLST501) (43,44). The reference standard was the NLST outcome record: a lesion was malignant if it was an annotated cancer, and benign if it was an LIDC-protocol nodule in a participant never diagnosed with lung cancer during the trial. Of 4,519 annotated lesions, 1,051 had no reliable reference standard and were excluded, leaving 3,468 nodules (1,301 malignant) in 970 participants. Because LUNA25 is drawn from NLST, the 322 participants (851 nodules) who were also in LUNA25 were excluded from the primary analysis. The primary external set therefore comprised 2,617 nodules (745 malignant, 28.5%) from 648 participants (Figure 1). Malignant nodules came from NLST-Sybil (n=372), NLSTSeg (n=307) and the LIDC-protocol readings (n=66); all 1,872 benign nodules came from the LIDC-protocol readings. Two secondary external sets were analyzed: LIDC-protocol nodules only (1,938 nodules, 66 malignant, 356 participants), in which benign and malignant nodules were annotated the same way, and all labelled nodules. NLST data were never used for training, tuning or view selection. NLST enrolled participants between August 2002 and April 2004 and performed three annual screening rounds (2); all CT examinations used here come from those rounds.
 
 **Interpretability sets.** The LIDC-IDRI collection (44) provided 2,651 nodules from 875 patients with up to four readers' ratings; the median spiculation, lobulation, margin and malignancy ratings were used. CIRDataset (45,46) provided 883 LIDC nodules with radiologist-checked spiculation and lobulation spike annotations (21). These sets were used only to interpret the view weights and never to train the risk model.
 
@@ -72,15 +72,15 @@ The in-house 3D CNN was a residual 3D CNN classifier that reads the central 32×
 
 ### Outcomes and hypotheses
 
-The outcome was malignancy of the nodule. Discrimination was measured by the AUC. The prespecified hypotheses on the primary external set were: H1, non-inferiority of V4 to the 3D CNN (lower bound of the 95% CI of AUC(V4)−AUC(CNN) above −0.03); H2, AUC(V4) greater than AUC(Brock) on Brock-linked nodules; H3, AUC(V4) greater than AUC(V1). H4 concerned interpretability: in LIDC, the per-nodule weight concentration (1 minus the normalized entropy of the 13 weights) should increase with median spiculation and with median lobulation (both Spearman rho >0, P<0.05; the H4 P value was the larger of the two), and the weight on oblique axes (the 10 axes with at least two non-zero direction components) was expected to increase as well; in CIRDataset, the top-weighted clip was expected to sample more spike voxels than the other clips of the same nodule (spike coverage = fraction of spike voxels within 0.5 mm of one of the 16 planes; paired two-sided Wilcoxon signed-rank test in nodules with at least 20 spike voxels). Holm correction was applied across H1–H4 (48).
+The outcome was malignancy of the nodule. Discrimination was measured by the AUC. The prespecified hypotheses on the primary external set were: H1, non-inferiority of V4 to the 3D CNN (lower bound of the 95% CI of AUC(V4)−AUC(CNN) above −0.03); H2, AUC(V4) greater than AUC(Brock) on Brock-linked nodules; H3, AUC(V4) greater than AUC(V1). H4 concerned interpretability: in LIDC, the per-nodule weight concentration (1 minus the normalized entropy of the 13 weights) should increase with median spiculation and with median lobulation (both Spearman rho >0, P<0.05; the H4 P value was the larger of the two), and the weight on oblique axes (the 10 axes with at least two non-zero direction components) was expected to increase as well; in CIRDataset, the top-weighted clip was expected to sample more spike voxels than the other clips of the same nodule (spike coverage = fraction of spike voxels within 0.5 mm of one of the 16 planes; paired two-sided Wilcoxon signed-rank test in nodules with at least 20 spike voxels). Holm correction was applied across H1–H4 (48). The outcome came from the NLST record, in which lung cancer diagnoses were confirmed from medical and pathology records during the trial, before and independent of this study, so outcome assessment was blind to all index model scores.
 
 ### Secondary analyses
 
-Secondary analyses, all labelled exploratory, were: AUCs on the two secondary external sets; paired AUC differences between V4 and FMCIB, nodule size and V3; DeLong tests (49) for V4 versus the CNN as a sensitivity check that ignores clustering; calibration of V4 after logistic recalibration fitted on LUNA25 out-of-fold scores only (calibration slope and calibration-in-the-large) (50); decision curve analysis over threshold probabilities of 1–20% (51); sensitivity and specificity of V4 and Brock at a 10% risk threshold on Brock-linked nodules; subgroups by automatic diameter (<6, 6–<8, 8–<15, ≥15 mm) and, on Brock-linked nodules, by attenuation; a view-budget curve of AUC against the number of axes (1, 3, 7 and 13 fixed axes; learned top-1, top-3 and all 13); and the same analyses with V-JEPA 2, with the four encoder differences (V1–V4) Holm-adjusted as a separate family.
+Secondary analyses, all labelled exploratory, were: AUCs on the two secondary external sets; paired AUC differences between V4 and FMCIB, nodule size and V3; DeLong tests (49) for V4 versus the CNN as a sensitivity check that ignores clustering; calibration of V4 after logistic recalibration fitted on LUNA25 out-of-fold scores only (calibration slope and calibration-in-the-large) (50); decision curve analysis over threshold probabilities of 1–20% (51); sensitivity and specificity of V4 and Brock at a 10% risk threshold on Brock-linked nodules; subgroups by automatic diameter (<6, 6–<8, 8–<15, ≥15 mm) and, on Brock-linked nodules, by attenuation; subgroups by sex and by age (<65 vs. ≥65 years) as an exploratory fairness check; a view-budget curve of AUC against the number of axes (1, 3, 7 and 13 fixed axes; learned top-1, top-3 and all 13); and the same analyses with V-JEPA 2, with the four encoder differences (V1–V4) Holm-adjusted as a separate family.
 
 ### Statistical analysis
 
-The unit of analysis was the nodule and the resampling unit was the participant. All 95% CIs and paired differences came from participant-level bootstrap with 2,000 replicates (52). Tests were two-sided except the non-inferiority test in H1. No threshold, hyperparameter or view was chosen on NLST, LIDC-IDRI or CIRDataset. All numbers in this report were generated by script from the stored result files. Analyses used Python 3 with PyTorch, Hugging Face Transformers 5.24, scikit-learn and SciPy.
+The unit of analysis was the nodule and the resampling unit was the participant. All 95% CIs and paired differences came from participant-level bootstrap with 2,000 replicates (52). Tests were two-sided except the non-inferiority test in H1. No threshold, hyperparameter or view was chosen on NLST, LIDC-IDRI or CIRDataset. All numbers in this report were generated by script from the stored result files. Analyses used Python 3 with PyTorch, Hugging Face Transformers 5.24, scikit-learn and SciPy. No formal sample size calculation was possible because the external data were fixed; with 2,617 nodules and 745 malignant, the protocol anticipated a 95% CI half-width of about 0.015 for the paired AUC difference in H1. The study protocol and its amendments were written before the external data were scored and are available from the corresponding author on request; the study was not registered. Patients and the public were not involved in the design, conduct or reporting of this study.
 
 ### Changes from the protocol
 
@@ -92,7 +92,7 @@ The authors are accountable for all aspects of the work in ensuring that questio
 
 ### Use of artificial intelligence tools
 
-TODO (AME 5W1H; see end of manuscript).
+Claude Opus 5.5 (Anthropic) was used to support programming, statistical analysis and drafting of the text; the authors verified all code, numbers, references and text (details in the Footnote).
 
 ## Results
 
@@ -120,7 +120,7 @@ AUC rose with the number of fixed axes: 0.855 (95% CI: 0.832–0.876) with one a
 
 After recalibration on LUNA25 only, V4 underestimated risk in NLST (calibration-in-the-large 1.20; slope 1.21). In the lowest decile, predicted risk was 0.6% against an observed 3.8%; in the highest, 50.8% against 84.4% (Figure 4A). This reflects the higher proportion of malignant nodules in the external set (28.5%) than in LUNA25 (9.0%). In decision curve analysis on the primary external set, V4 gave a higher net benefit than treating all nodules only at thresholds of 17% and above; the CNN did so from 8% (Figure 4B). At a 10% threshold, net benefit was 0.184 for V4, 0.213 for the CNN and 0.205 for treat-all. On Brock-linked nodules, V4 gave a higher net benefit than Brock at every threshold (at 10%, 0.494 vs. 0.378), but neither exceeded treat-all (0.678) because most of these nodules were malignant (Figure 4C). At a 10% risk threshold, V4 had a sensitivity of 70.3% and a specificity of 84.6%, and Brock 53.6% and 90.5%.
 
-By size (Table 4), V4 performed best in nodules of 8–<15 mm (AUC 0.923 (95% CI: 0.893–0.950)) and was weakest below 6 mm (0.776 (95% CI: 0.730–0.816), against 0.887 (95% CI: 0.859–0.913) for the CNN), where most benign nodules lay. The ≥15 mm subgroup had only 5 benign nodules and wide intervals.
+By size (Table 4), V4 performed best in nodules of 8–<15 mm (AUC 0.923 (95% CI: 0.893–0.950)) and was weakest below 6 mm (0.776 (95% CI: 0.730–0.816), against 0.887 (95% CI: 0.859–0.913) for the CNN), where most benign nodules lay. The ≥15 mm subgroup had only 5 benign nodules and wide intervals. By participant characteristics, the AUC of V4 was 0.872 (95% CI: 0.843–0.898) in men and 0.851 (95% CI: 0.807–0.889) in women, and 0.856 (95% CI: 0.823–0.888) below and 0.873 (95% CI: 0.836–0.906) from 65 years; the CNN was higher than V4 in every one of these subgroups (Table S1).
 
 ### View weights and radiologist-rated features (H4)
 
@@ -140,7 +140,7 @@ A frozen video model that had never seen a CT image, shown a nodule as short cli
 
 The study has several strengths. The hypotheses, margins and comparators were fixed before the external data were scored, and negative results are reported as such. All comparators used the same blocks, folds and HU window. The external set excluded every participant in the development data, and the result held on a subset in which benign and malignant nodules were annotated the same way. The view weights were checked against two independent kinds of radiologist information: reader ratings and spike annotations.
 
-There are also limitations. First, both the development and external data come from the NLST, so this is external validation on new participants and annotations rather than on a new population, scanner park or era. Second, in the primary external set, malignant nodules came mainly from cancer annotations and benign nodules from LIDC-protocol readings, and malignant nodules were much larger. This may inflate all AUCs; the LIDC-protocol subset, which avoids the source difference but has few cancers (66), gave the same ordering. Third, the Brock comparison used a subset with 71.0% malignant nodules, family history was unavailable, and NLST nodule records had to be linked to annotations, so Brock performance may be underestimated or overestimated. Fourth, calibration transferred poorly because the proportion of malignant nodules differed greatly between the sets; local recalibration would be needed before clinical use. Fifth, the in-house CNN is a single strong comparator; we did not compare with commercial tools. Sixth, the rotation test–retest analysis was not done and one planned encoder was not run. Finally, the video encoders were used frozen; fine-tuning could change the comparison with the CNN.
+There are also limitations. First, both the development and external data come from the NLST, so this is external validation on new participants and annotations rather than on a new population, scanner park or era. NLST participants were mostly White (92.6% of the external set and 93.2% of LUNA25) and Black participants were few (24 participants, 3.7%), so performance in other groups, which carry a different burden of lung cancer, is unknown. Second, in the primary external set, malignant nodules came mainly from cancer annotations and benign nodules from LIDC-protocol readings, and malignant nodules were much larger. This may inflate all AUCs; the LIDC-protocol subset, which avoids the source difference but has few cancers (66), gave the same ordering. Third, the Brock comparison used a subset with 71.0% malignant nodules, family history was unavailable, and NLST nodule records had to be linked to annotations, so Brock performance may be underestimated or overestimated. Fourth, calibration transferred poorly because the proportion of malignant nodules differed greatly between the sets; local recalibration would be needed before clinical use. Fifth, the in-house CNN is a single strong comparator; we did not compare with commercial tools. Sixth, the rotation test–retest analysis was not done and one planned encoder was not run. Finally, the video encoders were used frozen; fine-tuning could change the comparison with the CNN.
 
 ### Comparison with similar research
 
@@ -152,7 +152,7 @@ Several explanations are possible for the gap to the CNN. The CNN was trained en
 
 ### Implications and actions needed
 
-Rotating-plane clips are a simple way to give any frozen video model access to a 3D nodule. As video models improve, as V-JEPA 2 did over VideoMAE here, the gap to dedicated CT models may shrink without new CT training. For now, a dedicated 3D CNN is the better risk model, and learned view weights should not be presented to radiologists as an explanation of spiculation. Future work should test fine-tuned video encoders, other populations and scanners, the rotation stability of the score, and supervised alignment of the view weights with reader annotations.
+Rotating-plane clips are a simple way to give any frozen video model access to a 3D nodule. As video models improve, as V-JEPA 2 did over VideoMAE here, the gap to dedicated CT models may shrink without new CT training. For now, a dedicated 3D CNN is the better risk model, and learned view weights should not be presented to radiologists as an explanation of spiculation. Future work should test fine-tuned video encoders, other populations and scanners, the rotation stability of the score, and supervised alignment of the view weights with reader annotations. Use outside research would need the nodule center from a reader or a detector, a CT volume resampled to 1 mm, and a defined rule for nodules near the scan edge, where the block is padded with air; no other user input or expertise is required, but local recalibration would be needed (see Calibration).
 
 ## Conclusions
 
@@ -166,13 +166,13 @@ The authors thank the teams who made the LUNA25, NLST, LIDC-IDRI, NLST-Sybil, NL
 
 ## Footnote
 
-*Reporting Checklist:* The authors have completed the TRIPOD+AI reporting checklist. Available at: TODO.
+*Reporting Checklist:* The authors have completed the TRIPOD+AI reporting checklist (supplementary file).
 
 *Data Sharing Statement:* All imaging data are public (see the data sources in the Methods). Code and derived per-nodule scores are available from the corresponding author on reasonable request.
 
 *Funding:* This research received no specific funding.
 
-*Conflicts of Interest:* All authors have completed the ICMJE uniform disclosure form (TODO). The authors have no conflicts of interest to declare.
+*Conflicts of Interest:* All authors have completed the ICMJE uniform disclosure form. The authors have no conflicts of interest to declare.
 
 *Ethical Statement:* The authors are accountable for all aspects of the work in ensuring that questions related to the accuracy or integrity of any part of the work are appropriately investigated and resolved. The study was conducted in accordance with the Declaration of Helsinki and its subsequent amendments. This retrospective study used only publicly available, de-identified data; institutional review board approval and informed consent were therefore not required.
 
@@ -191,9 +191,12 @@ The authors thank the teams who made the LUNA25, NLST, LIDC-IDRI, NLST-Sybil, NL
 | Participants, n | 2,120 | 648 | 356 | — |
 | Nodules, n | 6,163 | 2,617 | 1,938 | 583 |
 | Malignant nodules, n (%) | 555 (9.0%) | 745 (28.5%) | 66 | 414 (71.0%) |
+| Age, years, median (IQR) | 62 (58–66) | 62 (58–67) | 61 (57–66) | 63 (59–68) |
+| Female participants, n (%) | 909 (42.9%) | 246 (38.0%) | 148 (41.6%) | 155 (39.9%) |
 | Annotated diameter, median (IQR) | — | 5.7 mm (IQR, 4.5–12.0 mm) | — | — |
+| Attenuation: solid / part-solid / nonsolid, n | — | — | — | 460 / 51 / 72 |
 
-NLST, National Lung Screening Trial; IQR, interquartile range. TODO: age, sex and attenuation by set.
+Age at NLST randomization and sex from the NLST participant file. Attenuation from the NLST radiologist record, available only for nodules linked to that record. NLST, National Lung Screening Trial; IQR, interquartile range.
 
 **Table 2. Discrimination on the external sets (AUC with 95% CI)**
 
@@ -240,7 +243,7 @@ AUC, area under the receiver operating characteristic curve; CI, confidence inte
 
 **Figure 1.** Flow of nodules and participants. LUNA25, development set; NLST, National Lung Screening Trial; LIDC-IDRI and CIRDataset were used only for interpretability.
 
-**Figure 2.** Construction of rotating-plane clips. For each of 13 axes through the nodule center, 16 planes containing the axis are sampled from 0° to 180° (48 mm field of view, 224×224 pixels). TODO: final figure with an LIDC-IDRI example (file kept outside the code repository).
+**Figure 2.** Construction of rotating-plane clips, shown for one LIDC-IDRI nodule (18.8 mm; median spiculation rating 5). (A) The 13 rotation axes through the nodule center: 3 orthogonal, 6 face-diagonal and 4 body-diagonal. (B) Six of the 16 frames of one clip per axis type; each frame is a 48 mm plane (224×224 pixels) containing the axis, turned from 0° to 168.75° in 11.25° steps. The bottom row shows the axial-only clip (V1): 16 parallel axial planes 2 mm apart. Window −1,000 to 400 HU. HU, Hounsfield units.
 
 **Figure 3.** AUC with 95% CI on the primary external set for the comparators (gray) and the four view settings with VideoMAE (blue circles) and V-JEPA 2 (orange diamonds). The vertical line marks the 3D CNN. AUC, area under the receiver operating characteristic curve; CNN, convolutional neural network.
 

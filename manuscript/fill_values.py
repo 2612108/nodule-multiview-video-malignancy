@@ -1,6 +1,6 @@
 """Bài 6 (TLCR): fill {{key}} placeholders and [@cite] keys in manuscript_src.md from results/*.json and refs.json.
 Writes manuscript_filled.md. Every number in the text comes from here.   python fill_values.py [--print]"""
-import json, re, sys, os
+import os, json, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); R = f"{H}/../results"
 J = lambda f: json.load(open(f"{R}/{f}"))
 E, EJ, B, I, ST, GO = J("external.json"), J("external_vjepa2.json"), J("budget.json"), J("interpret.json"), J("cohort_stats.json"), J("gonogo.json")
@@ -105,6 +105,22 @@ for r in B["learned"]: V[f"bud_l{r['n_axes']}"] = ci(r)
 # encoder comparison (V-JEPA 2 - VideoMAE), Holm over 4 settings
 for k, d in EC["settings"].items(): V[f"enc_{k}"] = cis(d["diff_vjepa2_minus_videomae"]); V[f"enc_{k}_p"] = P(d["p_holm"])
 
+# Table 1 demographics (aggregate, results/table1_stats.json)
+T1 = J("table1_stats.json")
+for k, d in T1.items():
+    V[f"t1_{k}_age"] = f"{d['age_median']:.0f} ({d['age_q1']:.0f}–{d['age_q3']:.0f})"; V[f"t1_{k}_fem"] = f"{n(d['n_female'])} ({pct(d['pct_female'])})"
+a_ = T1["brock_linked"]["attenuation"]; V["t1_att"] = f"{n(a_['solid'])} / {n(a_['part_solid'])} / {n(a_['nonsolid'])}"
+assert sum(a_.values()) == T1["brock_linked"]["n"]
+
+for k, d in T1.items():
+    V[f"t1_{k}_white"] = pct(d["pct_white"]); V[f"t1_{k}_black"] = f"{n(d['n_black'])} participants, {pct(d['pct_black'])}"
+# sex / age subgroups (exploratory fairness check, results/subgroup_demo.json)
+SD = J("subgroup_demo.json"); _sdk = {"male": "male", "female": "female", "age <65 y": "age_65_y", "age >=65 y": "age_65_y_2"}
+for g, d in SD.items():
+    for m in ("V4", "CNN", "FMCIB"): V[f"sd_{_sdk[g]}_{m}"] = ci(d[m])
+    V[f"sd_{_sdk[g]}_n"] = n(d["n"]); V[f"sd_{_sdk[g]}_m"] = n(d["n_malig"])
+assert all(SD[g]["CNN"]["est"] > SD[g]["V4"]["est"] for g in SD)
+
 # --------------------------------------------------------------------------------------------------- text fill
 REF = json.load(open(f"{H}/refs.json"))
 
@@ -136,7 +152,12 @@ def fill(src):
 if __name__ == "__main__":
     if "--print" in sys.argv:
         for k in sorted(V): print(f"{k} = {V[k]}")
+    import datetime
+    V["title"] = open(f"{H}/manuscript_src.md").readline()[2:].strip(); V["date"] = f"{datetime.date.today():%d %B %Y}".lstrip("0")
     out, miss, order = fill("manuscript_src.md")
     open(f"{H}/manuscript_filled.md", "w").write(out)
+    for src in ("supplement_src.md", "cover_letter.md"):
+        if os.path.exists(f"{H}/{src}"):
+            o2, m2, _ = fill(src); miss += m2; open(f"{H}/{src.replace('_src', '').replace('.md', '')}_filled.md", "w").write(o2.partition("<!--REFERENCES-->")[0])
     unused = [k for k in REF if k not in order]
     print(f"refs cited {len(order)}; unused in refs.json: {unused}; unresolved keys: {miss}")

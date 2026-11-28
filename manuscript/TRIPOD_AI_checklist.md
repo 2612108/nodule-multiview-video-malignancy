@@ -1,0 +1,58 @@
+# TRIPOD+AI checklist
+
+Rotating-plane video encoding of lung nodules for malignancy risk on screening CT (Translational Lung Cancer Research, Original Article). Items follow the TRIPOD+AI statement (Collins et al., BMJ 2024;385:e078378). Locations refer to sections of the manuscript file; page and line numbers to be added from the final typeset file if requested by the editorial office.
+
+| Item | Topic | Where reported |
+|---|---|---|
+| 1 | Title: development and/or evaluation, prediction of malignancy, target population | Title (development + external validation, screening CT) |
+| 2 | Abstract (TRIPOD+AI for Abstracts) | Abstract |
+| 3a | Background: health-care context, rationale | Introduction – Background |
+| 3b | Target population and intended use in the care pathway | Introduction – Objective (intended use: research; risk estimate for a screen-detected nodule with known center) |
+| 3c | Known health inequalities | Discussion – Strengths and limitations (NLST mostly White participants; performance in other groups unknown); Table 1 |
+| 4 | Objectives (development and validation) | Introduction – Objective |
+| 5a | Data sources, separately for development and evaluation | Methods – Study design and data sources |
+| 5b | Dates of data collection | Methods – External test set (NLST enrolment August 2002–April 2004; three annual screening rounds) |
+| 6a | Setting, eligibility | Methods – data sources |
+| 6b | Eligibility criteria | Methods – data sources (reference standard; exclusion of LUNA25 overlap) |
+| 6c | Treatments received | Not applicable (screening CT before diagnosis) |
+| 7 | Data preparation and quality checks | Methods – Image preprocessing and rotating-plane clips |
+| 8a | Outcome definition and how assessed | Methods – external test set (NLST outcome record) |
+| 8b | Qualifications of outcome assessors; blinding | Methods – External test set; Outcomes (NLST outcome record, confirmed from medical and pathology records by the trial) |
+| 8c | Outcome assessed blind to predictors | Methods – Outcomes (outcome recorded by the trial, blind to all index model scores) |
+| 9a | Choice of predictors (image) | Methods – Index models, Comparators |
+| 9b | Predictor definitions | Methods – clips, encoders |
+| 9c | Assessor qualifications for predictors | Brock variables from NLST radiologist record (Methods – Comparators) |
+| 10 | Sample size | Methods – Statistical analysis (fixed external data; anticipated 95% CI half-width about 0.015) |
+| 11 | Missing data | Methods – Comparators (family history set to 0; complete-case Brock); unlabelled lesions excluded |
+| 12a | How data were used (development/evaluation) | Methods – data sources and Index models (5-fold, no NLST tuning) |
+| 12b | Partitioning by participant | Methods – participant-level split |
+| 12c | Predictor handling | Methods – Index models (standardization) |
+| 12d | Model type, building, hyperparameter tuning, internal validation | Methods – Index models (nested C; V4 training details) |
+| 12e | Heterogeneity across clusters/centers | Subgroups (size, attenuation); single trial – state |
+| 12f | Performance measures and comparisons | Methods – Outcomes and hypotheses; Statistical analysis |
+| 12g | Model updating (recalibration) | Methods – Secondary analyses (recalibration on LUNA25 only) |
+| 13 | Class imbalance | Methods – class weighting in probes and V4 loss |
+| 14 | Fairness | Methods – Secondary analyses; Results – Calibration, clinical utility and subgroups; Table S1 (sex and age subgroups) |
+| 15 | Model output and thresholds | Methods – probability output; 10% threshold for operating point |
+| 16 | Differences between development and evaluation data | Results – calibration (prevalence 9.0% vs 28.5%); Discussion limitations |
+| 17 | Ethical approval | Methods – Ethical statement |
+| 18a | Funding | Footnote – Funding (none) |
+| 18b | Conflicts of interest | Footnote – Conflicts of Interest (ICMJE forms) |
+| 18c | Protocol | Methods – Statistical analysis (protocol written before external scoring; available on request) |
+| 18d | Registration | Methods – Statistical analysis (not registered) |
+| 18e | Data sharing | Footnote – Data Sharing Statement |
+| 18f | Code sharing | Footnote – Data Sharing Statement (on request) |
+| 19 | Patient and public involvement | Methods – Statistical analysis (no patient or public involvement) |
+| 20a | Flow of participants | Figure 1 |
+| 20b | Participant characteristics | Table 1 (age, sex, attenuation) |
+| 20c | Comparison development vs evaluation distributions | Table 1 |
+| 21 | Number of participants/outcomes in each analysis | Results; Tables 2–4 |
+| 22 | Full model specification | Methods – Index models; Footnote – Data Sharing Statement (code and weights on request) |
+| 23a | Performance with CIs, including calibration | Results; Tables 2–3; Figure 4 |
+| 23b | Heterogeneity / subgroups | Table 4 |
+| 24 | Model updating results | Results – calibration after recalibration |
+| 25 | Interpretation, including fairness | Discussion – Key findings, Explanations |
+| 26 | Limitations | Discussion – Strengths and limitations |
+| 27a | Handling of poor-quality or unavailable input data at deployment | Discussion – Implications and actions needed (edge padding, 1 mm resampling) |
+| 27b | User interaction / expertise needed | Discussion – Implications and actions needed (nodule center required; no other user input) |
+| 27c | Future research / implications | Discussion – Implications and actions needed |
