@@ -1,0 +1,5 @@
+V1 {"luna25_oof_auc": 0.7442733032604645, "C_per_fold": [0.003, 0.003, 0.001, 0.001, 0.003], "external_sets": ["nlst"]}
+V2 {"luna25_oof_auc": 0.8097126370307539, "C_per_fold": [0.01, 0.01, 0.01, 0.03, 0.01], "external_sets": ["nlst"]}
+V3 {"luna25_oof_auc": 0.8317416560640527, "C_per_fold": [0.01, 0.03, 0.01, 0.01, 0.01], "external_sets": ["nlst"]}
+B1 {"luna25_oof_auc": 0.7772002030561231, "C_per_fold": [0.003, 0.01, 0.01, 0.03, 0.01], "external_sets": ["nlst"]}
+B7 {"luna25_oof_auc": 0.8233000475511175, "C_per_fold": [0.003, 0.03, 0.01, 0.01, 0.01], "external_sets": ["nlst"]}

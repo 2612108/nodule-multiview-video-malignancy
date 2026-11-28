@@ -31,6 +31,7 @@ R = {
  "moor": "Moor M, Banerjee O, Abad ZSH, et al. Foundation models for generalist medical artificial intelligence. Nature 2023;616:259-65. doi: 10.1038/s41586-023-05881-4",
  "paschali": "Paschali M, Chen Z, Blankemeier L, et al. Foundation models in radiology: what, how, why, and why not. Radiology 2025;314:e240597. doi: 10.1148/radiol.240597",
  "videomae": "Tong Z, Song Y, Wang J, et al. VideoMAE: masked autoencoders are data-efficient learners for self-supervised video pre-training. In: Advances in Neural Information Processing Systems 35 (NeurIPS 2022). 2022:10078-93. doi: 10.52202/068431-0732",
+ "videomaev2": "Wang L, Huang B, Zhao Z, et al. VideoMAE V2: scaling video masked autoencoders with dual masking. In: 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). 2023:14549-60. doi: 10.1109/CVPR52729.2023.01398",
  "vjepa2": "Assran M, Bardes A, Fan D, et al. V-JEPA 2: self-supervised video models enable understanding, prediction and planning [preprint]. arXiv 2025. doi: 10.48550/arXiv.2506.09985",
  "kinetics": "Kay W, Carreira J, Simonyan K, et al. The Kinetics human action video dataset [preprint]. arXiv 2017. doi: 10.48550/arXiv.1705.06950",
  "surgvid": "Lee S, Rahul F, De S. Video-based assessment of surgical skills using frozen pretrained video foundation models. NPJ Digit Med 2026. doi: 10.1038/s41746-026-03249-2",

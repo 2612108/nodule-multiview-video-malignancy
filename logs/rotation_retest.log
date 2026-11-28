@@ -1,0 +1,93 @@
+Loading weights:   0%|          | 0/184 [00:00<?, ?it/s]Loading weights: 100%|██████████| 184/184 [00:00<00:00, 4044.08it/s]
+[transformers] [1mVideoMAEModel LOAD REPORT[0m from: MCG-NJU/videomae-base
+Key                                                                  | Status     |  | 
+---------------------------------------------------------------------+------------+--+-
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.weight          | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.weight           | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.output.dense.bias                | UNEXPECTED |  | 
+encoder_to_decoder.weight                                            | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.key.weight   | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.weight    | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.output.dense.weight              | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.weight | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.weight        | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_after.bias             | UNEXPECTED |  | 
+mask_token                                                           | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.value.bias   | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.layernorm_before.bias            | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.bias   | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.intermediate.dense.bias          | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.output.dense.bias      | UNEXPECTED |  | 
+decoder.decoder_layers.{0, 1, 2, 3}.attention.attention.query.weight | UNEXPECTED |  | 
+decoder.norm.weight                                                  | UNEXPECTED |  | 
+decoder.head.weight                                                  | UNEXPECTED |  | 
+decoder.head.bias                                                    | UNEXPECTED |  | 
+decoder.norm.bias                                                    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+rotation 0 (1000, 13, 768)
+rotation 1 (1000, 13, 768)
+rotation 2 (1000, 13, 768)
+rotation 3 (1000, 13, 768)
+rotation 4 (1000, 13, 768)
+rotation 5 (1000, 13, 768)
+rotation 6 (1000, 13, 768)
+rotation 7 (1000, 13, 768)
+rotation 8 (1000, 13, 768)
+rotation 9 (1000, 13, 768)
+{
+ "n": 1000,
+ "n_pt": 458,
+ "n_malig": 285,
+ "rotations": 10,
+ "encoder": "videomae-base",
+ "V3": {
+  "sd_prob_mean": 0.06578432023525238,
+  "sd_prob_mean_ci": [
+   0.06205734582617879,
+   0.06964587178081275
+  ],
+  "sd_prob_median": 0.054611705243587494,
+  "sd_prob_p90": 0.13371258676052095,
+  "sd_logit_mean": 0.7404802441596985,
+  "mean_abs_diff_vs_unrotated": 0.1046137586236,
+  "mean_abs_diff_ci": [
+   0.0989145390689373,
+   0.11097767539322376
+  ],
+  "icc_logit": 0.835511810184168,
+  "icc_logit_ci": [
+   0.8127976777630135,
+   0.8542435172989833
+  ],
+  "auc_unrotated": 0.8754410501778923,
+  "auc_rot_mean": 0.8627824806772175,
+  "auc_rot_min": 0.8405054594528278,
+  "auc_rot_max": 0.879263894000736
+ },
+ "V4": {
+  "sd_prob_mean": 0.06264632940292358,
+  "sd_prob_mean_ci": [
+   0.060346993431448934,
+   0.0652078565210104
+  ],
+  "sd_prob_median": 0.05923081934452057,
+  "sd_prob_p90": 0.10566068664193154,
+  "sd_logit_mean": 0.4459158778190613,
+  "mean_abs_diff_vs_unrotated": 0.07218313962221146,
+  "mean_abs_diff_ci": [
+   0.06900239251554012,
+   0.07546399105340242
+  ],
+  "icc_logit": 0.9042119773385194,
+  "icc_logit_ci": [
+   0.8926829655673144,
+   0.9129408467146785
+  ],
+  "auc_unrotated": 0.8529211139737455,
+  "auc_rot_mean": 0.8409682247576985,
+  "auc_rot_min": 0.8206305974727026,
+  "auc_rot_max": 0.8528180591338486
+ }
+}

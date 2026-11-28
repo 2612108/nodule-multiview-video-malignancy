@@ -1,0 +1,38 @@
+# Supplementary material
+
+{{title}}
+
+## Table S1. Discrimination by participant sex and age (primary external set; exploratory fairness check)
+
+| Subgroup | Nodules (malignant) | V4 | 3D CNN | FMCIB |
+|---|---|---|---|---|
+| Men | {{sd_male_n}} ({{sd_male_m}}) | {{sd_male_V4}} | {{sd_male_CNN}} | {{sd_male_FMCIB}} |
+| Women | {{sd_female_n}} ({{sd_female_m}}) | {{sd_female_V4}} | {{sd_female_CNN}} | {{sd_female_FMCIB}} |
+| Age <65 years | {{sd_age_65_y_n}} ({{sd_age_65_y_m}}) | {{sd_age_65_y_V4}} | {{sd_age_65_y_CNN}} | {{sd_age_65_y_FMCIB}} |
+| Age ≥65 years | {{sd_age_65_y_2_n}} ({{sd_age_65_y_2_m}}) | {{sd_age_65_y_2_V4}} | {{sd_age_65_y_2_CNN}} | {{sd_age_65_y_2_FMCIB}} |
+
+AUC with 95% CI (participant-level bootstrap). Sex and age at randomization from the NLST participant file. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CNN, convolutional neural network.
+
+## Table S2. Rotation test–retest ({{rt_n}} randomly drawn nodules of the primary external set, 10 random 3D rotations)
+
+| Measure | V4 (learned views) | V3 (13 axes, mean) |
+|---|---|---|
+| Mean per-nodule SD of predicted probability | {{rt_V4_sd}} | {{rt_V3_sd}} |
+| Mean absolute change from the unrotated prediction | {{rt_V4_dabs}} | {{rt_V3_dabs}} |
+| ICC(1,1) of the logit across rotations | {{rt_V4_icc}} | {{rt_V3_icc}} |
+| AUC without rotation | {{rt_V4_auc0}} | {{rt_V3_auc0}} |
+| AUC across rotations, range | {{rt_V4_auc_min}}–{{rt_V4_auc_max}} | {{rt_V3_auc_min}}–{{rt_V3_auc_max}} |
+
+VideoMAE-base encoder; the block was rotated about its center and all 13 clips were re-encoded. 95% CIs from participant-level bootstrap. ICC, intraclass correlation coefficient; AUC, area under the receiver operating characteristic curve.
+
+## Table S3. Secondary encoders compared with VideoMAE on the primary external set (difference in AUC, secondary minus VideoMAE)
+
+| View setting | V-JEPA 2 − VideoMAE | Holm-adjusted P | VideoMAE v2 − VideoMAE | Holm-adjusted P |
+|---|---|---|---|---|
+| V1 axial only | {{enc3j_V1}} | {{enc3j_V1_p}} | {{enc3v_V1}} | {{enc3v_V1_p}} |
+| V2 three axes | {{enc3j_V2}} | {{enc3j_V2_p}} | {{enc3v_V2}} | {{enc3v_V2_p}} |
+| V3 13 axes | {{enc3j_V3}} | {{enc3j_V3_p}} | {{enc3v_V3}} | {{enc3v_V3_p}} |
+| V4 learned views | {{enc3j_V4}} | {{enc3j_V4_p}} | {{enc3v_V4}} | {{enc3v_V4_p}} |
+
+Holm correction over the eight comparisons. Participant-level bootstrap, two-sided. AUC, area under the receiver operating characteristic curve.
+

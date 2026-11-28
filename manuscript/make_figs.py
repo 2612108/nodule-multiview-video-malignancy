@@ -43,18 +43,19 @@ def fig1():
 
 # Figure 3: AUC forest, primary external set, both encoders
 def fig3():
-    A, AJ = E["sets"]["independent"]["auc"], EJ["sets"]["independent"]["auc"]
-    rows = [("3D CNN", A["CNN"], None), ("FMCIB probe", A["FMCIB"], None), ("Nodule size", A["Size"], None)]
-    rows += [(f"{k} {lab}", A[k], AJ[k]) for k, lab in [("V1", "axial only"), ("V2", "3 axes"), ("V3", "13 axes, mean"), ("V4", "learned views")]]
-    fig, ax = plt.subplots(figsize=(3.5, 3.0)); y = list(range(len(rows)))[::-1]
-    for yi, (lab, a, b) in zip(y, rows):
+    A, AJ, AV = E["sets"]["independent"]["auc"], EJ["sets"]["independent"]["auc"], J("external_videomaev2.json")["sets"]["independent"]["auc"]
+    rows = [("3D CNN", A["CNN"], None, None), ("FMCIB probe", A["FMCIB"], None, None), ("Nodule size", A["Size"], None, None)]
+    rows += [(f"{k} {lab}", A[k], AJ[k], AV[k]) for k, lab in [("V1", "axial only"), ("V2", "3 axes"), ("V3", "13 axes, mean"), ("V4", "learned views")]]
+    fig, ax = plt.subplots(figsize=(3.5, 3.4)); y = list(range(len(rows)))[::-1]
+    for yi, (lab, a, b, c) in zip(y, rows):
         if b is None:
             ax.errorbar(a["est"], yi, xerr=[[a["est"] - a["ci"][0]], [a["ci"][1] - a["est"]]], fmt="s", color=C4, ms=4, lw=1)
         else:
-            ax.errorbar(a["est"], yi + 0.15, xerr=[[a["est"] - a["ci"][0]], [a["ci"][1] - a["est"]]], fmt="o", color=C1, ms=4, lw=1, label="VideoMAE" if lab.startswith("V1") else None)
-            ax.errorbar(b["est"], yi - 0.15, xerr=[[b["est"] - b["ci"][0]], [b["ci"][1] - b["est"]]], fmt="D", color=C2, ms=4, lw=1, label="V-JEPA 2" if lab.startswith("V1") else None)
+            ax.errorbar(a["est"], yi + 0.22, xerr=[[a["est"] - a["ci"][0]], [a["ci"][1] - a["est"]]], fmt="o", color=C1, ms=4, lw=1, label="VideoMAE" if lab.startswith("V1") else None)
+            ax.errorbar(b["est"], yi, xerr=[[b["est"] - b["ci"][0]], [b["ci"][1] - b["est"]]], fmt="D", color=C2, ms=4, lw=1, label="V-JEPA 2" if lab.startswith("V1") else None)
+            ax.errorbar(c["est"], yi - 0.22, xerr=[[c["est"] - c["ci"][0]], [c["ci"][1] - c["est"]]], fmt="s", color=C3, ms=3.5, lw=1, label="VideoMAE v2" if lab.startswith("V1") else None)
     ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows]); ax.set_xlabel("AUC (95% CI), NLST independent set")
-    ax.axvline(A["CNN"]["est"], color=GRID, lw=0.8, zorder=0); ax.grid(axis="x", color=GRID, lw=0.5); ax.legend(frameon=False, loc="lower left", fontsize=7)
+    ax.axvline(A["CNN"]["est"], color=GRID, lw=0.8, zorder=0); ax.grid(axis="x", color=GRID, lw=0.5); ax.legend(frameon=False, loc="upper left", fontsize=7)
     save(fig, "Figure_3")
 
 

@@ -39,7 +39,8 @@ H2 = E["hypotheses"]["H2"]; V.update(brock_n=n(H2["n"]), brock_malig=n(H2["n_mal
 V.update(go_mean=f3(GO["mean_axis"]), go_pool=f3(GO["pooled_13"]), go_ortho=f3(GO["orthogonal_3_pooled"]))
 
 # development OOF
-for enc, pc, v4 in (("vm", PC, V4), ("vj", PJ, V4J)):
+PV2, V4V2, EV2, EC3 = J("probe_cv_videomaev2.json"), J("v4_cv_videomaev2.json"), J("external_videomaev2.json"), J("encoder_compare3.json")
+for enc, pc, v4 in (("vm", PC, V4), ("vj", PJ, V4J), ("v2", PV2, V4V2)):
     for k in ("V1", "V2", "V3", "B1", "B7"): V[f"oof_{enc}_{k}"] = f3(pc["settings"][k]["luna25_oof_auc"])
     for k in ("V4", "V4top1", "V4top3"): V[f"oof_{enc}_{k}"] = f3(v4["luna25_oof_auc"][k])
     V[f"conc_{enc}"] = f"{v4['luna25_weight_concentration_mean']:.2f}"
@@ -120,6 +121,22 @@ for g, d in SD.items():
     for m in ("V4", "CNN", "FMCIB"): V[f"sd_{_sdk[g]}_{m}"] = ci(d[m])
     V[f"sd_{_sdk[g]}_n"] = n(d["n"]); V[f"sd_{_sdk[g]}_m"] = n(d["n_malig"])
 assert all(SD[g]["CNN"]["est"] > SD[g]["V4"]["est"] for g in SD)
+
+# rotation test-retest (results/retest.json)
+RT = J("retest.json"); V.update(rt_n=n(RT["n"]), rt_pt=n(RT["n_pt"]), rt_malig=n(RT["n_malig"]))
+for k in ("V3", "V4"):
+    d = RT[k]; V[f"rt_{k}_sd"] = ci(cil([d["sd_prob_mean"], *d["sd_prob_mean_ci"]]))
+    V[f"rt_{k}_icc"] = ci(cil([d["icc_logit"], *d["icc_logit_ci"]])); V[f"rt_{k}_dabs"] = ci(cil([d["mean_abs_diff_vs_unrotated"], *d["mean_abs_diff_ci"]]))
+    V[f"rt_{k}_auc_min"] = f3(d["auc_rot_min"]); V[f"rt_{k}_auc_max"] = f3(d["auc_rot_max"]); V[f"rt_{k}_auc0"] = f3(d["auc_unrotated"])
+    assert d["mean_abs_diff_vs_unrotated"] > d["sd_prob_mean"]
+
+# VideoMAE v2 (third encoder) and the 3-encoder secondary family (Holm over 8 comparisons vs VideoMAE-base)
+for k, d in EV2["sets"]["independent"]["auc"].items(): V[f"aucv_ind_{k}"] = ci(d); V[f"aucve_ind_{k}"] = f3(d["est"])
+V["hv1"] = cis(EV2["hypotheses"]["H1"])
+for key, d in EC3["diff_vs_videomae"].items():
+    e, k = key.split("|"); t = "j" if e == "vjepa2" else "v"; V[f"enc3{t}_{k}"] = cis(d); V[f"enc3{t}_{k}_p"] = P(d["p_holm"])
+assert all(EC3["diff_vs_videomae"][f"videomaev2|{k}"]["ci"][1] < 0 for k in ("V1", "V2", "V3", "V4"))
+assert all(EC3["diff_vs_videomae"][f"vjepa2|{k}"]["ci"][0] > 0 for k in ("V1", "V2", "V3", "V4"))
 
 # --------------------------------------------------------------------------------------------------- text fill
 REF = json.load(open(f"{H}/refs.json"))

@@ -128,7 +128,7 @@ def simple(src, dst, spacing=1.5, size=None):
         if x.startswith("# "): para(d, x[2:], bold=True, size=14); continue
         if x.startswith("## "): heading(d, x[3:], 2); continue
         if x.startswith("**Table"): para(d, x, keep=True); continue
-        para(d, x)
+        para(d, x).paragraph_format.space_after = Pt(6)
     d.save(f"{OUT}/{dst}")
 
 
