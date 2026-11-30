@@ -1,0 +1,81 @@
+{
+ "n": 583,
+ "n_malig": 414,
+ "n_pt": 388,
+ "stored_brock_max_abs_diff": 9.75781955236954e-17,
+ "auc": {
+  "Brock (FH=0, primary)": 0.8614755738501557,
+  "Brock (FH=1, bound)": 0.8614755738501557,
+  "Annotated diameter": 0.94382986021782,
+  "Automatic diameter": 0.7609481748277735,
+  "CNN": 0.9087985593002316,
+  "Planar V3 (VideoMAE-base)": 0.8899894234342396,
+  "Rendered V3 fixed": 0.8890889860789527,
+  "Rendered V3 adaptive": 0.8876311351227739
+ },
+ "diff_vs_brock0": {
+  "Brock (FH=1, bound)": {
+   "est": 0.0,
+   "ci": [
+    -1.1102230246251565e-16,
+    1.1102230246251565e-16
+   ]
+  },
+  "Annotated diameter": {
+   "est": 0.08235428636766429,
+   "ci": [
+    0.054329838958787686,
+    0.11257800701902036
+   ]
+  },
+  "Automatic diameter": {
+   "est": -0.10052739902238217,
+   "ci": [
+    -0.15203476305776548,
+    -0.043540810707911784
+   ]
+  },
+  "CNN": {
+   "est": 0.04732298545007585,
+   "ci": [
+    0.01915152991214791,
+    0.07612352597295068
+   ]
+  },
+  "Planar V3 (VideoMAE-base)": {
+   "est": 0.028513849584083872,
+   "ci": [
+    -0.0024537156074111023,
+    0.05874628197754875
+   ]
+  },
+  "Rendered V3 fixed": {
+   "est": 0.027613412228796985,
+   "ci": [
+    -0.00657138082964028,
+    0.06424534856092055
+   ]
+  },
+  "Rendered V3 adaptive": {
+   "est": 0.0261555612726182,
+   "ci": [
+    -0.007613588882748745,
+    0.0634022720723839
+   ]
+  }
+ },
+ "threshold_10pct": {
+  "Brock FH=0": {
+   "sens": 0.5362318840579711,
+   "spec": 0.9053254437869822,
+   "net_benefit": 0.37773966075852866
+  },
+  "Brock FH=1": {
+   "sens": 0.6135265700483091,
+   "spec": 0.893491124260355,
+   "net_benefit": 0.4322469982847341
+  },
+  "treat_all_net_benefit": 0.6779111873451497
+ },
+ "family_history_rule": "A5.1: FH not in public NLST; AUC identical for any constant FH; threshold metrics for FH=0 (primary) and FH=1 (bound)"
+}

@@ -8,9 +8,10 @@ from PIL import Image
 sys.path.insert(0, "/home/smart/paper6/src")
 from p6common import C, load_encoder, ENCODERS, feat_path
 
-MODES = ("fixed", "adaptive"); ENCS = ("videomae-base", "vjepa2", "videomaev2")
 ap = argparse.ArgumentParser(); ap.add_argument("--chunk", required=True); ap.add_argument("--n_total", type=int, required=True)
-ap.add_argument("--bs", type=int, default=8); a = ap.parse_args()
+ap.add_argument("--bs", type=int, default=8); ap.add_argument("--modes", default="fixed,adaptive")
+ap.add_argument("--encs", default="videomae-base,vjepa2,videomaev2"); ap.add_argument("--suffix", default="", help="A5.4 ablation tag, e.g. _unlit")
+a = ap.parse_args(); MODES = tuple(a.modes.split(",")); ENCS = tuple(a.encs.split(","))
 st = os.path.basename(a.chunk).split("_"); set_name, s0, s1 = st[0], int(st[1]), int(st[2])
 idx = np.load(a.chunk + ".idx.npy"); raw = np.fromfile(a.chunk + ".bin", np.uint8); n = len(idx)
 dev = "cuda"
@@ -22,12 +23,14 @@ def clip(i, m, k):
 
 
 # decode once: (n, 2, 13, 16, 224, 224, 3) uint8 would be ~ n * 12 MB -> decode per (mode, axis) instead
+from concurrent.futures import ThreadPoolExecutor
+POOL = ThreadPoolExecutor(16)
 encs = {e: load_encoder(e, dev) for e in ENCS}
 for m, mode in enumerate(MODES):
     for k in range(13):
-        frames = np.stack([clip(i, m, k) for i in range(n)])  # (n, 16, 224, 224, 3)
+        frames = np.stack(list(POOL.map(lambda i: clip(i, m, k), range(n))))  # (n, 16, 224, 224, 3); PIL decode releases the GIL
         for e, (net, kw, size) in encs.items():
-            enc_name = f"render_{mode}/{e}"; os.makedirs(f"{C}/{enc_name}", exist_ok=True)
+            enc_name = f"render_{mode}{a.suffix}/{e}"; os.makedirs(f"{C}/{enc_name}", exist_ok=True)
             f = feat_path(set_name, f"axis{k}", enc_name); out = []
             with torch.no_grad():
                 for b in range(0, n, a.bs):

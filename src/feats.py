@@ -50,13 +50,15 @@ def source(name):
     if name == "lidc":
         I = pd.read_csv("/media/smart/USB_SSD/cf/lat_lidc_meta.csv", dtype={"nid": str}); I.to_csv(f"{C}/lidc_index.csv", index=False)  # clean 2,651-row index (lidc1mm/index.csv has stray rows); same order as bài-5 latents
         return len(I), lambda i, j: np.stack([np.load(f"{LIDC1}/{n}.npz")["ct"].transpose(2, 0, 1) for n in I.nid.values[i:j]]).astype(np.float32)  # (z, y, x) as encode_v2.py
+    if name == "dlcs":  # A5.3 held-out cohort, local only (never in git)
+        X = np.load(f"{C}/dlcs/dlcs_raw64.npy", mmap_mode="r"); return len(X), lambda i, j: np.asarray(X[i:j], np.float32)
     if name == "cir":
         X = np.load(f"{C}/cir_blocks.npy", mmap_mode="r"); return len(X), lambda i, j: np.asarray(X[i:j], np.float32)
     raise ValueError(name)
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--set", choices=["luna25", "nlst", "lidc", "cir"]); ap.add_argument("--encoder", default="videomae-base")
+    ap = argparse.ArgumentParser(); ap.add_argument("--set", choices=["luna25", "nlst", "lidc", "cir", "dlcs"]); ap.add_argument("--encoder", default="videomae-base")
     ap.add_argument("--views", default="auto", help="auto | axial | axes | all"); ap.add_argument("--bs", type=int, default=8)
     ap.add_argument("--dry", action="store_true"); ap.add_argument("--limit", type=int, default=4); ap.add_argument("--prep_cir", action="store_true"); a = ap.parse_args()
     if a.prep_cir: prep_cir(); return

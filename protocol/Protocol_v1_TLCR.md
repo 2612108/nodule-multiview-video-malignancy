@@ -173,7 +173,7 @@ Why: three A4 items cannot be run exactly as worded, and the ablations needed op
 ### A5.4 Operational definitions of the A4.3 ablations (fixed zoom, VideoMAE-base, V3)
 - (a) planar JPEG: each planar frame converted to 8-bit RGB, JPEG-compressed with quality 92 (PIL), decoded, then normalised as before.
 - (b) planar with fade: the renderer's spherical focus-and-context fade (full HU within 1.5 r_auto + 3 mm of the centre, smoothstep to -1024 HU over 8 mm; r_auto from the renderer's automatic size) applied to the HU block before slicing. The renderer's chest-wall removal is not part of the fade and is not applied.
-- (c) unlit: key light disabled and shading profile PHASE_FUNCTION_ONLY (no gradient-based surface shading); the uniform background light is kept, otherwise frames are black.
+- (c) unlit: key light disabled and Clara Viz shading profile PHASE_ONLY (volume scattering only, no gradient-based BRDF surface shading; the enum name was corrected from the draft wording before any run); the uniform background light is kept, otherwise frames are black.
 - (d) 180° orbit: 16 frames over 0–180° (step 11.25°) instead of 0–360°.
 - (e) no fade: the spherical fade weight set to 1 everywhere; chest-wall removal and the protected nodule core unchanged.
 - Each ablation: LUNA25 CV V3 AUC (development) and NLST independent V3 AUC, paired difference vs its reference (planar V3 for a, b; rendered fixed V3 for c, d, e), participant bootstrap 2,000. Descriptive, no Holm.

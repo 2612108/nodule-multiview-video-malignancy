@@ -83,13 +83,14 @@ def lung_weight(hu, r):
     return np.clip(ndi.gaussian_filter(closed.astype(np.float32), 1.0) * 2 - 0.5, 0, 1)
 
 
-def volumes(hu, rr, r):
+def volumes(hu, rr, r, fade=True):
     """density on the FIXED HU scale with (i) chest-wall removal (lung_weight; a soft ball of radius r_auto around the centre is
     always kept where it lies within 0.8 r + 1 mm of aerated lung, so juxtapleural nodules survive) and (ii) a spherical focus+context fade: full HU
     inside R0 = 1.5 r + FOCUS_MM, smoothstep fade towards air between R0 and R0 + FADE_MM, so vessels far from the nodule dissolve
     instead of occluding it.  Two pinning voxels fix the per-volume min/max that Clara Viz normalises by (cropped away)."""
     r0 = 1.5 * r + FOCUS_MM
     w = np.clip(1 - (rr - r0) / FADE_MM, 0, 1); w = w * w * (3 - 2 * w)
+    if not fade: w = np.ones_like(w)  # A5.4 (e): spherical focus+context fade disabled
     # the nodule core is always kept (protects juxtapleural nodules): soft ball of radius r_auto, limited to tissue within 0.8 r + 1 mm
     # of aerated lung, so chest wall behind the nodule is not kept as an artificial spherical cap
     near_air = ndi.gaussian_filter((ndi.distance_transform_edt(hu >= -400) <= 0.8 * r + 1).astype(np.float32), 1.0)
@@ -101,7 +102,12 @@ def volumes(hu, rr, r):
     return v
 
 
-def tf_settings():
+def fade_weight(rr, r):
+    """the spherical focus+context fade alone (A5.4 (b)): 1 within 1.5 r + FOCUS_MM, smoothstep to 0 over FADE_MM."""
+    w = np.clip(1 - (rr - (1.5 * r + FOCUS_MM)) / FADE_MM, 0, 1); return w * w * (3 - 2 * w)
+
+
+def tf_settings(shading="HYBRID"):
     def comp(rng, col, op, regions, trans):
         c3 = dict(zip("xyz", col))
         return {"activeRegions": regions, "range": {"min": nrm(rng[0]), "max": nrm(rng[1])}, "opacity": op, "opacityProfile": "SQUARE",
@@ -109,35 +115,38 @@ def tf_settings():
                 "emissiveEnd": {"x": 0, "y": 0, "z": 0}, "emissiveStrength": 0.0, "specularStart": {"x": 1, "y": 1, "z": 1},
                 "specularEnd": {"x": 1, "y": 1, "z": 1}, "roughness": 0.5}
     return {"blendingProfile": "MAXIMUM_OPACITY", "densityScale": 100.0, "globalOpacity": 1.0, "gradientScale": 10.0, "hiddenRegions": [],
-            "shadingProfile": "HYBRID",
+            "shadingProfile": shading,
             "components": [comp(GGO, (0.80, 0.80, 0.88), 0.06, [0], 0.2),
                            comp(SOLID, (0.95, 0.72, 0.62), 1.0, [0], 0.2),
                            comp(CALC, (1.0, 1.0, 0.97), 1.0, [0], 0.1)]}
 
 
-def orbit_cams(axis_zyx, fov_mm):
+def orbit_cams(axis_zyx, fov_mm, span=2 * math.pi):
     a = np.array([axis_zyx[2], axis_zyx[1], axis_zyx[0]], float); a /= np.linalg.norm(a)  # world (x, y, z)
     t = np.array([1.0, 0, 0]) if abs(a[0]) < 0.9 else np.array([0, 1.0, 0])
     u = np.cross(a, t); u /= np.linalg.norm(u); w = np.cross(a, u)
     fov_deg = math.degrees(2 * math.atan((fov_mm / 2000.0) / DIST))
     out = []
     for k in range(NF):
-        th = 2 * math.pi * k / NF; e = DIST * (math.cos(th) * u + math.sin(th) * w)
+        th = span * k / NF; e = DIST * (math.cos(th) * u + math.sin(th) * w)
         out.append((e, a, fov_deg))
     return out
 
 
 class OrbitRenderer:
     """one Clara Viz Renderer per process; volumes are swapped with set_arrays."""
-    def __init__(self, iterations=64, quality=92, light=0.1):
+    def __init__(self, iterations=64, quality=92, light=0.1, variant="full"):
+        """variant (A5.4): full (A3 renderer), unlit (key light off, PHASE_ONLY shading), half (0-180 deg orbit),
+        nofade (spherical focus+context fade disabled).  'full' is byte-identical to the A3 renderer."""
+        assert variant in ("full", "unlit", "half", "nofade"); self.variant = variant
         from clara.viz.core import Renderer, ColorImageType, Array
         self.Array, self.CIT, self.q = Array, ColorImageType, quality
         v0 = np.zeros((64, 64, 64), np.float32); v0[0, 0, 1] = 1.0
         self.r = Renderer(v0); self.r.deduce_settings()
-        lights = self.r.get_settings()["Lights"]; lights[0].update({"enable": True, "intensity": light, "size": 0.03})
+        lights = self.r.get_settings()["Lights"]; lights[0].update({"enable": variant != "unlit", "intensity": light, "size": 0.03})
         self.lights = lights
         self.r.merge_settings({
-            "TransferFunction": tf_settings(),
+            "TransferFunction": tf_settings("PHASE_ONLY" if variant == "unlit" else "HYBRID"),
             "RenderSettings": {"maxIterations": iterations},
             "PostProcessDenoise": {"method": "AI", "enableIterationLimit": True, "iterationLimit": iterations},
             "PostProcessTonemap": {"enable": True, "exposure": 0.5},
@@ -164,14 +173,14 @@ class OrbitRenderer:
 
     def nodule(self, hu, modes=("fixed", "adaptive"), axes=range(13)):
         """returns dict mode -> list over axes of list of 16 JPEG bytes, plus info"""
-        rr, r, found = auto_mask(hu); self.set_volume(volumes(hu, rr, r)); d = 2 * r
+        rr, r, found = auto_mask(hu); self.set_volume(volumes(hu, rr, r, fade=self.variant != "nofade")); d = 2 * r
         fovs = {"fixed": 48.0, "adaptive": float(np.clip(2.5 * d, 12.0, 60.0))}
         out = {}
         for m in modes:
             clips = []
             for k in axes:
                 fr = []
-                for eye, up, fov in orbit_cams(A13[k], fovs[m]):
+                for eye, up, fov in orbit_cams(A13[k], fovs[m], math.pi if self.variant == "half" else 2 * math.pi):
                     b = io.BytesIO(); Image.fromarray(self.frame(eye, up, fov)).save(b, "JPEG", quality=self.q); fr.append(b.getvalue())
                 clips.append(fr)
             out[m] = clips
