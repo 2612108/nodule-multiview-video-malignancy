@@ -110,3 +110,41 @@ Total core GPU time about 7 h; with optional encoders about 15–20 h.
 - Primary contrast for the rendered question: V3 (13 axes, mean-pooled, logistic probe), not V4, because V4 is the planar learned-weight model and its planar baseline was weakest for VideoMAE v2. Six contrasts (3 encoders x 2 zoom modes), Holm-corrected as their own family (R1). V4 contrasts (R2) in a separate Holm family.
 - Strata by annotated diameter (NLST) and automatic-diameter strata (LUNA25 CV) were included as in the protocol's size analyses.
 - Not changed: H1-H4 definitions, comparators, folds, blocks, HU window, and the participant-level bootstrap.
+
+## Amendment A4 (prespecified 30/11/2026, before any new analysis result; user decision 30/11/2026 after the blind mock review)
+Reason: the blind review of the A3 draft asked for (i) rendering ablations, (ii) size-adjusted and within-stratum analyses, (iii) Brock and clinical size on the same nodules with a documented family-history rule, (iv) a held-out cohort whose benign and malignant labels come from one annotation source, and (v) reconciled counts. Everything below is decided before those analyses are run.
+
+### A4.1 Size-adjusted analyses (CPU, NLST independent and LUNA25 CV)
+- Logistic models on participant-level folds: (a) annotated diameter alone; (b) score (planar V3, rendered V3 fixed and adaptive) plus annotated diameter. ΔAUC = AUC(b) − AUC(a); participant bootstrap 2,000 replicates. Automatic diameter analogue reported too.
+- Within each annotated-diameter stratum (<6, 6–<10, 10–<20, ≥20 mm): paired AUC difference rendered V3 minus planar V3 with participant bootstrap CI. No Holm correction; the stratum results are descriptive. The 10–<20 mm stratum is reported whatever its direction.
+
+### A4.2 Brock and clinical size on the same linked nodules (CPU)
+- Population: the Brock-linked independent NLST nodules (same set as H2).
+- Comparators on this set: Brock (existing implementation), annotated diameter, automatic diameter, planar V3, rendered V3 (fixed, adaptive), 3D CNN.
+- Family history is not in the public NLST data. Primary rule (unchanged from the protocol): set to 0. Sensitivity analyses: set to 1 for all nodules, and set to the NLST population mean prevalence; report the range of Brock AUC. We will not choose the rule by the results.
+
+### A4.3 Rendering ablations (GPU; VideoMAE-base; fixed zoom unless stated; probe trained on LUNA25 folds, scored on NLST independent)
+- Planar arm: (a) planar clips JPEG-compressed (quality 92, same as the rendered frames); (b) planar clips with the rendering's focus-and-context fade applied to the block before slicing.
+- Rendered arm: (c) unlit rendering (no key light, no shading); (d) orbit spanning 180° (not 360°), 16 frames; (e) rendering with the focus-and-context fade disabled.
+- Comparison for each: the ablated arm vs its own reference (planar V3 for a and b; full rendered fixed V3 for c, d and e), participant bootstrap CI. Ablations are descriptive; they answer which element carries the gain. No Holm across ablations (five contrasts, reported with CIs). LUNA25 CV AUC of each ablation is reported as development evidence.
+- Figure 3 (single-nodule render, four frames per orbit) is produced once with the final settings; not analysed.
+
+### A4.4 Held-out cohort (decision made before any outcome is scored)
+- Candidate cohorts considered: (1) LIDC-IDRI: one protocol for all nodules, but labels are reader ratings and malignancy is a rating, not an outcome; it is already used for interpretation and would not be a clean outcome test. (2) NLST subsets: the LIDC-protocol subset already analysed is not held-out (same participants as the primary set) and has 66 malignant nodules. (3) DLCS (Duke Lung Cancer Screening, 2024 release; local analysis only; not on the NLST or LUNA25 participant lists; no DLCS data, derived images, IDs or per-case files go into git or outside the server).
+- CHOSEN: DLCS, because it is a separate screening population with pathology/follow-up outcomes and per-nodule annotation procedures that do not depend on the benign-vs-cancer split of the NLST annotation sources. Its use is subject to the data-access permission the user grants; if access is not granted, the held-out analysis is not performed and is reported as not done.
+- Overlap check before use: no participant of DLCS may appear in LUNA25 or NLST (participant identifiers and source IDs compared). Overlap found = cohort excluded.
+- Endpoint: malignancy of the nodule (pathology or 2-year follow-up as recorded in the DLCS release). Primary comparison: the same R1 contrasts (rendered V3 minus planar V3, VideoMAE-base, V-JEPA 2, VideoMAE v2; fixed and adaptive). Decision rule: the held-out replication is supported for a contrast if its estimate is positive and its 95% CI lower bound is above 0, using the same models trained on LUNA25 (no retraining, no threshold change). Contrasts are otherwise reported as not replicated.
+- Labels within DLCS: the same procedure for benign and malignant nodules must be verified from the release documentation before any score is computed; if not, the cohort is reported as descriptive only.
+
+### A4.5 Reference flow and labels (no new analysis)
+- Reconcile the counts of excluded NLST lesions in Results and Figure 1 (557 vs 494) from the stored cohort statistics; correct the text to match the stored numbers.
+- Check the calibration-in-the-large label against the stored definition.
+
+### A4.6 GPU plan and budget
+- Measured: LUNA25 rendering of 6,163 nodules, two zoom modes, 13 axes, 3 encoders took 11.7 h; NLST 4,519 nodules took 8.8 h (results/logs/progress.txt).
+- Estimated for A4.3 (fixed zoom, one encoder, LUNA25 + NLST): about 6–9 h per rendered ablation, about 1–2 h per planar ablation; total about 30 h. Held-out rendering and encoding: about 1 h per 1,000 nodules (number of nodules not yet known). Figure 3: minutes.
+- All GPU jobs run one at a time, after p6_* and p7_* units finish, through a resumable runner that logs to logs/progress.txt.
+- Budget ceiling: if total GPU time exceeds 3 days, the user is told before further jobs are launched.
+
+### A4.7 What will not change
+- The A3 primary contrast (R1, Holm over six contrasts) and the H1–H4 definitions. The LUNA25 development results. Participant splits.
