@@ -148,3 +148,40 @@ Reason: the blind review of the A3 draft asked for (i) rendering ablations, (ii)
 
 ### A4.7 What will not change
 - The A3 primary contrast (R1, Holm over six contrasts) and the H1–H4 definitions. The LUNA25 development results. Participant splits.
+
+## Amendment A5 (30/11/2026, written before any A4.3 or A4.4 result and before the A4.2 threshold sensitivity; reasons are data facts found while implementing A4)
+Why: three A4 items cannot be run exactly as worded, and the ablations needed operational definitions. Nothing below was chosen by results.
+
+### A5.1 Family history (A4.2)
+- The public NLST participant file (nlst_prsn.csv) has no family-history field, so the "NLST population mean prevalence" rule cannot be computed from data.
+- In the Brock model family history enters the logit linearly with one coefficient (0.2961). Any constant value shifts every nodule's logit by the same amount, so the AUC is identical under every constant rule (confirmed: brock_linked.json, computed under A4.2 before this amendment, gives the same AUC for 0 and 1).
+- Threshold metrics (sensitivity, specificity and net benefit at 10% risk) are monotone in the family-history value; they are reported for 0 (primary) and 1, which bound every possible population-mean value.
+- The automatic diameter was missed by the first brock_linked.py run (wrong key) and is added.
+
+### A5.2 LUNA25 size adjustment (A4.1)
+- The LUNA25 public release has no annotated diameter; the LUNA25 CV size-adjusted analysis uses the automatic diameter only (same function as the NLST automatic diameter).
+
+### A5.3 DLCS held-out cohort (A4.4)
+- Label check (release CSVs): Malignant_lbl is a participant-level label copied to every annotated nodule of a participant with cancer (144 participants with cancer, 264 "malignant" nodules among 2,487 nodules in 1,613 participants). Nodule-level malignancy is not recorded. All nodules, benign or not, were found and boxed by the same procedure (RetinaNet candidates verified by a reader under radiologist supervision), so the single-annotation-source condition of A4.4 holds, but at participant level.
+- Primary held-out endpoint therefore: participant-level cancer as recorded (Malignant_lbl), participant score = the maximum nodule score of that participant. All participants of the public release with at least one annotated nodule. Bootstrap over participants (2,000).
+- Sensitivity analysis: nodule level, restricted to participants with exactly one annotated nodule (the nodule label then equals the participant label).
+- Decision rule unchanged (A4.4): for each R1 contrast, replication if the estimate is positive and the 95% CI lower bound is above 0, using the LUNA25-trained probes (refitted deterministically with the stored settings; equality of the LUNA25 out-of-fold scores with the stored scores is checked before DLCS scores are used). Applied to the participant-level primary analysis.
+- Descriptive comparators on DLCS: in-house 3D CNN, automatic diameter, box size (largest of the box edges), and the exam Lung-RADS category (participant level).
+- Overlap check: DLCS participant IDs (DLCS_xxxx) share no identifier space with NLST/LUNA25 (numeric NLST IDs); DLCS scans come from the Duke clinical screening program reported with Lung-RADS (v1.0/1.1, i.e. 2014 or later), while all NLST scans are 2002–2004 (Duke was not an NLST imaging source in LUNA25/IDC releases we use). Overlap is therefore not possible; this is reported as the overlap check.
+- Image input: 64^3 blocks at 1 mm (HU, int16, padded -1024) cut from the DLCS NIfTI volumes at the annotated box centre (LPS world coordinates, as verified in the DLCS reading code), linear resampling, read directly from the release zips. Data stay on the local disks; no DLCS data, derived images, IDs or per-case files enter git.
+
+### A5.4 Operational definitions of the A4.3 ablations (fixed zoom, VideoMAE-base, V3)
+- (a) planar JPEG: each planar frame converted to 8-bit RGB, JPEG-compressed with quality 92 (PIL), decoded, then normalised as before.
+- (b) planar with fade: the renderer's spherical focus-and-context fade (full HU within 1.5 r_auto + 3 mm of the centre, smoothstep to -1024 HU over 8 mm; r_auto from the renderer's automatic size) applied to the HU block before slicing. The renderer's chest-wall removal is not part of the fade and is not applied.
+- (c) unlit: key light disabled and shading profile PHASE_FUNCTION_ONLY (no gradient-based surface shading); the uniform background light is kept, otherwise frames are black.
+- (d) 180° orbit: 16 frames over 0–180° (step 11.25°) instead of 0–360°.
+- (e) no fade: the spherical fade weight set to 1 everywhere; chest-wall removal and the protected nodule core unchanged.
+- Each ablation: LUNA25 CV V3 AUC (development) and NLST independent V3 AUC, paired difference vs its reference (planar V3 for a, b; rendered fixed V3 for c, d, e), participant bootstrap 2,000. Descriptive, no Holm.
+
+### A5.5 GPU estimate (measured rate: 6.8 s per nodule for two zoom modes and three encoders with two render workers)
+- Rendered ablations c, d, e: fixed zoom only, 10,682 LUNA25 + NLST nodules, about 3.4 s per nodule = about 10 h each, 30 h in total.
+- Planar ablations a, b: about 1.5 h each. DLCS: 2,487 nodules, two zoom modes, three encoders, about 5 h rendering plus about 0.5 h planar features. Figure 3: minutes.
+- Total about 38 h (< 3 days), so A4.3 is run in full. Order: Figure 3, DLCS (A4.4), planar a and b, rendered c, d, e.
+
+### A5.6 Figure 3 nodule
+- The first LUNA25 nodule in file order that is malignant and has an automatic diameter of 10–20 mm (chosen by rule, not by appearance).
