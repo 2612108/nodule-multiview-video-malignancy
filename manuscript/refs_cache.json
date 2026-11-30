@@ -1636,5 +1636,205 @@
  },
  "10.7937/Y2DX-E334": {
   "error": "HTTP Error 404: Not Found"
+ },
+ "10.2214/AJR.17.17850": {
+  "title": "Cinematic Rendering in CT: A Novel, Lifelike 3D Visualization Technique",
+  "journal": "American Journal of Roentgenology",
+  "short": "American Journal of Roentgenology",
+  "year": 2017,
+  "volume": "209",
+  "issue": "2",
+  "page": "370-379",
+  "authors": [
+   [
+    "Eid",
+    "Marwen"
+   ],
+   [
+    "De Cecco",
+    "Carlo N."
+   ],
+   [
+    "Nance",
+    "John W."
+   ],
+   [
+    "Caruso",
+    "Damiano"
+   ],
+   [
+    "Albrecht",
+    "Moritz H."
+   ],
+   [
+    "Spandorfer",
+    "Adam J."
+   ],
+   [
+    "De Santis",
+    "Domenico"
+   ],
+   [
+    "Varga-Szemes",
+    "Akos"
+   ],
+   [
+    "Schoepf",
+    "U. Joseph"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1007/s13244-016-0518-1": {
+  "title": "Cinematic rendering \u2013 an alternative to volume rendering for 3D computed tomography imaging",
+  "journal": "Insights into Imaging",
+  "short": "Insights Imaging",
+  "year": 2016,
+  "volume": "7",
+  "issue": "6",
+  "page": "849-856",
+  "authors": [
+   [
+    "Dappa",
+    "Evelyn"
+   ],
+   [
+    "Higashigaito",
+    "Kai"
+   ],
+   [
+    "Fornaro",
+    "J\u00fcrgen"
+   ],
+   [
+    "Leschka",
+    "Sebastian"
+   ],
+   [
+    "Wildermuth",
+    "Simon"
+   ],
+   [
+    "Alkadhi",
+    "Hatem"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1371/journal.pone.0038586": {
+  "title": "Exposure Render: An Interactive Photo-Realistic Volume Rendering Framework",
+  "journal": "PLoS ONE",
+  "short": "PLoS ONE",
+  "year": 2012,
+  "volume": "7",
+  "issue": "7",
+  "page": "e38586",
+  "authors": [
+   [
+    "Kroes",
+    "Thomas"
+   ],
+   [
+    "Post",
+    "Frits H."
+   ],
+   [
+    "Botha",
+    "Charl P."
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1109/VISUAL.2004.48": {
+  "title": "Importance-driven volume rendering",
+  "journal": "IEEE Visualization 2004",
+  "short": "",
+  "year": null,
+  "volume": null,
+  "issue": null,
+  "page": "139-145",
+  "authors": [
+   [
+    "Viola",
+    "I."
+   ],
+   [
+    "Kanitsar",
+    "A."
+   ],
+   [
+    "Groller",
+    "M.E."
+   ]
+  ],
+  "type": "proceedings-article"
+ },
+ "10.1109/TVCG.2006.137": {
+  "title": "Dynamic View Selection for Time-Varying Volumes",
+  "journal": "IEEE Transactions on Visualization and Computer Graphics",
+  "short": "IEEE Trans. Visual. Comput. Graphics",
+  "year": 2006,
+  "volume": "12",
+  "issue": "5",
+  "page": "1109-1116",
+  "authors": [
+   [
+    "Guangfeng Ji",
+    null
+   ],
+   [
+    "Han-Wei Shen",
+    null
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1109/VISUAL.2005.1532833": {
+  "title": "View Selection for Volume Rendering",
+  "journal": "VIS 05. IEEE Visualization, 2005.",
+  "short": "",
+  "year": null,
+  "volume": null,
+  "issue": null,
+  "page": "487-494",
+  "authors": [
+   [
+    "Bordoloi",
+    "U.D."
+   ],
+   [
+    "Han-Wei Shen",
+    null
+   ]
+  ],
+  "type": "proceedings-article"
+ },
+ "10.1109/TVCG.2006.152": {
+  "title": "Importance-Driven Focus of Attention",
+  "journal": "IEEE Transactions on Visualization and Computer Graphics",
+  "short": "IEEE Trans. Visual. Comput. Graphics",
+  "year": 2006,
+  "volume": "12",
+  "issue": "5",
+  "page": "933-940",
+  "authors": [
+   [
+    "Viola",
+    "Ivan"
+   ],
+   [
+    "Feixas",
+    "Miquel"
+   ],
+   [
+    "Sbert",
+    "Mateu"
+   ],
+   [
+    "Groller",
+    "Meister Eduard"
+   ]
+  ],
+  "type": "journal-article"
  }
 }

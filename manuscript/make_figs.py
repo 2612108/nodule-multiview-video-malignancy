@@ -10,7 +10,7 @@ R = "/home/smart/paper6/results"; O = "/home/smart/paper6/manuscript/figures"; o
 J = lambda f: json.load(open(f"{R}/{f}"))
 E, EJ, B, I, CS, ST = J("external.json"), J("external_vjepa2.json"), J("budget.json"), J("interpret.json"), J("encoder_compare_vjepa2.json"), J("cohort_stats.json")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False})
-INK, MUTED, GRID = "#222222", "#666666", "#DDDDDD"
+INK, MUTED, GRID = "#222222", "#666666", "#DDDDDD"; GRIS = "#7F7F7F"
 C1, C2, C3, C4 = "#0072B2", "#D55E00", "#009E73", "#7F7F7F"   # Okabe-Ito blue, vermillion, green; gray
 
 
@@ -41,23 +41,20 @@ def fig1():
     save(fig, "Figure_1")
 
 
-# Figure 3: AUC forest, primary external set, both encoders
-def fig3():
-    A, AJ, AV = E["sets"]["independent"]["auc"], EJ["sets"]["independent"]["auc"], J("external_videomaev2.json")["sets"]["independent"]["auc"]
-    RV = J("review_p6.json")["size"]["independent"]["auc"]
-    rows = [("3D CNN", A["CNN"], None, None), ("FMCIB probe", A["FMCIB"], None, None), ("Annotated diameter", RV["size_annot"], None, None), ("Automatic diameter", A["Size"], None, None)]
-    rows += [(f"{k} {lab}", A[k], AJ[k], AV[k]) for k, lab in [("V1", "axial only"), ("V2", "3 axes"), ("V3", "13 axes, mean"), ("V4", "learned views")]]
-    fig, ax = plt.subplots(figsize=(3.5, 3.7)); y = list(range(len(rows)))[::-1]
-    for yi, (lab, a, b, c) in zip(y, rows):
-        if b is None:
-            ax.errorbar(a["est"], yi, xerr=[[a["est"] - a["ci"][0]], [a["ci"][1] - a["est"]]], fmt="^", color=C4, ms=4.5, lw=1, label="Comparators" if lab == "3D CNN" else None)
-        else:
-            ax.errorbar(a["est"], yi + 0.22, xerr=[[a["est"] - a["ci"][0]], [a["ci"][1] - a["est"]]], fmt="o", color=C1, ms=4, lw=1, label="VideoMAE" if lab.startswith("V1") else None)
-            ax.errorbar(b["est"], yi, xerr=[[b["est"] - b["ci"][0]], [b["ci"][1] - b["est"]]], fmt="D", color=C2, ms=4, lw=1, label="V-JEPA 2" if lab.startswith("V1") else None)
-            ax.errorbar(c["est"], yi - 0.22, xerr=[[c["est"] - c["ci"][0]], [c["ci"][1] - c["est"]]], fmt="s", color=C3, ms=3.5, lw=1, label="VideoMAE v2" if lab.startswith("V1") else None)
+# Figure 4: AUC forest, primary external set: comparators, and planar vs rendered V3 for each encoder (amendment A3)
+def fig4_forest():
+    A = E["sets"]["independent"]["auc"]; RV = J("review_p6.json")["size"]["independent"]["auc"]; RN = J("render_external.json")["sets"]["independent"]["auc"]
+    rows = [("3D CNN", A["CNN"], GRIS, "^", False), ("FMCIB probe", A["FMCIB"], GRIS, "^", False), ("Annotated diameter", RV["size_annot"], GRIS, "^", False), ("Automatic diameter", A["Size"], GRIS, "^", False)]
+    for e, lab, col in (("videomae-base", "VideoMAE-base", C1), ("vjepa2", "V-JEPA 2", C2), ("videomaev2", "VideoMAE v2", C3)):
+        rows += [(f"{lab}, planar", RN[f"planar_V3_{e}"], col, "o", True), (f"{lab}, rendered fixed", RN[f"render_fixed_V3_{e}"], col, "s", False), (f"{lab}, rendered adaptive", RN[f"render_adaptive_V3_{e}"], col, "D", False)]
+    fig, ax = plt.subplots(figsize=(4.4, 4.9)); y = list(range(len(rows)))[::-1]
+    for yi, (lab, d, col, mk, hollow) in zip(y, rows):
+        ax.errorbar(d["est"], yi, xerr=[[d["est"] - d["ci"][0]], [d["ci"][1] - d["est"]]], fmt=mk, color=col, mfc="white" if hollow else col, ms=4.2, lw=1, capsize=0)
     ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows]); ax.set_xlabel("AUC (95% CI), NLST independent set")
-    ax.axvline(A["CNN"]["est"], color=MUTED, lw=0.9, ls="--", zorder=0); ax.grid(axis="x", color=GRID, lw=0.5); ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.35, -0.13), ncol=2, fontsize=6.5)
-    save(fig, "Figure_3")
+    ax.axvline(A["CNN"]["est"], color=MUTED, lw=0.9, ls="--", zorder=0); ax.grid(axis="x", color=GRID, lw=0.5)
+    ax.axhline(8.5, color=GRID, lw=0.8)
+    ax.set_xlim(0.68, 1.0)
+    save(fig, "Figure_4")
 
 
 # Figure 4: calibration deciles (V4) and decision curves (independent; Brock-linked)
@@ -72,7 +69,7 @@ def fig4():
     li = dc["linked"]; ax = axs[2]
     ax.plot(t, li["treat_all"], color=C4, lw=1, ls="--", label="Treat all"); ax.plot(t, li["V4"], color=C1, lw=1.2, label="V4"); ax.plot(t, li["Brock"], color=C2, lw=1.2, label="Brock")
     ax.axhline(0, color=INK, lw=0.6); ax.set_xlabel("Threshold probability"); ax.set_title("(C) Brock-linked subset", loc="left", fontsize=8); ax.legend(frameon=False, fontsize=6.5)
-    fig.tight_layout(); save(fig, "Figure_4")
+    fig.tight_layout(); save(fig, "Figure_5")
 
 
 # Figure 5: view budget
@@ -82,7 +79,7 @@ def fig5():
         r = B[key]; x = [v["n_axes"] for v in r]; ax.plot(x, [v["est"] for v in r], mk + "-", color=col, ms=4, lw=1.2, label=lab)
         ax.fill_between(x, [v["ci"][0] for v in r], [v["ci"][1] for v in r], color=col, alpha=0.12, lw=0)
     ax.set_xticks([1, 3, 7, 13]); ax.set_xlabel("Number of rotation axes"); ax.set_ylabel("AUC, NLST independent set"); ax.grid(axis="y", color=GRID, lw=0.5)
-    ax.legend(frameon=False, fontsize=7); save(fig, "Figure_5")
+    ax.legend(frameon=False, fontsize=7); save(fig, "Figure_6")
 
 
 # Figure 6: interpretability correlations (LIDC)
@@ -92,9 +89,9 @@ def fig6():
     ax.bar([i - w / 2 for i in x], [L[f"concentration_vs_{f}"]["rho"] for f in feats], w, color=C1, label="Weight concentration")
     ax.bar([i + w / 2 for i in x], [L[f"oblique_weight_vs_{f}"]["rho"] for f in feats], w, color=C2, label="Weight on oblique axes")
     ax.axhline(0, color=INK, lw=0.6); ax.set_xticks(list(x)); ax.set_xticklabels([f.capitalize() for f in feats]); ax.set_ylabel("Spearman rho")
-    ax.legend(frameon=False, fontsize=7, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0)); save(fig, "Figure_6")
+    ax.legend(frameon=False, fontsize=7, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0)); save(fig, "Figure_7")
 
 
 if __name__ == "__main__":
-    for f in (fig1, fig3, fig4, fig5, fig6): f()
+    for f in (fig1, fig4_forest, fig4, fig5, fig6): f()
     print(sorted(os.listdir(O)))

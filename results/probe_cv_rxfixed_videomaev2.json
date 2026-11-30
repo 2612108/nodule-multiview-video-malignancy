@@ -1,0 +1,26 @@
+{
+ "encoder": "render_fixed/videomaev2",
+ "C_grid": [
+  0.001,
+  0.003,
+  0.01,
+  0.03,
+  0.1,
+  1.0
+ ],
+ "settings": {
+  "V3": {
+   "luna25_oof_auc": 0.8541356620529231,
+   "C_per_fold": [
+    0.003,
+    0.003,
+    0.001,
+    0.001,
+    0.003
+   ],
+   "external_sets": [
+    "nlst"
+   ]
+  }
+ }
+}

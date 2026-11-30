@@ -1,16 +1,18 @@
 # Cover letter
 
-Ho Chi Minh City, 28 November 2026
+Ho Chi Minh City, 30 November 2026
 
 To the Editors, *Translational Lung Cancer Research*
 
 Dear Editors,
 
-We submit the Original Article "Rotating-plane video encoding of lung nodules for malignancy risk on screening CT: development, external validation in the National Lung Screening Trial, and view-level interpretability" for consideration in *Translational Lung Cancer Research*.
+We submit the Original Article "Path-traced rotating 3D views of lung nodules improve frozen video models for malignancy risk on screening CT: development in LUNA25 and external validation in NLST" for consideration in *Translational Lung Cancer Research*.
 
-Radiologists judge a pulmonary nodule by viewing it in more than one plane, but most deep learning risk models read a fixed axial stack or a 3D cube. We rendered each nodule as short clips of a plane turning about 13 axes through its center and read them with frozen, publicly available video models. The model was developed on the LUNA25 public data set and validated without any tuning in 2,617 nodules from 648 National Lung Screening Trial participants who were not in the development data, against a 3D convolutional neural network, a CT foundation model and the Brock model. The hypotheses, margins and comparators were fixed in a protocol before the external data were scored, and the report follows TRIPOD+AI.
+Radiologists view a pulmonary nodule from several directions and in three dimensions, but most deep learning risk models read an axial stack or a 3D cube. We rendered each nodule with path tracing (NVIDIA Clara Viz) as orbiting clips, one orbit around each of 13 axes, in fixed and adaptive zoom modes. We compared these rendered clips with planar clips of the same axes, using three frozen, publicly available video encoders. Models were developed on the LUNA25 public data set and tested without tuning in 2,617 nodules from 648 National Lung Screening Trial participants who were not in the development data. Comparators were a 3D convolutional neural network, a CT foundation model probe and nodule diameter. The report follows TRIPOD+AI.
 
-The results are mostly negative, and we report them as such. Multiple viewing directions clearly outperformed the axial stack. However, the primary model was not non-inferior to a dedicated 3D CNN, was not shown to be better than the Brock model, and did not outperform annotated nodule size, which was very discriminative in this external set because benign and malignant nodules came from different annotation sources. The learned view weights did not concentrate on spiculated directions as hypothesized. We think these results are useful to readers who are weighing general-purpose pretrained models against task-specific models for nodule risk estimation.
+The main finding is that rendering improved the frozen video models on external data, most for the weakest encoder (VideoMAE v2: AUC 0.850 with planar clips and 0.909 with fixed-zoom rendering). The gain is representational. The rendered models did not outperform the 3D convolutional neural network (0.928) or annotated nodule diameter (0.978), and annotated size was very discriminative in this external set because benign and malignant nodules came from different annotation sources. Some results are mixed, and we report them as such: V-JEPA 2 did not improve in the development data, and the gains in the smallest nodules rest on very few malignant cases.
+
+The rendered comparison was added by protocol amendment (A3) after the planar results for the external set were known. The Methods give the timeline, including the commit times of the analysis code, and the comparison is described as exploratory relative to the original protocol. The original planar hypotheses were not supported.
 
 Disclosure of related work: the same external NLST cohort, the in-house 3D CNN and foundation-model comparators and the Brock linkage were also used in a separate manuscript by our group, currently under review at another journal. That manuscript asks how much of deep learning nodule malignancy estimation is explained by nodule size, using a size-matched evaluation. It does not use video encoders, rotating-plane clips, view weighting or any of the analyses reported here. The present manuscript includes only a brief, descriptive size analysis as a check on case mix. Its text, figures and analyses are original.
 

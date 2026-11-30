@@ -183,6 +183,87 @@ for i_, h_ in enumerate(_k): _run = max(_run, min(1.0, (len(_k) - i_) * _ps[h_])
 assert isclose(_adj["H1"], Hy["H1"]["p_holm"]) and isclose(_adj["H2"], Hy["H2"]["p_holm"]) and isclose(_adj["H3"], Hy["H3"]["p_holm"], abs_tol=1e-9)
 V["h4_p"] = P(_adj["H4"])
 
+# ---------------------------------------------------------------- amendment A3: rendered orbit clips vs planar clips (30/11/2026)
+# results/render_cv_compare.json (LUNA25 CV, development) and results/render_external.json (NLST independent + LIDC-protocol subset)
+import re as _re
+RCV, RNL = J("render_cv_compare.json"), J("render_external.json")
+EN = {"videomae-base": "vm", "vjepa2": "vj", "videomaev2": "v2"}; ENL = {"vm": "VideoMAE-base", "vj": "V-JEPA 2", "v2": "VideoMAE v2"}
+MD = {"fixed": "fx", "adaptive": "ad"}; ARM = {"planar": "pl", "render_fixed": "fx", "render_adaptive": "ad"}; ZL = {"fx": "Fixed", "ad": "Adaptive"}
+def cisc(d, nd=3):  # compact signed difference for tables: +0.013 (−0.002 to +0.028)
+    m = lambda x: f"{x:+.{nd}f}".replace("-", "−")
+    return f"{m(d['est'])} ({m(d['ci'][0])} to {m(d['ci'][1])})"
+def cc(d, nd=3): return f"{d['est']:.{nd}f} ({d['ci'][0]:.{nd}f}–{d['ci'][1]:.{nd}f})"
+def holm(pv):
+    k = sorted(pv, key=lambda x: pv[x]); adj, run = {}, 0.0
+    for i, h in enumerate(k): run = max(run, min(1.0, (len(k) - i) * pv[h])); adj[h] = run
+    return adj
+def nm(k):  # 'render_fixed_V3_vjepa2' -> 'fx3_vj'; 'planar_V4_videomaev2' -> 'pl4_v2'
+    a, mdl, e = _re.match(r"^(planar|render_fixed|render_adaptive)_(V[34])_(.+)$", k).groups()
+    return f"{ARM[a]}{mdl[1]}_{EN[e]}"
+# LUNA25 cross-validation (development; CIs only, no hypothesis test)
+for e, sh in EN.items():
+    cv = RCV["enc"][e]; V[f"rcv_pl3_{sh}"] = f3(cv["planar"]["V3"]); V[f"rcv_pl4_{sh}"] = f3(cv["planar"]["V4"])
+    for m, mm in MD.items():
+        x = cv["modes"][m]
+        V[f"rcv_{mm}3_{sh}"] = f3(x["probe"]["V3"]); V[f"rcv_{mm}4_{sh}"] = f3(x["V4"])
+        V[f"rcv_d_{mm}3_{sh}"] = cisc(x["diff_V3_vs_planar"]); V[f"rcv_dc_{mm}3_{sh}"] = cc(x["diff_V3_vs_planar"])
+        V[f"rcv_comb_{mm}3_{sh}"] = f3(x["combined_V3"]); V[f"rcv_dcomb_{mm}3_{sh}"] = cisc(x["diff_combined_vs_planar"])
+        V[f"rcv_go_{mm}3_{sh}"] = "met" if x["probe"]["V3"] >= cv["planar"]["V3"] + 0.01 else "not met"
+    V[f"rcv_gocomb_{sh}"] = "met" if max(cv["modes"][m]["combined_V3"] for m in MD) >= cv["planar"]["V3"] + 0.01 else "not met"
+V["rcv_n"] = n(RCV["n"]); V["rcv_malig"] = n(RCV["n_malig"]); V["rcv_go_any"] = "met" if RCV["go"] else "not met"
+for sk, lab in (("<6 mm", "lt6"), ("6-<10 mm", "6_10"), ("10-<20 mm", "10_20"), (">=20 mm", "ge20")):
+    V[f"rcv_nst_{lab}"] = n(RCV["d_auto_strata"][sk])
+# NLST external test (primary = V3 rendered vs planar, Holm over the six V3 contrasts; V4 family Holm over its six)
+for setn, sd in (("ind", RNL["sets"]["independent"]), ("lid", RNL["sets"]["lidc_like"])):
+    for k, d in sd["auc"].items():
+        if k.startswith(("planar", "render")): V[f"r{setn}_{nm(k)}"] = cc(d); V[f"r{setn}e_{nm(k)}"] = f3(d["est"])
+    for k, d in sd["diff"].items():
+        a, b = k.split(" - ")
+        if b.startswith(("planar", "render")): V[f"r{setn}_dd_{nm(a)}"] = cisc(d); V[f"r{setn}_ddp_{nm(a)}"] = d["p_two"]
+        elif b in ("CNN", "FMCIB"): V[f"r{setn}_d{b}_{nm(a)}"] = cisc(d)
+IND = RNL["sets"]["independent"]
+pv3 = {(e, m): IND["diff"][f"render_{m}_V3_{e} - planar_V3_{e}"]["p_two"] for e in EN for m in MD}
+pv4 = {(e, m): IND["diff"][f"render_{m}_V4_{e} - planar_V4_{e}"]["p_two"] for e in EN for m in MD}
+A3, A4 = holm(pv3), holm(pv4)
+for (e, m) in pv3:
+    V[f"rnd_holm3_{MD[m]}_{EN[e]}"] = P(A3[(e, m)]); V[f"rnd_holm4_{MD[m]}_{EN[e]}"] = P(A4[(e, m)])
+    V[f"rnd_p3_{MD[m]}_{EN[e]}"] = P(pv3[(e, m)])
+assert "rnd_holm3_fx_vm" in V
+# strata on NLST (annotated diameter): AUC with CI for every arm
+STR = {"<6": "lt6", "6-<10": "6_10", "10-<20": "10_20", ">=20": "ge20"}
+for st, sd in IND["strata"].items():
+    sk = STR[st]; V[f"rst_n_{sk}"] = n(sd["n"]); V[f"rst_m_{sk}"] = n(sd["n_malig"]); V[f"rst_b_{sk}"] = n(sd["n"] - sd["n_malig"])
+    for k, d in sd.get("auc", {}).items():
+        key = k if k in ("CNN", "FMCIB", "size_annot") else nm(k)
+        V[f"rst_{sk}_{key}"] = f3(d["est"]); V[f"rstc_{sk}_{key}"] = cc(d)
+    if "auc" not in sd:
+        for key in ("CNN","FMCIB","size_annot"): V[f"rst_{sk}_{key}"] = "—"; V[f"rstc_{sk}_{key}"] = "—"
+# Table 3 (primary contrast) and Table S5 (strata with CI): generated rows
+rows3 = ["| Encoder | Zoom | Planar V3 AUC | Rendered V3 AUC (95% CI) | Rendered minus planar (95% CI) | Holm-adjusted P | LUNA25 CV: rendered minus planar (95% CI) |", "|---|---|---|---|---|---|---|"]
+for e, sh in EN.items():
+    for m, mm in MD.items():
+        rows3.append(f"| {ENL[sh]} | {ZL[mm]} | {V[f'rinde_pl3_{sh}']} | {V[f'rind_{mm}3_{sh}']} | {V[f'rind_dd_{mm}3_{sh}']} | {V[f'rnd_holm3_{mm}_{sh}']} | {V[f'rcv_d_{mm}3_{sh}']} |")
+V["tab3"] = "\n".join(rows3)
+S5 = ["| Model | <6 mm | 6–<10 mm | 10–<20 mm |", "|---|---|---|---|",
+      f"| Malignant / benign, n | {V['rst_m_lt6']}/{V['rst_b_lt6']} | {V['rst_m_6_10']}/{V['rst_b_6_10']} | {V['rst_m_10_20']}/{V['rst_b_10_20']} |",
+      f"| 3D CNN | {V['rstc_lt6_CNN']} | {V['rstc_6_10_CNN']} | {V['rstc_10_20_CNN']} |",
+      f"| FMCIB probe | {V['rstc_lt6_FMCIB']} | {V['rstc_6_10_FMCIB']} | {V['rstc_10_20_FMCIB']} |",
+      f"| Annotated diameter | {V['rstc_lt6_size_annot']} | {V['rstc_6_10_size_annot']} | {V['rstc_10_20_size_annot']} |"]
+for e, sh in EN.items():
+    for pre, lab in (("pl3", "planar V3"), ("fx3", "rendered V3, fixed"), ("ad3", "rendered V3, adaptive")):
+        S5.append(f"| {ENL[sh]}, {lab} | {V[f'rstc_lt6_{pre}_{sh}']} | {V[f'rstc_6_10_{pre}_{sh}']} | {V[f'rstc_10_20_{pre}_{sh}']} |")
+V["tabS5"] = "\n".join(S5)
+# Table 5 (main text): AUC point estimates, strata by annotated diameter
+hdr = "| Stratum (n, malignant) | 3D CNN | Annotated diameter | " + " | ".join(f"{ENL[sh]}: {x}" for sh in EN.values() for x in ("planar", "fixed", "adaptive")) + " |"
+T5 = [hdr, "|" + "---|" * (3 + 9)]
+for st, lab in (("lt6", "<6 mm"), ("6_10", "6–<10 mm"), ("10_20", "10–<20 mm")):
+    cells = [V[f"rst_{st}_CNN"], V[f"rst_{st}_size_annot"]]
+    for sh in EN.values():
+        cells += [V[f"rst_{st}_pl3_{sh}"], V[f"rst_{st}_fx3_{sh}"], V[f"rst_{st}_ad3_{sh}"]]
+    T5.append(f"| {lab} ({V[f'rst_n_{st}']}, {V[f'rst_m_{st}']}) | " + " | ".join(cells) + " |")
+T5.append("| ≥20 mm (" + V["rst_n_ge20"] + ", " + V["rst_m_ge20"] + ") | — | — | " + " | ".join(["—"] * 9) + " |")
+V["tab5"] = "\n".join(T5)
+
 # --------------------------------------------------------------------------------------------------- text fill
 REF = json.load(open(f"{H}/refs.json"))
 

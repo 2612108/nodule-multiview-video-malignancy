@@ -1,6 +1,6 @@
 # Supplementary material
 
-Rotating-plane video encoding of lung nodules for malignancy risk on screening CT: development, external validation in the National Lung Screening Trial, and view-level interpretability
+Path-traced rotating 3D views of lung nodules improve frozen video models for malignancy risk on screening CT: development in LUNA25 and external validation in NLST
 
 ## Table S1. Discrimination by participant sex and age (primary external set; exploratory fairness check)
 
@@ -48,3 +48,24 @@ Holm correction over the eight comparisons. Participant-level bootstrap, two-sid
 | 20% | 0.126 | 0.188 | 0.106 |
 
 The intercept update shifted the logit by 1.70, raising the mean predicted risk from 10.7% to 28.5%, the observed proportion of malignant nodules. Because the update uses the external outcomes, this is a sensitivity analysis and not an external validation result.
+
+## Table S5. Discrimination within annotated-diameter strata of the primary external set, planar and rendered V3 arms (AUC, 95% CI; participant-level bootstrap)
+
+| Model | <6 mm | 6–<10 mm | 10–<20 mm |
+|---|---|---|---|
+| Malignant / benign, n | 10/1,377 | 76/410 | 198/78 |
+| 3D CNN | 0.760 (0.575–0.877) | 0.799 (0.736–0.856) | 0.805 (0.750–0.857) |
+| FMCIB probe | 0.749 (0.606–0.838) | 0.723 (0.655–0.788) | 0.735 (0.666–0.804) |
+| Annotated diameter | 0.664 (0.384–0.902) | 0.732 (0.673–0.791) | 0.717 (0.650–0.783) |
+| VideoMAE-base, planar V3 | 0.643 (0.407–0.822) | 0.729 (0.659–0.793) | 0.775 (0.708–0.837) |
+| VideoMAE-base, rendered V3, fixed | 0.784 (0.634–0.882) | 0.755 (0.687–0.817) | 0.719 (0.647–0.788) |
+| VideoMAE-base, rendered V3, adaptive | 0.761 (0.639–0.871) | 0.755 (0.678–0.822) | 0.735 (0.662–0.804) |
+| V-JEPA 2, planar V3 | 0.686 (0.441–0.852) | 0.753 (0.684–0.820) | 0.780 (0.707–0.848) |
+| V-JEPA 2, rendered V3, fixed | 0.698 (0.503–0.837) | 0.783 (0.717–0.843) | 0.769 (0.699–0.831) |
+| V-JEPA 2, rendered V3, adaptive | 0.778 (0.675–0.861) | 0.770 (0.701–0.834) | 0.778 (0.711–0.838) |
+| VideoMAE v2, planar V3 | 0.626 (0.385–0.816) | 0.679 (0.611–0.747) | 0.705 (0.624–0.778) |
+| VideoMAE v2, rendered V3, fixed | 0.783 (0.649–0.886) | 0.730 (0.659–0.799) | 0.736 (0.663–0.807) |
+| VideoMAE v2, rendered V3, adaptive | 0.760 (0.691–0.853) | 0.723 (0.652–0.796) | 0.758 (0.687–0.822) |
+
+Strata by annotated diameter (NLST independent set). Values are AUC (95% CI). The ≥20 mm stratum had 7 benign nodules and was not estimated. The <6 mm stratum had only 10 malignant nodules, so its CIs are very wide. Planar V3 and rendered V3 use the same 13-axis mean-pooled probe. CNN, convolutional neural network; FMCIB, foundation-model probe; CI, confidence interval.
+

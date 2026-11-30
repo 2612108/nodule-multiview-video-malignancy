@@ -5,20 +5,20 @@ import os, re
 import pymupdf
 H = os.path.dirname(os.path.abspath(__file__))
 A = {  # item -> anchor phrase (start of the sentence/heading that reports it)
- "1": "Rotating-plane video encoding of lung nodules for malignancy", "2": "Background: Radiologists judge", "3a": "Lung cancer remains the leading",
- "3b": "The intended use is research", "3c": "NLST participants were mostly White", "4": "We developed a nodule malignancy risk model",
+ "1": "Path-traced rotating 3D views of lung nodules", "2": "Background: Radiologists view a pulmonary nodule", "3a": "Lung cancer remains the leading",
+ "3b": "The intended use is research", "3c": "NLST participants were mostly White", "4": "We tested whether path-traced, rotating 3D renderings of each nodule",
  "5a": "This was a retrospective prediction model", "5b": "NLST enrolled participants between", "6a": "External test set.", "6b": "The reference standard was the NLST outcome",
  "7": "For every nodule, a 64", "8a": "The outcome was malignancy of the nodule", "8b": "The outcome came from the NLST record", "8c": "so outcome assessment was blind",
  "9a": "All index models used the same frozen", "9b": "Thirteen rotation axes through", "9c": "The Brock model (full model", "10": "No formal sample size calculation",
  "11": "Family history of lung cancer is not", "12a": "All model fitting and tuning used", "12b": "participant-level five-fold cross-validation with a fixed split",
- "12c": "used standardized logistic regression", "12d": "V4, the prespecified primary model", "12e": "Subgroups were formed by attenuation", "12f": "The unit of analysis was the nodule",
+ "12c": "used standardized logistic regression", "12d": "V4 was the original primary model", "12e": "Subgroups were formed by attenuation", "12f": "The unit of analysis was the nodule",
  "12g": "Calibration of V4 was assessed after logistic", "13": "class-weighted binary cross-entropy", "14": "by sex and by age", "15": "At a 10% risk threshold, V4 had",
  "16": "The proportion of malignant nodules was", "17": "The study was conducted in accordance", "18a": "Funding:", "18b": "Conflicts of Interest:",
  "18c": "The study protocol and its amendments", "18d": "the study was not registered", "18e": "Data Sharing Statement:", "18f": "Code and derived per-nodule scores",
  "19": "Patients and the public were not involved", "20a": "Figure 1. Flow of nodules", "20b": "Table 1. Characteristics", "20c": "Table 1. Characteristics",
- "21": "On the primary external set (Table 2", "22": "V4, the prespecified primary model", "23a": "On the primary external set (Table 2", "23b": "Within annotated-diameter strata",
- "24": "After recalibration on LUNA25 only", "25": "The primary model, a learned weighting", "26": "There are several limitations", "27a": "Use outside research would need",
- "27b": "Use outside research would need", "27c": "Future studies should use external cohorts",
+ "21": "On the primary external set (Table 3, Figure 4)", "22": "The same V4 architecture was trained on the rendered clips", "23a": "On the primary external set (Table 3, Figure 4)", "23b": "Within annotated-diameter strata",
+ "24": "After recalibration on LUNA25 only", "25": "Path-traced, rotating 3D renderings of a nodule", "26": "There are several limitations", "27a": "Outside research would need",
+ "27b": "Outside research would need", "27c": "Future studies should test each rendering element",
 }
 doc = pymupdf.open(f"{H}/out/Manuscript.pdf"); lines = []  # (page, printed line number or None, text)
 for pi, pg in enumerate(doc):

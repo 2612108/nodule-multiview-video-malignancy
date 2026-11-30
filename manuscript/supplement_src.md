@@ -48,3 +48,10 @@ Holm correction over the eight comparisons. Participant-level bootstrap, two-sid
 | 20% | {{rc_t20_orig}} | {{rc_t20_upd}} | {{rc_t20_all}} |
 
 The intercept update shifted the logit by {{rc_shift}}, raising the mean predicted risk from {{rc_mean_before}} to {{rc_mean_after}}, the observed proportion of malignant nodules. Because the update uses the external outcomes, this is a sensitivity analysis and not an external validation result.
+
+## Table S5. Discrimination within annotated-diameter strata of the primary external set, planar and rendered V3 arms (AUC, 95% CI; participant-level bootstrap)
+
+{{tabS5}}
+
+Strata by annotated diameter (NLST independent set). Values are AUC (95% CI). The ≥20 mm stratum had {{rst_b_ge20}} benign nodules and was not estimated. The <6 mm stratum had only {{rst_m_lt6}} malignant nodules, so its CIs are very wide. Planar V3 and rendered V3 use the same 13-axis mean-pooled probe. CNN, convolutional neural network; FMCIB, foundation-model probe; CI, confidence interval.
+

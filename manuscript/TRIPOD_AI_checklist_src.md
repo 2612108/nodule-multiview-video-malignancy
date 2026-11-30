@@ -1,6 +1,6 @@
 # TRIPOD+AI checklist
 
-Rotating-plane video encoding of lung nodules for malignancy risk on screening CT (Translational Lung Cancer Research, Original Article). Items follow the TRIPOD+AI statement (Collins et al., BMJ 2024;385:e078378). Locations refer to sections of the manuscript file. Page and line numbers refer to the submitted manuscript file (continuous line numbering).
+Path-traced rotating 3D views of lung nodules for malignancy risk on screening CT (Translational Lung Cancer Research, Original Article). Items follow the TRIPOD+AI statement (Collins et al., BMJ 2024;385:e078378). Locations refer to sections of the manuscript file. Page and line numbers refer to the submitted manuscript file (continuous line numbering).
 
 | Item | Topic | Where reported |
 |---|---|---|
@@ -15,11 +15,11 @@ Rotating-plane video encoding of lung nodules for malignancy risk on screening C
 | 6a | Setting, eligibility | Methods – data sources |
 | 6b | Eligibility criteria | Methods – data sources (reference standard; exclusion of LUNA25 overlap) |
 | 6c | Treatments received | Not applicable (screening CT before diagnosis) |
-| 7 | Data preparation and quality checks | Methods – Image preprocessing and rotating-plane clips |
+| 7 | Data preparation and quality checks | Methods – Image preprocessing; planar clips; rendered orbit clips (automatic nodule mask, no annotation) |
 | 8a | Outcome definition and how assessed | Methods – external test set (NLST outcome record) |
 | 8b | Qualifications of outcome assessors; blinding | Methods – External test set; Outcomes (NLST outcome record, confirmed from medical and pathology records by the trial) |
 | 8c | Outcome assessed blind to predictors | Methods – Outcomes (outcome recorded by the trial, blind to all index model scores) |
-| 9a | Choice of predictors (image) | Methods – Index models, Comparators |
+| 9a | Choice of predictors (image) | Methods – Index models, Comparators; rendered V3 and V4 (Rendered orbit clips) |
 | 9b | Predictor definitions | Methods – clips, encoders |
 | 9c | Assessor qualifications for predictors | Brock variables from NLST radiologist record (Methods – Comparators) |
 | 10 | Sample size | Methods – Statistical analysis (fixed external data; anticipated 95% CI half-width about 0.015) |
@@ -46,10 +46,10 @@ Rotating-plane video encoding of lung nodules for malignancy risk on screening C
 | 20a | Flow of participants | Figure 1 |
 | 20b | Participant characteristics | Table 1 (age, sex, race, smoking status, slice spacing, attenuation) |
 | 20c | Comparison development vs evaluation distributions | Table 1 |
-| 21 | Number of participants/outcomes in each analysis | Results; Tables 2–4 |
+| 21 | Number of participants/outcomes in each analysis | Results; Tables 2–5 |
 | 22 | Full model specification | Methods – Index models; Footnote – Data Sharing Statement (code and weights on request) |
-| 23a | Performance with CIs, including calibration | Results; Tables 2–3; Figure 4 |
-| 23b | Heterogeneity / subgroups | Results – Nodule size; Table 4 (annotated-diameter strata, attenuation); Table S1 |
+| 23a | Performance with CIs, including calibration | Results; Tables 2–3; Figures 4–5 |
+| 23b | Heterogeneity / subgroups | Results – Nodule size; Table 5 (annotated-diameter strata); Table S5 (strata with CIs); Table 1 and Table S1 (sex, age, attenuation) |
 | 24 | Model updating results | Results – calibration after recalibration |
 | 25 | Interpretation, including fairness | Discussion – Key findings, Explanations |
 | 26 | Limitations | Discussion – Strengths and limitations |

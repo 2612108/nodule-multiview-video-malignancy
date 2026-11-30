@@ -56,5 +56,12 @@
  "tlcr_miao": "Miao S, Han Z, Wang F, et al. A radiomics nomogram integrated with radiological features for preoperative prediction of lung nodule invasiveness: comparison with Lung-RADS. Transl Lung Cancer Res 2026;15:46. doi: 10.21037/tlcr-2025-1083",
  "tlcr_jiang": "Jiang Q, Jiang X, Wu X, et al. A narrative review on CT-based evaluation and prediction of lung nodule growth: current status and future directions. Transl Lung Cancer Res 2026;15:184. doi: 10.21037/tlcr-2026-0344",
  "tlcr_pan": "Pan W, Li S, Tian B, et al. Artificial intelligence in medical education for pulmonary nodule management: a narrative review. Transl Lung Cancer Res 2025;14:4068-77. doi: 10.21037/tlcr-2025-313",
- "lidcds": "[dataset] Armato SG 3rd, McLennan G, Bidaut L, et al; 2015; Data from LIDC-IDRI; The Cancer Imaging Archive; Version 4; doi: 10.7937/K9/TCIA.2015.LO9QL9SX"
+ "lidcds": "[dataset] Armato SG 3rd, McLennan G, Bidaut L, et al; 2015; Data from LIDC-IDRI; The Cancer Imaging Archive; Version 4; doi: 10.7937/K9/TCIA.2015.LO9QL9SX",
+ "eid17": "Eid M, De Cecco CN, Nance JW, et al. Cinematic rendering in CT: a novel, lifelike 3D visualization technique. AJR Am J Roentgenol 2017;209:370-9. doi: 10.2214/AJR.17.17850",
+ "dappa16": "Dappa E, Higashigaito K, Fornaro J, et al. Cinematic rendering - an alternative to volume rendering for 3D computed tomography imaging. Insights Imaging 2016;7:849-56. doi: 10.1007/s13244-016-0518-1",
+ "kroes12": "Kroes T, Post FH, Botha CP. Exposure Render: an interactive photo-realistic volume rendering framework. PLoS One 2012;7:e38586. doi: 10.1371/journal.pone.0038586",
+ "mahmood18": "Mahmood F, Chen R, Sudarsky S, et al. Deep learning with cinematic rendering: fine-tuning deep neural networks using photorealistic medical images. Phys Med Biol 2018;63:185012. doi: 10.1088/1361-6560/aada93",
+ "viola04": "Viola I, Kanitsar A, Groller ME. Importance-driven volume rendering. In: IEEE Visualization 2004. IEEE; 2004:139-45. doi: 10.1109/VISUAL.2004.48",
+ "bordoloi05": "Bordoloi UD, Shen HW. View selection for volume rendering. In: IEEE Visualization 2005. IEEE; 2005:487-94. doi: 10.1109/VISUAL.2005.1532833",
+ "ji06": "Ji G, Shen HW. Dynamic view selection for time-varying volumes. IEEE Trans Vis Comput Graph 2006;12:1109-16. doi: 10.1109/TVCG.2006.137"
 }
