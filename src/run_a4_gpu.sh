@@ -7,9 +7,10 @@ cd /home/smart/paper6; export PYTHONPATH=/home/smart/paper6/pylib
 PY=/home/smart/paper_fm/venv/bin/python; RPY=/home/smart/paper6/venv_render/bin/python; P=logs/progress.txt; DONE=logs/a4_gpu_done.txt; touch $DONE
 ME=${UNIT_NAME:-p6_a4_gpu}
 log(){ echo "$(date -u '+%F %T') $*" >> $P; }
-busy(){ systemctl --user list-units --state=active --no-legend --plain 'p7_*' 'p6_*' 2>/dev/null | awk '{print $1}' | grep -v -e "^$ME.service$" -e '^p6_dlcs_prep.service$' | grep -q . ; }
+units(){ systemctl --user list-units --state=active --no-legend --plain 'p7_crop_full*' 'p7_full*' 'p6_*' 2>/dev/null | awk '{print $1}' | grep -v -e "^$ME.service$" -e '^p6_dlcs_prep.service$'; }
+busy(){ [ -n "$(units)" ] || [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)" -gt 1500 ]; }
 gate(){ local w=0; while true; do
-    if busy; then [ $w -eq 0 ] && log "a4_gpu waiting for GPU (active: $(systemctl --user list-units --state=active --no-legend --plain 'p7_*' 'p6_*' | awk '{print $1}' | grep -v -e "^$ME.service$" -e '^p6_dlcs_prep.service$' | tr '\n' ' '))"; w=1; sleep 600; continue; fi
+    if busy; then [ $w -eq 0 ] && log "a4_gpu waiting for GPU (active: $(units | tr '\n' ' '); GPU MiB $(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1))"; w=1; sleep 600; continue; fi
     sleep 120; busy && continue; [ $w -eq 1 ] && log "a4_gpu GPU free"; return; done; }
 step(){ n=$1; kind=$2; shift 2; grep -qx "$n" $DONE && return 0; [ "$kind" = gpu ] && gate
   log "$n start"; "$@" > logs/$n.log 2>&1; r=$?; log "$n exit $r"; [ $r -eq 0 ] || { log "a4_gpu STOPPED at $n"; exit $r; }; echo "$n" >> $DONE; }
