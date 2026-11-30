@@ -63,5 +63,7 @@
  "mahmood18": "Mahmood F, Chen R, Sudarsky S, et al. Deep learning with cinematic rendering: fine-tuning deep neural networks using photorealistic medical images. Phys Med Biol 2018;63:185012. doi: 10.1088/1361-6560/aada93",
  "viola04": "Viola I, Kanitsar A, Groller ME. Importance-driven volume rendering. In: IEEE Visualization 2004. IEEE; 2004:139-45. doi: 10.1109/VISUAL.2004.48",
  "bordoloi05": "Bordoloi UD, Shen HW. View selection for volume rendering. In: IEEE Visualization 2005. IEEE; 2005:487-94. doi: 10.1109/VISUAL.2005.1532833",
- "ji06": "Ji G, Shen HW. Dynamic view selection for time-varying volumes. IEEE Trans Vis Comput Graph 2006;12:1109-16. doi: 10.1109/TVCG.2006.137"
+ "ji06": "Ji G, Shen HW. Dynamic view selection for time-varying volumes. IEEE Trans Vis Comput Graph 2006;12:1109-16. doi: 10.1109/TVCG.2006.137",
+ "dlcs": "Wang AJ, Tushar FI, Harowicz MR, et al. The Duke Lung Cancer Screening (DLCS) dataset: a reference dataset of annotated low-dose screening thoracic CT. Radiol Artif Intell 2025;7:e240248. doi: 10.1148/ryai.240248",
+ "dlcsds": "[dataset] Wang A, Tushar FI, Harowicz MR, et al; 2024; Duke Lung Cancer Screening Dataset 2024; Zenodo; Version 1.1; doi: 10.5281/zenodo.13799069"
 }

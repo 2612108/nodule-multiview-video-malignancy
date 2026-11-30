@@ -57,6 +57,50 @@ for k, d in EJ["sets"]["independent"]["diff_V4"].items(): V[f"dj_ind_{k}"] = cis
 V["delong_p"] = P(ind["diff_V4"]["CNN"]["delong"][1])
 V["p_fmcib"] = P(ind["diff_V4"]["FMCIB"]["p_two"])
 
+# ---- amendment A4/A5 results (size adjustment, strata, Brock on linked nodules, DLCS held-out, ablations)
+EC_ = {"videomae-base": "vm", "vjepa2": "vj", "videomaev2": "v2"}; AR_ = {"planar": "pl", "fixed": "fx", "adaptive": "ad"}
+ST_ = {"<6": "lt6", "6-<10": "6_10", "10-<20": "10_20", ">=20": "ge20"}
+SA = J("size_adjusted.json"); NIa = SA["nlst_independent"]
+for szk, sz in (("ann", NIa["annotated"]), ("auto", NIa["automatic"]), ("luna", SA["luna25_cv"]["automatic"])):
+    V[f"sa_{szk}_size"] = ci(dict(est=sz["size_only"]["auc"], ci=sz["size_only"]["ci"]))
+    for mk, md in sz["models"].items():
+        arm, enc = mk.split("_", 1); t = f"{AR_[arm]}_{EC_[enc]}"
+        V[f"sa_{szk}_{t}"] = cis(md["dAUC_vs_size"]); V[f"sa_{szk}_{t}_comb"] = f3(md["score_plus_size"])
+for k, d in SA["strata"].items():
+    enc, mode, st = k.split("|"); t = f"{EC_[enc]}_{AR_[mode]}_{ST_[st]}"
+    V[f"sst_{t}_n"] = n(d["n"]); V[f"sst_{t}_m"] = n(d["n_malig"]); V[f"sst_{t}_b"] = n(d["n_benign"])
+    if "diff" in d: V[f"sst_{t}"] = cis(d["diff"]); V[f"sst_{t}_pl"] = f3(d["auc_planar"]); V[f"sst_{t}_r"] = f3(d["auc_rendered"])
+BL = J("brock_linked.json"); V.update(bl_n=n(BL["n"]), bl_m=n(BL["n_malig"]), bl_pt=n(BL["n_pt"]))
+for k, key in (("Brock (FH=0, primary)", "br"), ("Annotated diameter", "ann"), ("Automatic diameter", "auto"), ("CNN", "cnn"),
+               ("Planar V3 (VideoMAE-base)", "pl"), ("Rendered V3 fixed", "fx"), ("Rendered V3 adaptive", "ad")):
+    V[f"bl_{key}"] = f3(BL["auc"][k])
+    if k in BL["diff_vs_brock0"]: V[f"bl_d_{key}"] = cis(BL["diff_vs_brock0"][k])
+assert abs(BL["auc"]["Brock (FH=1, bound)"] - BL["auc"]["Brock (FH=0, primary)"]) < 1e-12
+T10 = BL["threshold_10pct"]
+V.update(bl_fh0_sens=pct(T10["Brock FH=0"]["sens"]), bl_fh0_spec=pct(T10["Brock FH=0"]["spec"]), bl_fh1_sens=pct(T10["Brock FH=1"]["sens"]),
+         bl_fh1_spec=pct(T10["Brock FH=1"]["spec"]), bl_fh0_nb=f3(T10["Brock FH=0"]["net_benefit"]), bl_fh1_nb=f3(T10["Brock FH=1"]["net_benefit"]))
+if os.path.exists(f"{R}/dlcs_heldout.json"):
+    DL = J("dlcs_heldout.json"); PL_ = DL["participant_level"]; SN_ = DL["single_nodule_participants"]
+    V.update(dl_nod=n(DL["n_nodules"]), dl_pt=n(DL["n_participants"]), dl_ca=n(DL["n_cancer_participants"]), dl_prev=pct(DL["n_cancer_participants"] / DL["n_participants"]),
+             dl1_n=n(SN_["n"]), dl1_m=n(SN_["n_malig"]))
+    for lvl, dd in (("dl", PL_), ("dl1", SN_)):
+        for k, d in dd["auc"].items():
+            kk = k
+            for a_, b_ in AR_.items(): kk = kk.replace(a_ + "_", b_ + "_")
+            for a_, b_ in EC_.items(): kk = kk.replace(a_, b_)
+            V[f"{lvl}_auc_{kk}"] = ci(d); V[f"{lvl}_auce_{kk}"] = f3(d["est"])
+        for k, d in dd["R1"].items():
+            arm = k.split(" - ")[0]; mode, enc = arm.split("_", 1); t = f"{AR_[mode]}_{EC_[enc]}"
+            V[f"{lvl}_r1_{t}"] = cis(d); V[f"{lvl}_rep_{t}"] = "replicated" if d["replicated"] else "not replicated"
+        for enc, c_ in EC_.items(): V[f"{lvl}_dcnn_{c_}"] = cis(dd[f"best_rendered_{enc}_minus_cnn"])
+    V["dl_n_rep"] = w(sum(d["replicated"] for d in PL_["R1"].values()))
+AB = J("ablations.json")
+for r_, d in AB["reference_auc"].items(): V[f"ab_ref_{r_}_luna"] = ci(d["luna25"]); V[f"ab_ref_{r_}_nlst"] = ci(d["nlst"])
+for v_, d in AB["ablations"].items():
+    if "nlst" in d:
+        V[f"ab_{v_}_nlst"] = ci(d["nlst"]["auc"]); V[f"ab_{v_}_nlst_d"] = cis(d["nlst"]["diff"]); V[f"ab_{v_}_luna"] = ci(d["luna25"]["auc"]); V[f"ab_{v_}_luna_d"] = cis(d["luna25"]["diff"])
+        V[f"abe_{v_}_nlst"] = f3(d["nlst"]["auc"]["est"]); V[f"abe_{v_}_luna"] = f3(d["luna25"]["auc"]["est"])
+
 # hypotheses
 Hy = E["hypotheses"]
 V.update(h1=cis(Hy["H1"]), h1_p=P(Hy["H1"]["p_holm"]), h2=cis(Hy["H2"]), h2_p=P(Hy["H2"]["p_holm"]), h2_p_raw=P(Hy["H2"]["p"]),
@@ -160,6 +204,7 @@ V.update(tdx_0=n(c_["0"]), tdx_0p=pct(c_["0"] / TD["n"]), tdx_1=n(c_["1"]), tdx_
          tdx_syb_later=n(TD["by_source"]["nlst_sybil"]["1"] + TD["by_source"]["nlst_sybil"]["2"]))
 assert TD["by_source"]["nlstseg"]["0"] == so_["nlstseg"]["n"] and TD["by_source"]["lidc_annot_nlst501"]["0"] == so_["lidc_annot_nlst501"]["n_malig"]
 EX = RV["excluded"]; assert EX["total"] == ST["nlst_unlabelled"]
+V.update(ex_total=n(EX['total']), ex_ovl=n(EX['total'] - EX['independent']))
 V.update(ex_lidc=n(EX["lidc_like_cancer_participant_not_near_cancer"]), ex_seg=n(EX["nlstseg_nodule_not_tumour"]), ex_ind=n(EX["independent"]))
 CB = RV["calibration_V4_independent"]; V.update(cal_slope_ci=f"{CB['slope']:.2f} (95% CI: {CB['slope_ci'][0]:.2f}–{CB['slope_ci'][1]:.2f})",
                                                  cal_citl_ci=f"{CB['citl']:.2f} (95% CI: {CB['citl_ci'][0]:.2f}–{CB['citl_ci'][1]:.2f})")
