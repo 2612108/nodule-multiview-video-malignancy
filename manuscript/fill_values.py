@@ -95,6 +95,10 @@ if os.path.exists(f"{R}/dlcs_heldout.json"):
             V[f"{lvl}_r1_{t}"] = cis(d); V[f"{lvl}_rep_{t}"] = "replicated" if d["replicated"] else "not replicated"
         for enc, c_ in EC_.items(): V[f"{lvl}_dcnn_{c_}"] = cis(dd[f"best_rendered_{enc}_minus_cnn"])
     V["dl_n_rep"] = w(sum(d["replicated"] for d in PL_["R1"].values()))
+if os.path.exists(f"{R}/dlcs_cohort.json"):
+    DC = J("dlcs_cohort.json"); V.update(dc_age=f"{DC['age_q'][1]:.0f} years (IQR, {DC['age_q'][0]:.0f}–{DC['age_q'][2]:.0f})", dc_female=pct(DC["female"]),
+        dc_black=pct(DC["race"]["Black or African American"]), dc_box=f"{DC['box_q'][1]:.1f} mm (IQR, {DC['box_q'][0]:.1f}–{DC['box_q'][2]:.1f} mm)",
+        dc_lr4=n(sum(v for k, v in DC["lungrads"].items() if k.startswith("4"))))
 AB = J("ablations.json")
 for r_, d in AB["reference_auc"].items(): V[f"ab_ref_{r_}_luna"] = ci(d["luna25"]); V[f"ab_ref_{r_}_nlst"] = ci(d["nlst"])
 for v_, d in AB["ablations"].items():

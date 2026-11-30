@@ -12,7 +12,7 @@
 
 Quang-Tuyen Lai, master's student, ORCID 0009-0003-9898-9696.
 
-**Word count:** main text (Introduction to Conclusions, excluding headings) 7,984 words; abstract 426 words. **Tables:** 5. **Figures:** 7. **Supplementary material:** Supplementary tables S1–S5; TRIPOD+AI checklist.
+**Word count:** main text (Introduction to Conclusions, excluding headings) 8,024 words; abstract 426 words. **Tables:** 5. **Figures:** 7. **Supplementary material:** Supplementary tables S1–S5; TRIPOD+AI checklist.
 
 ---
 
@@ -130,7 +130,7 @@ All prespecified analyses were performed. The protocol named 955 Brock-linked NL
 
 ### Study cohorts
 
-The development set comprised 6,163 nodules (555 malignant) from 2,120 participants. The primary external set comprised 2,617 nodules (745 malignant) from 648 participants (Figure 1, Table 1). Annotated diameters were 24.6 mm (IQR, 13.9–33.7 mm) for malignant and 4.9 mm (IQR, 4.2–6.1 mm) for benign nodules. The median annotated diameter was 5.0 mm for LIDC-protocol nodules, 13.9 mm for NLSTSeg tumors and 32.3 mm for NLST-Sybil tumor boxes. Of the 745 malignant nodules, 508 (68.2%) were annotated on a scan from the year of diagnosis. Another 166 were annotated one year and 70 two years before it, and one on a scan from the year after it. All annotations made one or more years before diagnosis were NLST-Sybil boxes (236 nodules).
+The development set comprised 6,163 nodules (555 malignant) from 2,120 participants. The primary external set comprised 2,617 nodules (745 malignant) from 648 participants (Figure 1, Table 1). Annotated diameters were 24.6 mm (IQR, 13.9–33.7 mm) for malignant and 4.9 mm (IQR, 4.2–6.1 mm) for benign nodules. The median annotated diameter was 5.0 mm for LIDC-protocol nodules, 13.9 mm for NLSTSeg tumors and 32.3 mm for NLST-Sybil tumor boxes. Of the 745 malignant nodules, 508 (68.2%) were annotated on a scan from the year of diagnosis. Another 166 were annotated one year and 70 two years before it, and one on a scan from the year after it. All annotations made one or more years before diagnosis were NLST-Sybil boxes (236 nodules). The DLCS participants had a median age of 67 years (IQR, 62–72); 49.8% were women and 22.8% were Black. The median largest box edge was 5.5 mm (IQR, 4.5–7.7 mm), and 426 participants had an exam Lung-RADS category of 4.
 
 ### Rendered versus planar clips (primary comparison)
 
