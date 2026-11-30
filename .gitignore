@@ -19,3 +19,4 @@ results/*per_nodule*.csv
 results/*_TEST*
 manuscript/figures_private/
 manuscript/out/
+pylib_pdf/

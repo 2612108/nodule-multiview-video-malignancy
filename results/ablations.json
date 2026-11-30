@@ -1,0 +1,58 @@
+{
+ "reference_auc": {
+  "planar": {
+   "luna25": {
+    "est": 0.8625175103777103,
+    "ci": [
+     0.8428850454753021,
+     0.8813816162083887
+    ]
+   },
+   "nlst": {
+    "est": 0.8910672288189067,
+    "ci": [
+     0.8694581418978502,
+     0.9098036128176884
+    ]
+   }
+  },
+  "rendered": {
+   "luna25": {
+    "est": 0.8670011309454962,
+    "ci": [
+     0.8503155950999808,
+     0.8844867027471374
+    ]
+   },
+   "nlst": {
+    "est": 0.9036066655194173,
+    "ci": [
+     0.8836229823927784,
+     0.921192471434718
+    ]
+   }
+  }
+ },
+ "ablations": {
+  "jpeg": {
+   "label": "(a) planar, JPEG q92",
+   "status": "not run"
+  },
+  "fade": {
+   "label": "(b) planar, focus+context fade",
+   "status": "not run"
+  },
+  "unlit": {
+   "label": "(c) rendered, unlit",
+   "status": "not run"
+  },
+  "half": {
+   "label": "(d) rendered, 180-degree orbit",
+   "status": "not run"
+  },
+  "nofade": {
+   "label": "(e) rendered, no fade",
+   "status": "not run"
+  }
+ }
+}
