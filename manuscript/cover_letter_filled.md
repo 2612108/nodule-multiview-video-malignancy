@@ -6,7 +6,7 @@ To the Editors, *Translational Lung Cancer Research*
 
 Dear Editors,
 
-We submit the Original Article "Path-traced rotating 3D views of lung nodules improve frozen video models for malignancy risk on screening CT: development in LUNA25 and external validation in NLST" for consideration in *Translational Lung Cancer Research*.
+We submit the Original Article "Path-traced versus planar views of lung nodules for frozen video foundation models: development in LUNA25, external validation in NLST and a held-out test in the Duke Lung Cancer Screening dataset" for consideration in *Translational Lung Cancer Research*.
 
 Radiologists view a pulmonary nodule from several directions and in three dimensions, but most deep learning risk models read an axial stack or a 3D cube. We rendered each nodule with path tracing (NVIDIA Clara Viz) as orbiting clips, one orbit around each of 13 axes, in fixed and adaptive zoom modes. We compared these rendered clips with planar clips of the same axes, using three frozen, publicly available video encoders. Models were developed on the LUNA25 public data set and tested without tuning in 2,617 nodules from 648 National Lung Screening Trial participants who were not in the development data. Comparators were a 3D convolutional neural network, a CT foundation model probe and nodule diameter. The report follows TRIPOD+AI.
 

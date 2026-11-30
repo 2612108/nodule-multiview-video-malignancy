@@ -1,6 +1,6 @@
 # Supplementary material
 
-Path-traced rotating 3D views of lung nodules improve frozen video models for malignancy risk on screening CT: development in LUNA25 and external validation in NLST
+Path-traced versus planar views of lung nodules for frozen video foundation models: development in LUNA25, external validation in NLST and a held-out test in the Duke Lung Cancer Screening dataset
 
 ## Table S1. Discrimination by participant sex and age (primary external set; exploratory fairness check)
 
@@ -69,3 +69,58 @@ The intercept update shifted the logit by 1.70, raising the mean predicted risk 
 
 Strata by annotated diameter (NLST independent set). Values are AUC (95% CI). The ≥20 mm stratum had 7 benign nodules and was not estimated. The <6 mm stratum had only 10 malignant nodules, so its CIs are very wide. Planar V3 and rendered V3 use the same 13-axis mean-pooled probe. CNN, convolutional neural network; FMCIB, foundation-model probe; CI, confidence interval.
 
+
+## Table S6. Size-adjusted models and rendered-minus-planar differences within annotated-diameter strata (amendment A4)
+
+**A. Added discrimination over diameter (ΔAUC = AUC of score plus log diameter minus AUC of log diameter alone; out-of-fold logistic models on participant-level folds)**
+
+| Arm | NLST, annotated diameter | NLST, automatic diameter | LUNA25 CV, automatic diameter |
+|---|---|---|---|
+| Diameter alone (AUC) | 0.978 (95% CI: 0.970–0.984) | 0.712 (95% CI: 0.677–0.745) | 0.678 (95% CI: 0.651–0.705) |
+| VideoMAE-base, planar | +0.001 (95% CI: −0.000 to +0.002) | +0.176 (95% CI: +0.145 to +0.204) | +0.184 (95% CI: +0.158 to +0.209) |
+| VideoMAE-base, rendered fixed | +0.001 (95% CI: −0.001 to +0.003) | +0.190 (95% CI: +0.160 to +0.216) | +0.187 (95% CI: +0.163 to +0.211) |
+| VideoMAE-base, rendered adaptive | +0.001 (95% CI: −0.001 to +0.003) | +0.197 (95% CI: +0.167 to +0.223) | +0.186 (95% CI: +0.161 to +0.210) |
+| V-JEPA 2, planar | +0.002 (95% CI: +0.000 to +0.004) | +0.188 (95% CI: +0.157 to +0.217) | +0.213 (95% CI: +0.186 to +0.238) |
+| V-JEPA 2, rendered fixed | +0.002 (95% CI: +0.000 to +0.004) | +0.205 (95% CI: +0.174 to +0.232) | +0.195 (95% CI: +0.172 to +0.220) |
+| V-JEPA 2, rendered adaptive | +0.002 (95% CI: −0.000 to +0.005) | +0.196 (95% CI: +0.167 to +0.223) | +0.200 (95% CI: +0.175 to +0.225) |
+| VideoMAE v2, planar | +0.000 (95% CI: −0.001 to +0.002) | +0.140 (95% CI: +0.112 to +0.166) | +0.159 (95% CI: +0.133 to +0.184) |
+| VideoMAE v2, rendered fixed | +0.001 (95% CI: −0.001 to +0.003) | +0.195 (95% CI: +0.165 to +0.222) | +0.173 (95% CI: +0.149 to +0.198) |
+| VideoMAE v2, rendered adaptive | +0.001 (95% CI: −0.000 to +0.003) | +0.192 (95% CI: +0.162 to +0.219) | +0.182 (95% CI: +0.156 to +0.205) |
+
+**B. Rendered V3 minus planar V3 within annotated-diameter strata (NLST primary external set; paired participant bootstrap)**
+
+| Encoder, zoom | <6 mm (1,387; 10 malignant) | 6–<10 mm (486; 76 malignant) | 10–<20 mm (276; 198 malignant) |
+|---|---|---|---|
+| VideoMAE-base, fixed | +0.141 (95% CI: +0.008 to +0.267) | +0.026 (95% CI: −0.025 to +0.074) | −0.057 (95% CI: −0.100 to −0.010) |
+| VideoMAE-base, adaptive | +0.118 (95% CI: −0.082 to +0.364) | +0.026 (95% CI: −0.029 to +0.080) | −0.040 (95% CI: −0.087 to +0.006) |
+| V-JEPA 2, fixed | +0.012 (95% CI: −0.094 to +0.168) | +0.030 (95% CI: −0.017 to +0.077) | −0.011 (95% CI: −0.059 to +0.037) |
+| V-JEPA 2, adaptive | +0.093 (95% CI: −0.076 to +0.295) | +0.017 (95% CI: −0.032 to +0.065) | −0.002 (95% CI: −0.054 to +0.050) |
+| VideoMAE v2, fixed | +0.157 (95% CI: +0.030 to +0.338) | +0.052 (95% CI: −0.016 to +0.122) | +0.032 (95% CI: −0.024 to +0.086) |
+| VideoMAE v2, adaptive | +0.133 (95% CI: −0.054 to +0.374) | +0.044 (95% CI: −0.020 to +0.115) | +0.054 (95% CI: −0.001 to +0.110) |
+
+Column headings give the number of nodules and of malignant nodules. The ≥20 mm stratum (468 nodules, 7 benign) was not estimated. Stratum results are descriptive and were not adjusted for multiplicity. LUNA25 has no annotated diameter. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CV, cross-validation.
+
+## Table S7. DLCS held-out cohort: discrimination at the participant level and in participants with one nodule (amendments A4 and A5)
+
+| Model | Participant level, AUC (95% CI) (1,613 participants, 144 with cancer) | One-nodule participants, AUC (95% CI) (1,039 participants, 70 with cancer) |
+|---|---|---|
+| VideoMAE-base, planar V3 | 0.804 (95% CI: 0.765–0.842) | 0.783 (95% CI: 0.721–0.843) |
+| VideoMAE-base, rendered fixed | 0.786 (95% CI: 0.742–0.830) | 0.741 (95% CI: 0.669–0.809) |
+| VideoMAE-base, rendered adaptive | 0.784 (95% CI: 0.740–0.828) | 0.741 (95% CI: 0.671–0.805) |
+| V-JEPA 2, planar V3 | 0.817 (95% CI: 0.776–0.857) | 0.779 (95% CI: 0.713–0.841) |
+| V-JEPA 2, rendered fixed | 0.789 (95% CI: 0.746–0.830) | 0.758 (95% CI: 0.692–0.822) |
+| V-JEPA 2, rendered adaptive | 0.786 (95% CI: 0.742–0.828) | 0.754 (95% CI: 0.685–0.819) |
+| VideoMAE v2, planar V3 | 0.787 (95% CI: 0.745–0.827) | 0.763 (95% CI: 0.700–0.823) |
+| VideoMAE v2, rendered fixed | 0.773 (95% CI: 0.727–0.818) | 0.724 (95% CI: 0.650–0.794) |
+| VideoMAE v2, rendered adaptive | 0.779 (95% CI: 0.734–0.822) | 0.734 (95% CI: 0.668–0.801) |
+| 3D CNN | 0.788 (95% CI: 0.748–0.830) | 0.762 (95% CI: 0.697–0.824) |
+| FMCIB probe | 0.786 (95% CI: 0.743–0.827) | 0.775 (95% CI: 0.710–0.834) |
+| Largest box edge | 0.788 (95% CI: 0.748–0.828) | 0.780 (95% CI: 0.719–0.836) |
+| Automatic diameter | 0.719 (95% CI: 0.671–0.764) | 0.701 (95% CI: 0.625–0.771) |
+| Exam Lung-RADS category | 0.809 (95% CI: 0.766–0.849) | — |
+| **Rendered minus planar** | | |
+| VideoMAE-base, fixed / adaptive | −0.018 (95% CI: −0.048 to +0.012) / −0.020 (95% CI: −0.049 to +0.010) | −0.041 (95% CI: −0.095 to +0.009) / −0.042 (95% CI: −0.095 to +0.011) |
+| V-JEPA 2, fixed / adaptive | −0.028 (95% CI: −0.055 to −0.003) / −0.031 (95% CI: −0.059 to −0.002) | −0.020 (95% CI: −0.060 to +0.020) / −0.025 (95% CI: −0.070 to +0.021) |
+| VideoMAE v2, fixed / adaptive | −0.014 (95% CI: −0.047 to +0.016) / −0.008 (95% CI: −0.038 to +0.020) | −0.038 (95% CI: −0.088 to +0.014) / −0.028 (95% CI: −0.073 to +0.019) |
+
+DLCS gives one cancer label per participant, copied to all of that participant's nodules. At the participant level, each model's score is the highest score among the participant's nodules. In participants with one annotated nodule, the label belongs to that nodule. All models were trained on LUNA25 only, with no retraining or threshold change. A contrast counted as replicated if its estimate was positive and the lower bound of its 95% CI above zero; none was. Lung-RADS is the category of the screening examination assigned by the reading radiologist. Participant bootstrap, 2,000 replicates. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CNN, convolutional neural network; DLCS, Duke Lung Cancer Screening dataset.

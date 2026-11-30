@@ -66,6 +66,7 @@ for szk, sz in (("ann", NIa["annotated"]), ("auto", NIa["automatic"]), ("luna", 
     for mk, md in sz["models"].items():
         arm, enc = mk.split("_", 1); t = f"{AR_[arm]}_{EC_[enc]}"
         V[f"sa_{szk}_{t}"] = cis(md["dAUC_vs_size"]); V[f"sa_{szk}_{t}_comb"] = f3(md["score_plus_size"])
+V["sa_ann_max"] = f"{max(md['dAUC_vs_size']['est'] for md in NIa['annotated']['models'].values()):.3f}"
 for k, d in SA["strata"].items():
     enc, mode, st = k.split("|"); t = f"{EC_[enc]}_{AR_[mode]}_{ST_[st]}"
     V[f"sst_{t}_n"] = n(d["n"]); V[f"sst_{t}_m"] = n(d["n_malig"]); V[f"sst_{t}_b"] = n(d["n_benign"])
@@ -284,10 +285,10 @@ for st, sd in IND["strata"].items():
     if "auc" not in sd:
         for key in ("CNN","FMCIB","size_annot"): V[f"rst_{sk}_{key}"] = "—"; V[f"rstc_{sk}_{key}"] = "—"
 # Table 3 (primary contrast) and Table S5 (strata with CI): generated rows
-rows3 = ["| Encoder | Zoom | Planar V3 AUC | Rendered V3 AUC (95% CI) | Rendered minus planar (95% CI) | Holm-adjusted P | LUNA25 CV: rendered minus planar (95% CI) |", "|---|---|---|---|---|---|---|"]
+rows3 = ["| Encoder | Zoom | NLST: planar V3 AUC | NLST: rendered V3 AUC (95% CI) | NLST: rendered minus planar (95% CI) | NLST: Holm-adjusted P | LUNA25 CV: rendered minus planar (95% CI) | DLCS: planar V3 AUC | DLCS: rendered minus planar (95% CI) |", "|---|---|---|---|---|---|---|---|---|"]
 for e, sh in EN.items():
     for m, mm in MD.items():
-        rows3.append(f"| {ENL[sh]} | {ZL[mm]} | {V[f'rinde_pl3_{sh}']} | {V[f'rind_{mm}3_{sh}']} | {V[f'rind_dd_{mm}3_{sh}']} | {V[f'rnd_holm3_{mm}_{sh}']} | {V[f'rcv_d_{mm}3_{sh}']} |")
+        rows3.append(f"| {ENL[sh]} | {ZL[mm]} | {V[f'rinde_pl3_{sh}']} | {V[f'rind_{mm}3_{sh}']} | {V[f'rind_dd_{mm}3_{sh}']} | {V[f'rnd_holm3_{mm}_{sh}']} | {V[f'rcv_d_{mm}3_{sh}']} | {V[f'dl_auce_pl_{sh}']} | {V[f'dl_r1_{mm}_{sh}']} |")
 V["tab3"] = "\n".join(rows3)
 S5 = ["| Model | <6 mm | 6–<10 mm | 10–<20 mm |", "|---|---|---|---|",
       f"| Malignant / benign, n | {V['rst_m_lt6']}/{V['rst_b_lt6']} | {V['rst_m_6_10']}/{V['rst_b_6_10']} | {V['rst_m_10_20']}/{V['rst_b_10_20']} |",

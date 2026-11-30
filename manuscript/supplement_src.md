@@ -55,3 +55,58 @@ The intercept update shifted the logit by {{rc_shift}}, raising the mean predict
 
 Strata by annotated diameter (NLST independent set). Values are AUC (95% CI). The ≥20 mm stratum had {{rst_b_ge20}} benign nodules and was not estimated. The <6 mm stratum had only {{rst_m_lt6}} malignant nodules, so its CIs are very wide. Planar V3 and rendered V3 use the same 13-axis mean-pooled probe. CNN, convolutional neural network; FMCIB, foundation-model probe; CI, confidence interval.
 
+
+## Table S6. Size-adjusted models and rendered-minus-planar differences within annotated-diameter strata (amendment A4)
+
+**A. Added discrimination over diameter (ΔAUC = AUC of score plus log diameter minus AUC of log diameter alone; out-of-fold logistic models on participant-level folds)**
+
+| Arm | NLST, annotated diameter | NLST, automatic diameter | LUNA25 CV, automatic diameter |
+|---|---|---|---|
+| Diameter alone (AUC) | {{sa_ann_size}} | {{sa_auto_size}} | {{sa_luna_size}} |
+| VideoMAE-base, planar | {{sa_ann_pl_vm}} | {{sa_auto_pl_vm}} | {{sa_luna_pl_vm}} |
+| VideoMAE-base, rendered fixed | {{sa_ann_fx_vm}} | {{sa_auto_fx_vm}} | {{sa_luna_fx_vm}} |
+| VideoMAE-base, rendered adaptive | {{sa_ann_ad_vm}} | {{sa_auto_ad_vm}} | {{sa_luna_ad_vm}} |
+| V-JEPA 2, planar | {{sa_ann_pl_vj}} | {{sa_auto_pl_vj}} | {{sa_luna_pl_vj}} |
+| V-JEPA 2, rendered fixed | {{sa_ann_fx_vj}} | {{sa_auto_fx_vj}} | {{sa_luna_fx_vj}} |
+| V-JEPA 2, rendered adaptive | {{sa_ann_ad_vj}} | {{sa_auto_ad_vj}} | {{sa_luna_ad_vj}} |
+| VideoMAE v2, planar | {{sa_ann_pl_v2}} | {{sa_auto_pl_v2}} | {{sa_luna_pl_v2}} |
+| VideoMAE v2, rendered fixed | {{sa_ann_fx_v2}} | {{sa_auto_fx_v2}} | {{sa_luna_fx_v2}} |
+| VideoMAE v2, rendered adaptive | {{sa_ann_ad_v2}} | {{sa_auto_ad_v2}} | {{sa_luna_ad_v2}} |
+
+**B. Rendered V3 minus planar V3 within annotated-diameter strata (NLST primary external set; paired participant bootstrap)**
+
+| Encoder, zoom | <6 mm ({{sst_vm_fx_lt6_n}}; {{sst_vm_fx_lt6_m}} malignant) | 6–<10 mm ({{sst_vm_fx_6_10_n}}; {{sst_vm_fx_6_10_m}} malignant) | 10–<20 mm ({{sst_vm_fx_10_20_n}}; {{sst_vm_fx_10_20_m}} malignant) |
+|---|---|---|---|
+| VideoMAE-base, fixed | {{sst_vm_fx_lt6}} | {{sst_vm_fx_6_10}} | {{sst_vm_fx_10_20}} |
+| VideoMAE-base, adaptive | {{sst_vm_ad_lt6}} | {{sst_vm_ad_6_10}} | {{sst_vm_ad_10_20}} |
+| V-JEPA 2, fixed | {{sst_vj_fx_lt6}} | {{sst_vj_fx_6_10}} | {{sst_vj_fx_10_20}} |
+| V-JEPA 2, adaptive | {{sst_vj_ad_lt6}} | {{sst_vj_ad_6_10}} | {{sst_vj_ad_10_20}} |
+| VideoMAE v2, fixed | {{sst_v2_fx_lt6}} | {{sst_v2_fx_6_10}} | {{sst_v2_fx_10_20}} |
+| VideoMAE v2, adaptive | {{sst_v2_ad_lt6}} | {{sst_v2_ad_6_10}} | {{sst_v2_ad_10_20}} |
+
+Column headings give the number of nodules and of malignant nodules. The ≥20 mm stratum ({{sst_vm_fx_ge20_n}} nodules, {{sst_vm_fx_ge20_b}} benign) was not estimated. Stratum results are descriptive and were not adjusted for multiplicity. LUNA25 has no annotated diameter. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CV, cross-validation.
+
+## Table S7. DLCS held-out cohort: discrimination at the participant level and in participants with one nodule (amendments A4 and A5)
+
+| Model | Participant level, AUC (95% CI) ({{dl_pt}} participants, {{dl_ca}} with cancer) | One-nodule participants, AUC (95% CI) ({{dl1_n}} participants, {{dl1_m}} with cancer) |
+|---|---|---|
+| VideoMAE-base, planar V3 | {{dl_auc_pl_vm}} | {{dl1_auc_pl_vm}} |
+| VideoMAE-base, rendered fixed | {{dl_auc_fx_vm}} | {{dl1_auc_fx_vm}} |
+| VideoMAE-base, rendered adaptive | {{dl_auc_ad_vm}} | {{dl1_auc_ad_vm}} |
+| V-JEPA 2, planar V3 | {{dl_auc_pl_vj}} | {{dl1_auc_pl_vj}} |
+| V-JEPA 2, rendered fixed | {{dl_auc_fx_vj}} | {{dl1_auc_fx_vj}} |
+| V-JEPA 2, rendered adaptive | {{dl_auc_ad_vj}} | {{dl1_auc_ad_vj}} |
+| VideoMAE v2, planar V3 | {{dl_auc_pl_v2}} | {{dl1_auc_pl_v2}} |
+| VideoMAE v2, rendered fixed | {{dl_auc_fx_v2}} | {{dl1_auc_fx_v2}} |
+| VideoMAE v2, rendered adaptive | {{dl_auc_ad_v2}} | {{dl1_auc_ad_v2}} |
+| 3D CNN | {{dl_auc_cnn}} | {{dl1_auc_cnn}} |
+| FMCIB probe | {{dl_auc_fmcib}} | {{dl1_auc_fmcib}} |
+| Largest box edge | {{dl_auc_box_mm}} | {{dl1_auc_box_mm}} |
+| Automatic diameter | {{dl_auc_auto_mm}} | {{dl1_auc_auto_mm}} |
+| Exam Lung-RADS category | {{dl_auc_lungrads}} | — |
+| **Rendered minus planar** | | |
+| VideoMAE-base, fixed / adaptive | {{dl_r1_fx_vm}} / {{dl_r1_ad_vm}} | {{dl1_r1_fx_vm}} / {{dl1_r1_ad_vm}} |
+| V-JEPA 2, fixed / adaptive | {{dl_r1_fx_vj}} / {{dl_r1_ad_vj}} | {{dl1_r1_fx_vj}} / {{dl1_r1_ad_vj}} |
+| VideoMAE v2, fixed / adaptive | {{dl_r1_fx_v2}} / {{dl_r1_ad_v2}} | {{dl1_r1_fx_v2}} / {{dl1_r1_ad_v2}} |
+
+DLCS gives one cancer label per participant, copied to all of that participant's nodules. At the participant level, each model's score is the highest score among the participant's nodules. In participants with one annotated nodule, the label belongs to that nodule. All models were trained on LUNA25 only, with no retraining or threshold change. A contrast counted as replicated if its estimate was positive and the lower bound of its 95% CI above zero; none was. Lung-RADS is the category of the screening examination assigned by the reading radiologist. Participant bootstrap, 2,000 replicates. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CNN, convolutional neural network; DLCS, Duke Lung Cancer Screening dataset.

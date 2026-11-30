@@ -20,7 +20,7 @@ def save(fig, name):
 
 # Figure 1: participant/nodule flow
 def fig1():
-    fig, ax = plt.subplots(figsize=(7.0, 4.2)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 6)
+    fig, ax = plt.subplots(figsize=(7.0, 5.0)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(-1.2, 6)
     def box(x, y, w, h, t):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08", fc="white", ec=INK, lw=0.8))
         ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=7, color=INK)
@@ -38,22 +38,31 @@ def fig1():
     box(6.9, 0.85, 3.0, 1.1, f"Brock-linked subset\n{E['hypotheses']['H2']['n']:,} nodules\n({E['hypotheses']['H2']['n_malig']:,} malignant)")
     arr(6.5, 1.4, 6.9, 1.4)
     box(0.1, 0.85, 3.0, 1.1, f"Interpretability: LIDC-IDRI\n{ST['lidc']['n']:,} nodules, {ST['lidc']['n_pt']:,} patients\nCIRDataset: {I['cir']['n_nodules']:,} nodules")
+    DL_ = J("dlcs_heldout.json"); RV_ = J("review_p6.json")["excluded"]
+    box(0.1, -1.1, 3.0, 1.4, f"Held-out test: DLCS (Duke)\n{DL_['n_nodules']:,} nodules\n{DL_['n_participants']:,} participants\n{DL_['n_cancer_participants']:,} with cancer")
+    ax.text(6.95, 3.75, f"({RV_['independent']:,} in participants not in LUNA25,\n{RV_['total'] - RV_['independent']:,} in LUNA25 participants)", fontsize=6, va="top", color=INK)
     save(fig, "Figure_1")
 
 
 # Figure 4: AUC forest, primary external set: comparators, and planar vs rendered V3 for each encoder (amendment A3)
 def fig4_forest():
     A = E["sets"]["independent"]["auc"]; RV = J("review_p6.json")["size"]["independent"]["auc"]; RN = J("render_external.json")["sets"]["independent"]["auc"]
+    DL = J("dlcs_heldout.json")["participant_level"]["auc"]
+    ENCS = (("videomae-base", "VideoMAE-base", C1), ("vjepa2", "V-JEPA 2", C2), ("videomaev2", "VideoMAE v2", C3))
     rows = [("3D CNN", A["CNN"], GRIS, "^", False), ("FMCIB probe", A["FMCIB"], GRIS, "^", False), ("Annotated diameter", RV["size_annot"], GRIS, "^", False), ("Automatic diameter", A["Size"], GRIS, "^", False)]
-    for e, lab, col in (("videomae-base", "VideoMAE-base", C1), ("vjepa2", "V-JEPA 2", C2), ("videomaev2", "VideoMAE v2", C3)):
+    for e, lab, col in ENCS:
         rows += [(f"{lab}, planar", RN[f"planar_V3_{e}"], col, "o", True), (f"{lab}, rendered fixed", RN[f"render_fixed_V3_{e}"], col, "s", False), (f"{lab}, rendered adaptive", RN[f"render_adaptive_V3_{e}"], col, "D", False)]
-    fig, ax = plt.subplots(figsize=(4.4, 4.9)); y = list(range(len(rows)))[::-1]
-    for yi, (lab, d, col, mk, hollow) in zip(y, rows):
-        ax.errorbar(d["est"], yi, xerr=[[d["est"] - d["ci"][0]], [d["ci"][1] - d["est"]]], fmt=mk, color=col, mfc="white" if hollow else col, ms=4.2, lw=1, capsize=0)
-    ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows]); ax.set_xlabel("AUC (95% CI), NLST independent set")
-    ax.axvline(A["CNN"]["est"], color=MUTED, lw=0.9, ls="--", zorder=0); ax.grid(axis="x", color=GRID, lw=0.5)
-    ax.axhline(8.5, color=GRID, lw=0.8)
-    ax.set_xlim(0.68, 1.0)
+    rows2 = [("Exam Lung-RADS", DL["lungrads"], GRIS, "v", False), ("3D CNN", DL["cnn"], GRIS, "^", False), ("FMCIB probe", DL["fmcib"], GRIS, "^", False), ("Box size", DL["box_mm"], GRIS, "^", False), ("Automatic diameter", DL["auto_mm"], GRIS, "^", False)]
+    for e, lab, col in ENCS:
+        rows2 += [(f"{lab}, planar", DL[f"planar_{e}"], col, "o", True), (f"{lab}, rendered fixed", DL[f"fixed_{e}"], col, "s", False), (f"{lab}, rendered adaptive", DL[f"adaptive_{e}"], col, "D", False)]
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 5.2), gridspec_kw=dict(wspace=0.75))
+    for ax, R_, ttl, xl, ref in ((axs[0], rows, "A  NLST primary external set (nodules)", (0.68, 1.0), A["CNN"]["est"]), (axs[1], rows2, "B  DLCS held-out cohort (participants)", (0.62, 0.9), DL["cnn"]["est"])):
+        y = list(range(len(R_)))[::-1]
+        for yi, (lab, d, col, mk, hollow) in zip(y, R_):
+            ax.errorbar(d["est"], yi, xerr=[[d["est"] - d["ci"][0]], [d["ci"][1] - d["est"]]], fmt=mk, color=col, mfc="white" if hollow else col, ms=4.2, lw=1, capsize=0)
+        ax.set_yticks(y); ax.set_yticklabels([r[0] for r in R_], fontsize=7); ax.set_xlabel("AUC (95% CI)")
+        ax.axvline(ref, color=MUTED, lw=0.9, ls="--", zorder=0); ax.grid(axis="x", color=GRID, lw=0.5)
+        ax.axhline(8.5, color=GRID, lw=0.8); ax.set_xlim(*xl); ax.set_title(ttl, fontsize=8, loc="left")
     save(fig, "Figure_4")
 
 
