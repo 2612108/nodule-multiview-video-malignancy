@@ -128,6 +128,9 @@ def simple(src, dst, spacing=1.5, size=None):
         if x.startswith("# "): para(d, x[2:], bold=True, size=14); continue
         if x.startswith("## "): heading(d, x[3:], 2); continue
         if x.startswith("**Table"): para(d, x, keep=True); continue
+        if x.startswith("![") and "](" in x:  # embedded figure (local file; dataset-derived images are never committed)
+            f = x[x.index("](") + 2:x.rindex(")")]; f = f if f.startswith("/") else f"{H}/{f}"
+            if os.path.exists(f): d.add_picture(f, width=Cm(15)); continue
         para(d, x).paragraph_format.space_after = Pt(6)
     d.save(f"{OUT}/{dst}")
 

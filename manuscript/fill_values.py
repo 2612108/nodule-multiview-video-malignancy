@@ -106,6 +106,19 @@ for v_, d in AB["ablations"].items():
         V[f"ab_{v_}_nlst"] = ci(d["nlst"]["auc"]); V[f"ab_{v_}_nlst_d"] = cis(d["nlst"]["diff"]); V[f"ab_{v_}_luna"] = ci(d["luna25"]["auc"]); V[f"ab_{v_}_luna_d"] = cis(d["luna25"]["diff"])
         V[f"abe_{v_}_nlst"] = f3(d["nlst"]["auc"]["est"]); V[f"abe_{v_}_luna"] = f3(d["luna25"]["auc"]["est"])
 
+
+if all("nlst" in d for d in AB["ablations"].values()):
+    V["abl_abstract"] = ("In NLST ablations with VideoMAE-base, the gain came from fading the context around the nodule, not from path tracing: "
+        f"planar clips with the fade alone gained {V['ab_fade_nlst_d']}, and rendering without the fade lost {V['ab_nofade_nlst_d']}.")
+    V["abl_discussion"] = ("The ablations point to the same reading. In NLST, the part of the rendering that mattered was the fade of the context "
+        f"around the nodule: planar clips with the same fade gained {V['ab_fade_nlst_d']}, rendering without it lost {V['ab_nofade_nlst_d']}, "
+        f"while removing the lighting and surface shading changed little ({V['ab_unlit_nlst_d']}).")
+    V["abl_results"] = ("### Rendering ablations\n\n"
+        f"The ablations used VideoMAE-base with fixed zoom (Table S8). The references were planar V3 ({V['ab_ref_planar_nlst']} in NLST; {V['ab_ref_planar_luna']} in LUNA25 cross-validation) "
+        f"and rendered fixed V3 ({V['ab_ref_rendered_nlst']}; {V['ab_ref_rendered_luna']}). JPEG compression of the planar clips changed the NLST AUC by {V['ab_jpeg_nlst_d']}. "
+        f"Applying the renderer's focus-and-context fade to the planar block raised it by {V['ab_fade_nlst_d']}, to {V['abe_fade_nlst']}, and raised the LUNA25 AUC by {V['ab_fade_luna_d']}. "
+        f"In the rendered arm, turning off the key light and surface shading changed the NLST AUC by {V['ab_unlit_nlst_d']}, a 180° orbit by {V['ab_half_nlst_d']}, "
+        f"and removing the fade by {V['ab_nofade_nlst_d']} (LUNA25: {V['ab_nofade_luna_d']}). The fade therefore carried most of the rendering gain in NLST; lighting and path tracing did not.")
 # hypotheses
 Hy = E["hypotheses"]
 V.update(h1=cis(Hy["H1"]), h1_p=P(Hy["H1"]["p_holm"]), h2=cis(Hy["H2"]), h2_p=P(Hy["H2"]["p_holm"]), h2_p_raw=P(Hy["H2"]["p"]),

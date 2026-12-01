@@ -110,3 +110,23 @@ Column headings give the number of nodules and of malignant nodules. The ≥20 m
 | VideoMAE v2, fixed / adaptive | {{dl_r1_fx_v2}} / {{dl_r1_ad_v2}} | {{dl1_r1_fx_v2}} / {{dl1_r1_ad_v2}} |
 
 DLCS gives one cancer label per participant, copied to all of that participant's nodules. At the participant level, each model's score is the highest score among the participant's nodules. In participants with one annotated nodule, the label belongs to that nodule. All models were trained on LUNA25 only, with no retraining or threshold change. A contrast counted as replicated if its estimate was positive and the lower bound of its 95% CI above zero; none was. Lung-RADS is the category of the screening examination assigned by the reading radiologist. Participant bootstrap, 2,000 replicates. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CNN, convolutional neural network; DLCS, Duke Lung Cancer Screening dataset.
+
+## Table S8. Rendering ablations (VideoMAE-base, V3, fixed zoom; amendments A4 and A5)
+
+| Arm | LUNA25 CV AUC (95% CI) | LUNA25 CV: minus reference (95% CI) | NLST AUC (95% CI) | NLST: minus reference (95% CI) |
+|---|---|---|---|---|
+| Planar V3 (reference for a, b) | {{ab_ref_planar_luna}} | — | {{ab_ref_planar_nlst}} | — |
+| (a) Planar, JPEG quality 92 | {{ab_jpeg_luna}} | {{ab_jpeg_luna_d}} | {{ab_jpeg_nlst}} | {{ab_jpeg_nlst_d}} |
+| (b) Planar, focus-and-context fade | {{ab_fade_luna}} | {{ab_fade_luna_d}} | {{ab_fade_nlst}} | {{ab_fade_nlst_d}} |
+| Rendered fixed V3 (reference for c–e) | {{ab_ref_rendered_luna}} | — | {{ab_ref_rendered_nlst}} | — |
+| (c) Rendered, no key light or surface shading | {{ab_unlit_luna}} | {{ab_unlit_luna_d}} | {{ab_unlit_nlst}} | {{ab_unlit_nlst_d}} |
+| (d) Rendered, 180° orbit | {{ab_half_luna}} | {{ab_half_luna_d}} | {{ab_half_nlst}} | {{ab_half_nlst_d}} |
+| (e) Rendered, no focus-and-context fade | {{ab_nofade_luna}} | {{ab_nofade_luna_d}} | {{ab_nofade_nlst}} | {{ab_nofade_nlst_d}} |
+
+Each ablated arm changes one element and is compared with its own reference, using the same probe settings and folds. NLST values are for the primary external set (participants not in LUNA25). The fade keeps the HU values within 1.5 times the automatic radius plus 3 mm of the nodule center and fades them to air over the next 8 mm. The ablations are descriptive and were not adjusted for multiplicity; they were not run in DLCS. A sheet of the five arms for one nodule is given in Figure S1. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CV, cross-validation.
+
+## Figure S1. Rendering ablations for one LUNA25 nodule (the Figure 3 nodule; fixed zoom; orbit about the same axis; frames at 0°, 90°, 180° and 270° for A–D)
+
+![Figure S1](figures_private/Figure_S_ablation.png)
+
+(A) Full rendering, as used for the primary analysis. (B) Without the key light and surface shading. (C) 180° orbit (frames at 0°, 45°, 90° and 135°). (D) Without the focus-and-context fade. (E) Planar rotating-plane clip of the same axis (frames at 0°, 45°, 90° and 135° of its 180° turn). Image data from LUNA25.

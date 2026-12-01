@@ -124,3 +124,23 @@ Column headings give the number of nodules and of malignant nodules. The ≥20 m
 | VideoMAE v2, fixed / adaptive | −0.014 (95% CI: −0.047 to +0.016) / −0.008 (95% CI: −0.038 to +0.020) | −0.038 (95% CI: −0.088 to +0.014) / −0.028 (95% CI: −0.073 to +0.019) |
 
 DLCS gives one cancer label per participant, copied to all of that participant's nodules. At the participant level, each model's score is the highest score among the participant's nodules. In participants with one annotated nodule, the label belongs to that nodule. All models were trained on LUNA25 only, with no retraining or threshold change. A contrast counted as replicated if its estimate was positive and the lower bound of its 95% CI above zero; none was. Lung-RADS is the category of the screening examination assigned by the reading radiologist. Participant bootstrap, 2,000 replicates. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CNN, convolutional neural network; DLCS, Duke Lung Cancer Screening dataset.
+
+## Table S8. Rendering ablations (VideoMAE-base, V3, fixed zoom; amendments A4 and A5)
+
+| Arm | LUNA25 CV AUC (95% CI) | LUNA25 CV: minus reference (95% CI) | NLST AUC (95% CI) | NLST: minus reference (95% CI) |
+|---|---|---|---|---|
+| Planar V3 (reference for a, b) | 0.863 (95% CI: 0.843–0.881) | — | 0.891 (95% CI: 0.869–0.910) | — |
+| (a) Planar, JPEG quality 92 | 0.866 (95% CI: 0.846–0.884) | +0.003 (95% CI: −0.000 to +0.007) | 0.895 (95% CI: 0.875–0.914) | +0.004 (95% CI: +0.002 to +0.007) |
+| (b) Planar, focus-and-context fade | 0.884 (95% CI: 0.867–0.901) | +0.022 (95% CI: +0.008 to +0.036) | 0.910 (95% CI: 0.893–0.927) | +0.019 (95% CI: +0.007 to +0.032) |
+| Rendered fixed V3 (reference for c–e) | 0.867 (95% CI: 0.850–0.884) | — | 0.904 (95% CI: 0.884–0.921) | — |
+| (c) Rendered, no key light or surface shading | 0.862 (95% CI: 0.845–0.879) | −0.005 (95% CI: −0.010 to −0.001) | 0.910 (95% CI: 0.891–0.928) | +0.006 (95% CI: +0.003 to +0.010) |
+| (d) Rendered, 180° orbit | 0.851 (95% CI: 0.832–0.871) | −0.016 (95% CI: −0.023 to −0.009) | 0.899 (95% CI: 0.879–0.918) | −0.004 (95% CI: −0.009 to +0.000) |
+| (e) Rendered, no focus-and-context fade | 0.852 (95% CI: 0.832–0.872) | −0.015 (95% CI: −0.031 to +0.000) | 0.888 (95% CI: 0.868–0.906) | −0.016 (95% CI: −0.028 to −0.004) |
+
+Each ablated arm changes one element and is compared with its own reference, using the same probe settings and folds. NLST values are for the primary external set (participants not in LUNA25). The fade keeps the HU values within 1.5 times the automatic radius plus 3 mm of the nodule center and fades them to air over the next 8 mm. The ablations are descriptive and were not adjusted for multiplicity; they were not run in DLCS. A sheet of the five arms for one nodule is given in Figure S1. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CV, cross-validation.
+
+## Figure S1. Rendering ablations for one LUNA25 nodule (the Figure 3 nodule; fixed zoom; orbit about the same axis; frames at 0°, 90°, 180° and 270° for A–D)
+
+![Figure S1](figures_private/Figure_S_ablation.png)
+
+(A) Full rendering, as used for the primary analysis. (B) Without the key light and surface shading. (C) 180° orbit (frames at 0°, 45°, 90° and 135°). (D) Without the focus-and-context fade. (E) Planar rotating-plane clip of the same axis (frames at 0°, 45°, 90° and 135° of its 180° turn). Image data from LUNA25.
