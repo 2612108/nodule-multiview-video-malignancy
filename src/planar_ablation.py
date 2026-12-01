@@ -11,7 +11,8 @@ sys.path.insert(0, "/home/smart/paper6/src"); sys.path.insert(0, "/home/smart/pa
 from p6common import C, A13, grids, load_encoder, feat_path, progress, PX
 from render_orbits import auto_mask, fade_weight
 
-SRC = {"luna25": "/home/smart/paper_fm/feats/raw64_1mm_luna25.npy", "nlst": "/home/smart/paper_fm/feats/nlst_raw64.npy"}
+SRC = {"luna25": "/home/smart/paper_fm/feats/raw64_1mm_luna25.npy", "nlst": "/home/smart/paper_fm/feats/nlst_raw64.npy",
+       "dlcs": "/media/smart/USB_SSD/paper6/dlcs/dlcs_raw64.npy"}  # DLCS: local only (A6)
 ap = argparse.ArgumentParser(); ap.add_argument("--variant", required=True, choices=["jpeg", "fade"]); ap.add_argument("--set", required=True)
 ap.add_argument("--bs", type=int, default=8); a = ap.parse_args()
 dev = "cuda"; X = np.load(SRC[a.set], mmap_mode="r"); n = len(X); ENC = f"planar_{a.variant}/videomae-base"

@@ -2,6 +2,54 @@
 
 {{title}}
 
+**Contents**
+
+Supplementary results
+
+Table S1. Discrimination by participant sex and age
+
+Table S2. Rotation test–retest
+
+Table S3. Secondary encoders compared with VideoMAE on the primary external set
+
+Table S4. Net benefit of V4 before and after an intercept-only update to the external prevalence
+
+Table S5. Discrimination within annotated-diameter strata of the primary external set, planar and rendered V3 arms
+
+Table S6. Size-adjusted models and rendered-minus-planar differences within annotated-diameter strata
+
+Table S7. DLCS held-out cohort: discrimination at the participant level and in participants with one nodule
+
+Table S8. Rendering ablations
+
+Figure S1. Rendering ablations for one LUNA25 nodule
+
+Table S9. Post hoc DLCS analyses
+
+## Supplementary results
+
+**Number of views**
+
+AUC rose with the number of fixed axes: {{bud_f1}} with one axis, {{bud_f3}} with three, {{bud_f7}} with seven and {{bud_f13}} with 13 (Figure 6). Learned selection did not reach the same level: {{bud_l1}} with the top-weighted axis, {{bud_l3}} with the top three and {{bud_l13}} with all 13 weighted axes (the last two differ only in the fourth decimal, {{v4top3_4d}} and {{v4_4d}}). These budget results are for the planar clips.
+
+
+**Calibration, clinical utility and subgroups**
+
+After recalibration on LUNA25 only, V4 underestimated risk in NLST: calibration-in-the-large (logit of the observed proportion minus logit of the mean predicted risk; 0 is ideal, positive values mean under-prediction) was {{cal_citl_ci}} and the calibration slope {{cal_slope_ci}}. In the lowest decile, predicted risk was {{dec1_pred}} against an observed {{dec1_obs}}; in the highest, {{dec10_pred}} against {{dec10_obs}} (Figure 5A). The proportion of malignant nodules was {{ind_prev}} in the external set and {{luna_prev}} in LUNA25. In decision curve analysis on the primary external set, V4 gave a higher net benefit than treating all nodules only at thresholds of {{dca_v4_from}} and above; the CNN did so from {{dca_cnn_from}} (Figure 5B). At a 10% threshold, net benefit was {{nb10_v4}} for V4, {{nb10_cnn}} for the CNN and {{nb10_all}} for treat-all. After an intercept-only update to the external prevalence (sensitivity analysis), net benefit of V4 at 10% was {{rc_nb10}} against {{rc_nb10_all}} for treat-all (Table S4). On Brock-linked nodules, V4 gave a higher net benefit than Brock at every threshold (at 10%, {{nb10l_v4}} vs. {{nb10l_br}}), but neither exceeded treat-all ({{nb10l_all}}) (Figure 5C). At a 10% risk threshold, V4 had a sensitivity of {{op_v4_sens}} and a specificity of {{op_v4_spec}}, and Brock {{op_br_sens}} and {{op_br_spec}}. These calibration and clinical utility analyses are for the planar V4 model; no decision curves were computed for the rendered models.
+
+By participant characteristics, the AUC of V4 was {{sd_male_V4}} in men and {{sd_female_V4}} in women, and {{sd_age_65_y_V4}} below and {{sd_age_65_y_2_V4}} from 65 years. The CNN was higher than V4 in every one of these subgroups (Table S1). By attenuation on Brock-linked nodules, V4 reached {{sgc_attenuation_solid_V4}} for solid, {{sgc_attenuation_part_solid_V4}} for part-solid and {{sgc_attenuation_nonsolid_V4}} for nonsolid nodules (CNN: {{sgc_attenuation_solid_CNN}}, {{sgc_attenuation_part_solid_CNN}} and {{sgc_attenuation_nonsolid_CNN}}); these strata are small and the CIs are wide.
+
+
+**Rotation test–retest**
+
+In {{rt_n}} nodules ({{rt_malig}} malignant, {{rt_pt}} participants), the predicted probability varied across 10 random rotations with a mean per-nodule SD of {{rt_V4_sd}} for V4 and {{rt_V3_sd}} for V3. The ICC of the logit was {{rt_V4_icc}} for V4 and {{rt_V3_icc}} for V3. The mean absolute change from the unrotated prediction was {{rt_V4_dabs}} for V4 and {{rt_V3_dabs}} for V3, larger than the spread among rotations. The AUC after rotation ranged from {{rt_V4_auc_min}} to {{rt_V4_auc_max}} for V4 (unrotated {{rt_V4_auc0}}) and from {{rt_V3_auc_min}} to {{rt_V3_auc_max}} for V3 (unrotated {{rt_V3_auc0}}). This test covers the planar clips only. The rendered clips were not re-encoded under rotation.
+
+
+**Secondary encoders**
+
+With V-JEPA 2 (Table 2), external AUCs were {{aucj_ind_V1}} for V1, {{aucj_ind_V2}} for V2, {{aucj_ind_V3}} for V3 and {{aucj_ind_V4}} for V4. V-JEPA 2 was higher than VideoMAE in all four settings (V1 {{enc3j_V1}}, {{enc3j_V1_p}}; V2 {{enc3j_V2}}, {{enc3j_V2_p}}; V3 {{enc3j_V3}}, {{enc3j_V3_p}}; V4 {{enc3j_V4}}, {{enc3j_V4_p}}; Holm-adjusted over the eight encoder comparisons). With V-JEPA 2, V4 remained below the CNN ({{hj1}}), was above FMCIB ({{dj_ind_FMCIB}}), and its difference from Brock on linked nodules was {{hj2}} ({{hj2_p}}). VideoMAE v2 was lower than VideoMAE in all four settings (V1 {{enc3v_V1}}; V2 {{enc3v_V2}}; V3 {{enc3v_V3}}; V4 {{enc3v_V4}}; all {{enc3v_V4_p}} after Holm adjustment), with external AUCs of {{aucv_ind_V1}}, {{aucv_ind_V2}}, {{aucv_ind_V3}} and {{aucv_ind_V4}}. The same ordering was seen in LUNA25 cross-validation (V3 {{oof_v2_V3}}; V4 {{oof_v2_V4}}). These planar comparisons are the baseline for the rendered results above: the encoder that was weakest with planar clips gained the most from rendering.
+
+
 ## Table S1. Discrimination by participant sex and age (primary external set; exploratory fairness check)
 
 | Subgroup | Nodules (malignant) | V4 | 3D CNN | FMCIB |
@@ -130,3 +178,23 @@ Each ablated arm changes one element and is compared with its own reference, usi
 ![Figure S1](figures_private/Figure_S_ablation.png)
 
 (A) Full rendering, as used for the primary analysis. (B) Without the key light and surface shading. (C) 180° orbit (frames at 0°, 45°, 90° and 135°). (D) Without the focus-and-context fade. (E) Planar rotating-plane clip of the same axis (frames at 0°, 45°, 90° and 135° of its 180° turn). Image data from LUNA25.
+
+## Table S9. Post hoc DLCS analyses (amendment A6; participant level)
+
+| Analysis | VideoMAE-base | V-JEPA 2 | VideoMAE v2 |
+|---|---|---|---|
+| Planar V3 minus exam Lung-RADS category | {{x_pl_vm_mlr}} | {{x_pl_vj_mlr}} | {{x_pl_v2_mlr}} |
+| Planar V3 minus largest box edge | {{x_pl_vm_mbox}} | {{x_pl_vj_mbox}} | {{x_pl_v2_mbox}} |
+| Planar V3 minus 3D CNN | {{x_pl_vm_mcnn}} | {{x_pl_vj_mcnn}} | {{x_pl_v2_mcnn}} |
+| Planar V3 minus Sybil | {{x_pl_vm_msybil}} | {{x_pl_vj_msybil}} | {{x_pl_v2_msybil}} |
+| Added to Lung-RADS + log box size, planar V3 | {{x_pl_vm_add}} | {{x_pl_vj_add}} | {{x_pl_v2_add}} |
+| Added to Lung-RADS + log box size, rendered fixed V3 | {{x_fx_vm_add}} | {{x_fx_vj_add}} | {{x_fx_v2_add}} |
+| Added to log nodule count, planar V3 | {{x_pl_vm_cnt}} | {{x_pl_vj_cnt}} | {{x_pl_v2_cnt}} |
+| AUC, one-nodule participants ({{x_n_one}}; {{x_ca_one}} with cancer), planar V3 | {{x_pl_vm_one}} | {{x_pl_vj_one}} | {{x_pl_v2_one}} |
+| AUC, multi-nodule participants ({{x_n_multi}}; {{x_ca_multi}} with cancer), planar V3 | {{x_pl_vm_multi}} | {{x_pl_vj_multi}} | {{x_pl_v2_multi}} |
+| AUC within Lung-RADS 3 ({{x_n_lr3}}; {{x_ca_lr3}} with cancer), planar V3 | {{x_pl_vm_lr3}} | {{x_pl_vj_lr3}} | {{x_pl_v2_lr3}} |
+| AUC within Lung-RADS 4 ({{x_n_lr4}}; {{x_ca_lr4}} with cancer), planar V3 | {{x_pl_vm_lr4}} | {{x_pl_vj_lr4}} | {{x_pl_v2_lr4}} |
+| Calibration-in-the-large / slope after LUNA25 recalibration, planar V3 | {{x_pl_vm_citl}} / {{x_pl_vm_slope}} | {{x_pl_vj_citl}} / {{x_pl_vj_slope}} | {{x_pl_v2_citl}} / {{x_pl_v2_slope}} |
+| Net benefit at 5% / 10% (treat all: {{x_nb5_all}} / {{x_nb10_all}}), planar V3 | {{x_pl_vm_nb5}} / {{x_pl_vm_nb10}} | {{x_pl_vj_nb5}} / {{x_pl_vj_nb10}} | {{x_pl_v2_nb5}} / {{x_pl_v2_nb10}} |
+
+Comparator AUCs (participant level): exam Lung-RADS category {{x_auc_lr}}; largest box edge {{x_auc_box}}; 3D CNN {{x_auc_cnn}}; Sybil (1-year risk) {{x_auc_sybil}}; Lung-RADS plus log box size (out-of-fold) {{x_lrbox}}; log nodule count (out-of-fold) {{x_cnt}}. Within Lung-RADS 4: subcategory {{x_lr4_lr}}, box size {{x_lr4_box}}, CNN {{x_lr4_cnn}}, Sybil {{x_lr4_sybil}}. Added value = out-of-fold AUC of the combined logistic model minus that of the base model (five participant folds). Differences and AUCs have participant bootstrap 95% CIs (2,000 replicates). Recalibration: logistic model of the outcome on the logit of the LUNA25 out-of-fold score, applied to each nodule before taking the participant maximum. All analyses in this table were post hoc. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CNN, convolutional neural network; DLCS, Duke Lung Cancer Screening dataset.

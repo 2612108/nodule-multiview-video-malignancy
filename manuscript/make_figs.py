@@ -31,7 +31,7 @@ def fig1():
     arr(5.0, 4.6, 5.0, 3.85)
     box(6.9, 3.85, 3.0, 0.75, f"Excluded: no reference standard\n{ST['nlst_unlabelled']:,} lesions")
     arr(5.0, 4.2, 6.9, 4.2)
-    box(3.5, 2.75, 3.0, 1.1, f"Labelled lesions\n{N['all']['n']:,} nodules ({N['all']['n_malig']:,} malignant)\n{N['all']['n_pt']:,} participants")
+    box(3.5, 2.75, 3.0, 1.1, f"Labeled lesions\n{N['all']['n']:,} nodules ({N['all']['n_malig']:,} malignant)\n{N['all']['n_pt']:,} participants")
     arr(5.0, 2.75, 5.0, 1.95); arr(5.0, 2.35, 6.9, 2.35)
     box(6.9, 2.0, 3.0, 0.75, f"Excluded: participant in LUNA25\n{N['all']['n_pt'] - N['independent']['n_pt']:,} participants, {N['all']['n'] - N['independent']['n']:,} nodules")
     box(3.5, 0.85, 3.0, 1.1, f"Primary external set\n(participants not in LUNA25)\n{N['independent']['n']:,} nodules ({N['independent']['n_malig']:,} malignant)\n{N['independent']['n_pt']:,} participants")

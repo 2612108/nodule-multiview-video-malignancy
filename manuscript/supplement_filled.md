@@ -2,6 +2,54 @@
 
 Path-traced versus planar views of lung nodules for frozen video foundation models: development in LUNA25, external validation in NLST and a held-out test in the Duke Lung Cancer Screening dataset
 
+**Contents**
+
+Supplementary results
+
+Table S1. Discrimination by participant sex and age
+
+Table S2. Rotation test–retest
+
+Table S3. Secondary encoders compared with VideoMAE on the primary external set
+
+Table S4. Net benefit of V4 before and after an intercept-only update to the external prevalence
+
+Table S5. Discrimination within annotated-diameter strata of the primary external set, planar and rendered V3 arms
+
+Table S6. Size-adjusted models and rendered-minus-planar differences within annotated-diameter strata
+
+Table S7. DLCS held-out cohort: discrimination at the participant level and in participants with one nodule
+
+Table S8. Rendering ablations
+
+Figure S1. Rendering ablations for one LUNA25 nodule
+
+Table S9. Post hoc DLCS analyses
+
+## Supplementary results
+
+**Number of views**
+
+AUC rose with the number of fixed axes: 0.855 (95% CI: 0.832–0.876) with one axis, 0.873 (95% CI: 0.848–0.894) with three, 0.886 (95% CI: 0.863–0.906) with seven and 0.891 (95% CI: 0.869–0.910) with 13 (Figure 6). Learned selection did not reach the same level: 0.859 (95% CI: 0.834–0.883) with the top-weighted axis, 0.864 (95% CI: 0.839–0.887) with the top three and 0.864 (95% CI: 0.839–0.887) with all 13 weighted axes (the last two differ only in the fourth decimal, 0.8640 and 0.8636). These budget results are for the planar clips.
+
+
+**Calibration, clinical utility and subgroups**
+
+After recalibration on LUNA25 only, V4 underestimated risk in NLST: calibration-in-the-large (logit of the observed proportion minus logit of the mean predicted risk; 0 is ideal, positive values mean under-prediction) was 1.20 (95% CI: 1.07–1.34) and the calibration slope 1.21 (95% CI: 1.06–1.37). In the lowest decile, predicted risk was 0.6% against an observed 3.8%; in the highest, 50.8% against 84.4% (Figure 5A). The proportion of malignant nodules was 28.5% in the external set and 9.0% in LUNA25. In decision curve analysis on the primary external set, V4 gave a higher net benefit than treating all nodules only at thresholds of 17% and above; the CNN did so from 8% (Figure 5B). At a 10% threshold, net benefit was 0.184 for V4, 0.213 for the CNN and 0.205 for treat-all. After an intercept-only update to the external prevalence (sensitivity analysis), net benefit of V4 at 10% was 0.220 against 0.205 for treat-all (Table S4). On Brock-linked nodules, V4 gave a higher net benefit than Brock at every threshold (at 10%, 0.494 vs. 0.378), but neither exceeded treat-all (0.678) (Figure 5C). At a 10% risk threshold, V4 had a sensitivity of 70.3% and a specificity of 84.6%, and Brock 53.6% and 90.5%. These calibration and clinical utility analyses are for the planar V4 model; no decision curves were computed for the rendered models.
+
+By participant characteristics, the AUC of V4 was 0.872 (95% CI: 0.843–0.898) in men and 0.851 (95% CI: 0.807–0.889) in women, and 0.856 (95% CI: 0.823–0.888) below and 0.873 (95% CI: 0.836–0.906) from 65 years. The CNN was higher than V4 in every one of these subgroups (Table S1). By attenuation on Brock-linked nodules, V4 reached 0.869 (0.825–0.909) for solid, 0.776 (0.521–0.980) for part-solid and 0.830 (0.700–0.924) for nonsolid nodules (CNN: 0.913 (0.880–0.944), 0.886 (0.699–1.000) and 0.896 (0.791–0.970)); these strata are small and the CIs are wide.
+
+
+**Rotation test–retest**
+
+In 1,000 nodules (285 malignant, 458 participants), the predicted probability varied across 10 random rotations with a mean per-nodule SD of 0.063 (95% CI: 0.060–0.065) for V4 and 0.066 (95% CI: 0.062–0.070) for V3. The ICC of the logit was 0.904 (95% CI: 0.893–0.913) for V4 and 0.836 (95% CI: 0.813–0.854) for V3. The mean absolute change from the unrotated prediction was 0.072 (95% CI: 0.069–0.075) for V4 and 0.105 (95% CI: 0.099–0.111) for V3, larger than the spread among rotations. The AUC after rotation ranged from 0.821 to 0.853 for V4 (unrotated 0.853) and from 0.841 to 0.879 for V3 (unrotated 0.875). This test covers the planar clips only. The rendered clips were not re-encoded under rotation.
+
+
+**Secondary encoders**
+
+With V-JEPA 2 (Table 2), external AUCs were 0.851 (95% CI: 0.828–0.873) for V1, 0.894 (95% CI: 0.872–0.914) for V2, 0.904 (95% CI: 0.883–0.922) for V3 and 0.889 (95% CI: 0.866–0.909) for V4. V-JEPA 2 was higher than VideoMAE in all four settings (V1 +0.081 (95% CI: +0.062 to +0.100), P<0.001; V2 +0.021 (95% CI: +0.008 to +0.035), P=0.006; V3 +0.013 (95% CI: +0.001 to +0.025), P=0.03; V4 +0.025 (95% CI: +0.012 to +0.040), P<0.001; Holm-adjusted over the eight encoder comparisons). With V-JEPA 2, V4 remained below the CNN (−0.039 (95% CI: −0.053 to −0.027)), was above FMCIB (+0.026 (95% CI: +0.010 to +0.041)), and its difference from Brock on linked nodules was +0.026 (95% CI: −0.003 to +0.056) (P=0.09). VideoMAE v2 was lower than VideoMAE in all four settings (V1 −0.055 (95% CI: −0.079 to −0.033); V2 −0.050 (95% CI: −0.066 to −0.035); V3 −0.041 (95% CI: −0.057 to −0.024); V4 −0.094 (95% CI: −0.111 to −0.079); all P<0.001 after Holm adjustment), with external AUCs of 0.715 (95% CI: 0.686–0.742), 0.823 (95% CI: 0.797–0.847), 0.850 (95% CI: 0.825–0.874) and 0.769 (95% CI: 0.741–0.796). The same ordering was seen in LUNA25 cross-validation (V3 0.832; V4 0.790). These planar comparisons are the baseline for the rendered results above: the encoder that was weakest with planar clips gained the most from rendering.
+
+
 ## Table S1. Discrimination by participant sex and age (primary external set; exploratory fairness check)
 
 | Subgroup | Nodules (malignant) | V4 | 3D CNN | FMCIB |
@@ -77,15 +125,15 @@ Strata by annotated diameter (NLST independent set). Values are AUC (95% CI). Th
 | Arm | NLST, annotated diameter | NLST, automatic diameter | LUNA25 CV, automatic diameter |
 |---|---|---|---|
 | Diameter alone (AUC) | 0.978 (95% CI: 0.970–0.984) | 0.712 (95% CI: 0.677–0.745) | 0.678 (95% CI: 0.651–0.705) |
-| VideoMAE-base, planar | +0.001 (95% CI: −0.000 to +0.002) | +0.176 (95% CI: +0.145 to +0.204) | +0.184 (95% CI: +0.158 to +0.209) |
+| VideoMAE-base, planar | +0.001 (95% CI: 0.000 to +0.002) | +0.176 (95% CI: +0.145 to +0.204) | +0.184 (95% CI: +0.158 to +0.209) |
 | VideoMAE-base, rendered fixed | +0.001 (95% CI: −0.001 to +0.003) | +0.190 (95% CI: +0.160 to +0.216) | +0.187 (95% CI: +0.163 to +0.211) |
 | VideoMAE-base, rendered adaptive | +0.001 (95% CI: −0.001 to +0.003) | +0.197 (95% CI: +0.167 to +0.223) | +0.186 (95% CI: +0.161 to +0.210) |
-| V-JEPA 2, planar | +0.002 (95% CI: +0.000 to +0.004) | +0.188 (95% CI: +0.157 to +0.217) | +0.213 (95% CI: +0.186 to +0.238) |
-| V-JEPA 2, rendered fixed | +0.002 (95% CI: +0.000 to +0.004) | +0.205 (95% CI: +0.174 to +0.232) | +0.195 (95% CI: +0.172 to +0.220) |
-| V-JEPA 2, rendered adaptive | +0.002 (95% CI: −0.000 to +0.005) | +0.196 (95% CI: +0.167 to +0.223) | +0.200 (95% CI: +0.175 to +0.225) |
-| VideoMAE v2, planar | +0.000 (95% CI: −0.001 to +0.002) | +0.140 (95% CI: +0.112 to +0.166) | +0.159 (95% CI: +0.133 to +0.184) |
+| V-JEPA 2, planar | +0.002 (95% CI: 0.000 to +0.004) | +0.188 (95% CI: +0.157 to +0.217) | +0.213 (95% CI: +0.186 to +0.238) |
+| V-JEPA 2, rendered fixed | +0.002 (95% CI: 0.000 to +0.004) | +0.205 (95% CI: +0.174 to +0.232) | +0.195 (95% CI: +0.172 to +0.220) |
+| V-JEPA 2, rendered adaptive | +0.002 (95% CI: 0.000 to +0.005) | +0.196 (95% CI: +0.167 to +0.223) | +0.200 (95% CI: +0.175 to +0.225) |
+| VideoMAE v2, planar | 0.000 (95% CI: −0.001 to +0.002) | +0.140 (95% CI: +0.112 to +0.166) | +0.159 (95% CI: +0.133 to +0.184) |
 | VideoMAE v2, rendered fixed | +0.001 (95% CI: −0.001 to +0.003) | +0.195 (95% CI: +0.165 to +0.222) | +0.173 (95% CI: +0.149 to +0.198) |
-| VideoMAE v2, rendered adaptive | +0.001 (95% CI: −0.000 to +0.003) | +0.192 (95% CI: +0.162 to +0.219) | +0.182 (95% CI: +0.156 to +0.205) |
+| VideoMAE v2, rendered adaptive | +0.001 (95% CI: 0.000 to +0.003) | +0.192 (95% CI: +0.162 to +0.219) | +0.182 (95% CI: +0.156 to +0.205) |
 
 **B. Rendered V3 minus planar V3 within annotated-diameter strata (NLST primary external set; paired participant bootstrap)**
 
@@ -130,12 +178,12 @@ DLCS gives one cancer label per participant, copied to all of that participant's
 | Arm | LUNA25 CV AUC (95% CI) | LUNA25 CV: minus reference (95% CI) | NLST AUC (95% CI) | NLST: minus reference (95% CI) |
 |---|---|---|---|---|
 | Planar V3 (reference for a, b) | 0.863 (95% CI: 0.843–0.881) | — | 0.891 (95% CI: 0.869–0.910) | — |
-| (a) Planar, JPEG quality 92 | 0.866 (95% CI: 0.846–0.884) | +0.003 (95% CI: −0.000 to +0.007) | 0.895 (95% CI: 0.875–0.914) | +0.004 (95% CI: +0.002 to +0.007) |
+| (a) Planar, JPEG quality 92 | 0.866 (95% CI: 0.846–0.884) | +0.003 (95% CI: 0.000 to +0.007) | 0.895 (95% CI: 0.875–0.914) | +0.004 (95% CI: +0.002 to +0.007) |
 | (b) Planar, focus-and-context fade | 0.884 (95% CI: 0.867–0.901) | +0.022 (95% CI: +0.008 to +0.036) | 0.910 (95% CI: 0.893–0.927) | +0.019 (95% CI: +0.007 to +0.032) |
 | Rendered fixed V3 (reference for c–e) | 0.867 (95% CI: 0.850–0.884) | — | 0.904 (95% CI: 0.884–0.921) | — |
 | (c) Rendered, no key light or surface shading | 0.862 (95% CI: 0.845–0.879) | −0.005 (95% CI: −0.010 to −0.001) | 0.910 (95% CI: 0.891–0.928) | +0.006 (95% CI: +0.003 to +0.010) |
-| (d) Rendered, 180° orbit | 0.851 (95% CI: 0.832–0.871) | −0.016 (95% CI: −0.023 to −0.009) | 0.899 (95% CI: 0.879–0.918) | −0.004 (95% CI: −0.009 to +0.000) |
-| (e) Rendered, no focus-and-context fade | 0.852 (95% CI: 0.832–0.872) | −0.015 (95% CI: −0.031 to +0.000) | 0.888 (95% CI: 0.868–0.906) | −0.016 (95% CI: −0.028 to −0.004) |
+| (d) Rendered, 180° orbit | 0.851 (95% CI: 0.832–0.871) | −0.016 (95% CI: −0.023 to −0.009) | 0.899 (95% CI: 0.879–0.918) | −0.004 (95% CI: −0.009 to 0.000) |
+| (e) Rendered, no focus-and-context fade | 0.852 (95% CI: 0.832–0.872) | −0.015 (95% CI: −0.031 to 0.000) | 0.888 (95% CI: 0.868–0.906) | −0.016 (95% CI: −0.028 to −0.004) |
 
 Each ablated arm changes one element and is compared with its own reference, using the same probe settings and folds. NLST values are for the primary external set (participants not in LUNA25). The fade keeps the HU values within 1.5 times the automatic radius plus 3 mm of the nodule center and fades them to air over the next 8 mm. The ablations are descriptive and were not adjusted for multiplicity; they were not run in DLCS. A sheet of the five arms for one nodule is given in Figure S1. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CV, cross-validation.
 
@@ -144,3 +192,23 @@ Each ablated arm changes one element and is compared with its own reference, usi
 ![Figure S1](figures_private/Figure_S_ablation.png)
 
 (A) Full rendering, as used for the primary analysis. (B) Without the key light and surface shading. (C) 180° orbit (frames at 0°, 45°, 90° and 135°). (D) Without the focus-and-context fade. (E) Planar rotating-plane clip of the same axis (frames at 0°, 45°, 90° and 135° of its 180° turn). Image data from LUNA25.
+
+## Table S9. Post hoc DLCS analyses (amendment A6; participant level)
+
+| Analysis | VideoMAE-base | V-JEPA 2 | VideoMAE v2 |
+|---|---|---|---|
+| Planar V3 minus exam Lung-RADS category | −0.004 (95% CI: −0.044 to +0.034) | +0.008 (95% CI: −0.028 to +0.044) | −0.021 (95% CI: −0.053 to +0.011) |
+| Planar V3 minus largest box edge | +0.017 (95% CI: −0.015 to +0.050) | +0.029 (95% CI: −0.003 to +0.059) | 0.000 (95% CI: −0.033 to +0.031) |
+| Planar V3 minus 3D CNN | +0.016 (95% CI: −0.008 to +0.040) | +0.029 (95% CI: +0.001 to +0.057) | −0.001 (95% CI: −0.026 to +0.025) |
+| Planar V3 minus Sybil | +0.012 (95% CI: −0.024 to +0.051) | +0.025 (95% CI: −0.009 to +0.058) | −0.005 (95% CI: −0.035 to +0.023) |
+| Added to Lung-RADS + log box size, planar V3 | +0.024 (95% CI: +0.007 to +0.042) | +0.027 (95% CI: +0.008 to +0.046) | +0.017 (95% CI: +0.004 to +0.030) |
+| Added to Lung-RADS + log box size, rendered fixed V3 | +0.008 (95% CI: −0.005 to +0.022) | +0.008 (95% CI: −0.003 to +0.020) | +0.003 (95% CI: −0.005 to +0.011) |
+| Added to log nodule count, planar V3 | +0.228 (95% CI: +0.173 to +0.279) | +0.242 (95% CI: +0.187 to +0.293) | +0.212 (95% CI: +0.159 to +0.261) |
+| AUC, one-nodule participants (1,039; 70 with cancer), planar V3 | 0.783 (95% CI: 0.720–0.845) | 0.779 (95% CI: 0.713–0.845) | 0.763 (95% CI: 0.699–0.826) |
+| AUC, multi-nodule participants (574; 74 with cancer), planar V3 | 0.805 (95% CI: 0.748–0.857) | 0.842 (95% CI: 0.789–0.891) | 0.788 (95% CI: 0.734–0.836) |
+| AUC within Lung-RADS 3 (277; 14 with cancer), planar V3 | 0.579 (95% CI: 0.400–0.744) | 0.578 (95% CI: 0.391–0.745) | 0.571 (95% CI: 0.427–0.703) |
+| AUC within Lung-RADS 4 (426; 106 with cancer), planar V3 | 0.728 (95% CI: 0.668–0.782) | 0.778 (95% CI: 0.722–0.827) | 0.730 (95% CI: 0.675–0.785) |
+| Calibration-in-the-large / slope after LUNA25 recalibration, planar V3 | −0.36 / 0.95 | −0.23 / 0.82 | −0.36 / 0.93 |
+| Net benefit at 5% / 10% (treat all: 0.041 / −0.012), planar V3 | 0.053 / 0.038 | 0.052 / 0.044 | 0.051 / 0.033 |
+
+Comparator AUCs (participant level): exam Lung-RADS category 0.809 (95% CI: 0.766–0.849); largest box edge 0.788 (95% CI: 0.748–0.828); 3D CNN 0.788 (95% CI: 0.748–0.830); Sybil (1-year risk) 0.792 (95% CI: 0.753–0.832); Lung-RADS plus log box size (out-of-fold) 0.804 (95% CI: 0.759–0.847); log nodule count (out-of-fold) 0.571 (95% CI: 0.518–0.622). Within Lung-RADS 4: subcategory 0.716, box size 0.663, CNN 0.702, Sybil 0.736. Added value = out-of-fold AUC of the combined logistic model minus that of the base model (five participant folds). Differences and AUCs have participant bootstrap 95% CIs (2,000 replicates). Recalibration: logistic model of the outcome on the logit of the LUNA25 out-of-fold score, applied to each nodule before taking the participant maximum. All analyses in this table were post hoc. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CNN, convolutional neural network; DLCS, Duke Lung Cancer Screening dataset.

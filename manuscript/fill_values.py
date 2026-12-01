@@ -11,7 +11,8 @@ V = {}
 def f3(x): return f"{x:.3f}"
 def ci(d, nd=3): return f"{d['est']:.{nd}f} (95% CI: {d['ci'][0]:.{nd}f}–{d['ci'][1]:.{nd}f})"
 def cic(d, nd=3): return f"{d['est']:.{nd}f} ({d['ci'][0]:.{nd}f}–{d['ci'][1]:.{nd}f})"  # compact, for tables headed "AUC (95% CI)"
-def cis(d, nd=3): return f"{d['est']:+.{nd}f} (95% CI: {d['ci'][0]:+.{nd}f} to {d['ci'][1]:+.{nd}f})".replace("+", "+").replace("-", "−")
+def _sg(x, nd): t = f"{x:+.{nd}f}"; return t[1:] if float(t) == 0 else t
+def cis(d, nd=3): return f"{_sg(d['est'], nd)} (95% CI: {_sg(d['ci'][0], nd)} to {_sg(d['ci'][1], nd)})".replace("-", "−")
 def cil(lst, nd=3): return {"est": lst[0], "ci": [lst[1], lst[2]]}
 def P(p):  # TLCR P format
     if p is None: return "n/a"
@@ -99,6 +100,27 @@ if os.path.exists(f"{R}/dlcs_cohort.json"):
     DC = J("dlcs_cohort.json"); V.update(dc_age=f"{DC['age_q'][1]:.0f} years (IQR, {DC['age_q'][0]:.0f}–{DC['age_q'][2]:.0f})", dc_female=pct(DC["female"]),
         dc_black=pct(DC["race"]["Black or African American"]), dc_box=f"{DC['box_q'][1]:.1f} mm (IQR, {DC['box_q'][0]:.1f}–{DC['box_q'][2]:.1f} mm)",
         dc_lr4=n(sum(v for k, v in DC["lungrads"].items() if k.startswith("4"))))
+
+if os.path.exists(f"{R}/dlcs_extra.json"):
+    X = J("dlcs_extra.json")
+    for k, d in X["R1_holm"].items(): V[f"x_holm_{k}"] = P(d["p_holm"])
+    for c in ("lr", "box", "cnn", "sybil"):
+        V[f"x_auc_{c}"] = ci(X["auc"][c]); V[f"x_auce_{c}"] = f3(X["auc"][c]["est"]); V[f"x_lr4_{c}"] = f3(X[f"{c}_auc_lr4"]["est"]); V[f"x_one_{c}"] = f3(X[f"{c}_auc_one"]["est"])
+    V["x_lrbox"] = ci(X["lr_box_oof_auc"]); V["x_cnt"] = ci(X["count_only_oof_auc"])
+    for nm, d in X["subsets"].items(): V[f"x_n_{nm}"] = n(d["n"]); V[f"x_ca_{nm}"] = n(d["ca"])
+    for k in ("pl_vm", "pl_vj", "pl_v2", "fx_vm", "fx_vj", "fx_v2"):
+        d = X[k]
+        for c in ("lr", "box", "cnn", "sybil"):
+            if f"minus_{c}" in d: V[f"x_{k}_m{c}"] = cis(d[f"minus_{c}"])
+        V[f"x_{k}_add"] = cis(d["added_over_lr_box"]); V[f"x_{k}_cnt"] = cis(d["added_over_count"])
+        for nm in ("one", "multi", "lr3", "lr4"): V[f"x_{k}_{nm}"] = ci(d[f"auc_{nm}"]); V[f"xe_{k}_{nm}"] = f3(d[f"auc_{nm}"]["est"])
+        cb = d["calibration"]; V[f"x_{k}_slope"] = f"{cb['slope']:.2f}"; V[f"x_{k}_citl"] = f"{cb['citl']:.2f}".replace("-", "−")
+        for t in ("5", "10"):
+            nb = cb["net_benefit"][t]; V[f"x_{k}_nb{t}"] = f3(nb["model"]); V[f"x_nb{t}_all"] = f3(nb["treat_all"]).replace("-", "−")
+            V[f"x_{k}_sens{t}"] = pct(nb["sens"]); V[f"x_{k}_spec{t}"] = pct(nb["spec"])
+V["a6_fade"] = ""
+if os.path.exists(f"{R}/dlcs_fade.json"):
+    DF = J("dlcs_fade.json"); V["a6_fade"] = f"In DLCS, the planar fade ablation (VideoMAE-base) reached {ci(DF['auc'])}, a change of {cis(DF['diff'])} from planar V3."
 AB = J("ablations.json")
 for r_, d in AB["reference_auc"].items(): V[f"ab_ref_{r_}_luna"] = ci(d["luna25"]); V[f"ab_ref_{r_}_nlst"] = ci(d["nlst"])
 for v_, d in AB["ablations"].items():
@@ -109,16 +131,16 @@ for v_, d in AB["ablations"].items():
 
 if all("nlst" in d for d in AB["ablations"].values()):
     V["abl_abstract"] = ("In NLST ablations with VideoMAE-base, the gain came from fading the context around the nodule, not from path tracing: "
-        f"planar clips with the fade alone gained {V['ab_fade_nlst_d']}, and rendering without the fade lost {V['ab_nofade_nlst_d']}.")
+        f"the fade alone changed the planar AUC by {V['ab_fade_nlst_d']}, and removing it from the rendering changed the AUC by {V['ab_nofade_nlst_d']}.")
     V["abl_discussion"] = ("The ablations point to the same reading. In NLST, the part of the rendering that mattered was the fade of the context "
-        f"around the nodule: planar clips with the same fade gained {V['ab_fade_nlst_d']}, rendering without it lost {V['ab_nofade_nlst_d']}, "
-        f"while removing the lighting and surface shading changed little ({V['ab_unlit_nlst_d']}).")
+        f"around the nodule: the same fade changed the planar AUC by {V['ab_fade_nlst_d']} and its removal changed the rendered AUC by {V['ab_nofade_nlst_d']}, "
+        f"while removing the key light and surface shading changed it by only {V['ab_unlit_nlst_d']}. Path tracing itself was not removed in any arm.")
     V["abl_results"] = ("### Rendering ablations\n\n"
         f"The ablations used VideoMAE-base with fixed zoom (Table S8). The references were planar V3 ({V['ab_ref_planar_nlst']} in NLST; {V['ab_ref_planar_luna']} in LUNA25 cross-validation) "
         f"and rendered fixed V3 ({V['ab_ref_rendered_nlst']}; {V['ab_ref_rendered_luna']}). JPEG compression of the planar clips changed the NLST AUC by {V['ab_jpeg_nlst_d']}. "
         f"Applying the renderer's focus-and-context fade to the planar block raised it by {V['ab_fade_nlst_d']}, to {V['abe_fade_nlst']}, and raised the LUNA25 AUC by {V['ab_fade_luna_d']}. "
         f"In the rendered arm, turning off the key light and surface shading changed the NLST AUC by {V['ab_unlit_nlst_d']}, a 180° orbit by {V['ab_half_nlst_d']}, "
-        f"and removing the fade by {V['ab_nofade_nlst_d']} (LUNA25: {V['ab_nofade_luna_d']}). The fade therefore carried most of the rendering gain in NLST; lighting and path tracing did not.")
+        f"and removing the fade by {V['ab_nofade_nlst_d']} (LUNA25: {V['ab_nofade_luna_d']}).")
 # hypotheses
 Hy = E["hypotheses"]
 V.update(h1=cis(Hy["H1"]), h1_p=P(Hy["H1"]["p_holm"]), h2=cis(Hy["H2"]), h2_p=P(Hy["H2"]["p_holm"]), h2_p_raw=P(Hy["H2"]["p"]),
