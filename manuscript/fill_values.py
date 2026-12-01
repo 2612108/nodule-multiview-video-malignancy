@@ -130,7 +130,7 @@ for v_, d in AB["ablations"].items():
 
 
 if all("nlst" in d for d in AB["ablations"].values()):
-    V["abl_abstract"] = ("In NLST ablations with VideoMAE-base, the gain came from fading the context around the nodule, not from path tracing: "
+    V["abl_abstract"] = ("In NLST ablations with VideoMAE-base, the gain came from fading the context around the nodule rather than from lighting: "
         f"the fade alone changed the planar AUC by {V['ab_fade_nlst_d']}, and removing it from the rendering changed the AUC by {V['ab_nofade_nlst_d']}.")
     V["abl_discussion"] = ("The ablations point to the same reading. In NLST, the part of the rendering that mattered was the fade of the context "
         f"around the nodule: the same fade changed the planar AUC by {V['ab_fade_nlst_d']} and its removal changed the rendered AUC by {V['ab_nofade_nlst_d']}, "
