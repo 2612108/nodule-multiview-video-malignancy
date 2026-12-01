@@ -6,7 +6,7 @@ To the Editors, *Translational Lung Cancer Research*
 
 Dear Editors,
 
-We submit the Original Article "Path-traced versus planar views of lung nodules for frozen video foundation models: development in LUNA25, external validation in NLST and a held-out test in the Duke Lung Cancer Screening dataset" for consideration in *Translational Lung Cancer Research*.
+We submit the Original Article "Path-traced versus planar views of lung nodules for frozen video foundation models: development in LUNA25, external validation in NLST and a held-out test in the Duke Lung Cancer Screening dataset (an exploratory study)" for consideration in *Translational Lung Cancer Research*.
 
 Frozen video foundation models can read short clips of a pulmonary nodule. We asked whether path-traced, rotating 3D renderings of each nodule (NVIDIA Clara Viz) are a better input for three such models than planar clips of the same 13 axes. Models were developed on LUNA25, tested without tuning in 2,617 nodules from National Lung Screening Trial (NLST) participants not in the development data, and then tested in a held-out cohort, the Duke Lung Cancer Screening dataset (1,613 participants, 144 with cancer), in which all nodules were annotated by one procedure. Comparators were a 3D convolutional neural network, a CT foundation-model probe, nodule size, the Brock model and, in the held-out cohort, the exam Lung-RADS category. The report follows TRIPOD+AI.
 

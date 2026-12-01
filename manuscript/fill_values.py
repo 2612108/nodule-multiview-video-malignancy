@@ -19,7 +19,7 @@ def P(p):  # TLCR P format
     if p < 0.001: return "P<0.001"
     if p < 0.01: return f"P={p:.3f}"
     if p > 0.99: return "P>0.99"
-    return f"P={p:.3f}" if 0.045 <= p <= 0.055 else f"P={p:.2f}"
+    return f"P={p:.3f}" if p < 0.1 else f"P={p:.2f}"  # three decimals near 0.05 (TLCR)
 def n(x): return f"{x:,}"
 def w(x): return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][x] if 0 <= x < 10 else n(x)  # numbers below 10 in words (TLCR)
 def pct(x, nd=1): return f"{100 * x:.{nd}f}%"
@@ -70,7 +70,7 @@ for szk, sz in (("ann", NIa["annotated"]), ("auto", NIa["automatic"]), ("luna", 
 V["sa_ann_max"] = f"{max(md['dAUC_vs_size']['est'] for md in NIa['annotated']['models'].values()):.3f}"
 for k, d in SA["strata"].items():
     enc, mode, st = k.split("|"); t = f"{EC_[enc]}_{AR_[mode]}_{ST_[st]}"
-    V[f"sst_{t}_n"] = n(d["n"]); V[f"sst_{t}_m"] = n(d["n_malig"]); V[f"sst_{t}_b"] = n(d["n_benign"])
+    V[f"sst_{t}_n"] = n(d["n"]); V[f"sst_{t}_m"] = w(d["n_malig"]); V[f"sst_{t}_b"] = w(d["n_benign"])
     if "diff" in d: V[f"sst_{t}"] = cis(d["diff"]); V[f"sst_{t}_pl"] = f3(d["auc_planar"]); V[f"sst_{t}_r"] = f3(d["auc_rendered"])
 BL = J("brock_linked.json"); V.update(bl_n=n(BL["n"]), bl_m=n(BL["n_malig"]), bl_pt=n(BL["n_pt"]))
 for k, key in (("Brock (FH=0, primary)", "br"), ("Annotated diameter", "ann"), ("Automatic diameter", "auto"), ("CNN", "cnn"),
@@ -132,7 +132,7 @@ for v_, d in AB["ablations"].items():
 if all("nlst" in d for d in AB["ablations"].values()):
     V["abl_abstract"] = ("In NLST ablations with VideoMAE-base, the gain came from fading the context around the nodule rather than from lighting: "
         f"the fade alone changed the planar AUC by {V['ab_fade_nlst_d']}, and removing it from the rendering changed the AUC by {V['ab_nofade_nlst_d']}.")
-    V["abl_discussion"] = ("The ablations point to the same reading. In NLST, the part of the rendering that mattered was the fade of the context "
+    V["abl_discussion"] = ("In the NLST ablations, most of the gain was associated with the fade of the context "
         f"around the nodule: the same fade changed the planar AUC by {V['ab_fade_nlst_d']} and its removal changed the rendered AUC by {V['ab_nofade_nlst_d']}, "
         f"while removing the key light and surface shading changed it by only {V['ab_unlit_nlst_d']}. Path tracing itself was not removed in any arm.")
     V["abl_results"] = ("### Rendering ablations\n\n"
@@ -317,7 +317,7 @@ assert "rnd_holm3_fx_vm" in V
 # strata on NLST (annotated diameter): AUC with CI for every arm
 STR = {"<6": "lt6", "6-<10": "6_10", "10-<20": "10_20", ">=20": "ge20"}
 for st, sd in IND["strata"].items():
-    sk = STR[st]; V[f"rst_n_{sk}"] = n(sd["n"]); V[f"rst_m_{sk}"] = n(sd["n_malig"]); V[f"rst_b_{sk}"] = n(sd["n"] - sd["n_malig"])
+    sk = STR[st]; V[f"rst_n_{sk}"] = n(sd["n"]); V[f"rst_m_{sk}"] = w(sd["n_malig"]); V[f"rst_b_{sk}"] = w(sd["n"] - sd["n_malig"])
     for k, d in sd.get("auc", {}).items():
         key = k if k in ("CNN", "FMCIB", "size_annot") else nm(k)
         V[f"rst_{sk}_{key}"] = f3(d["est"]); V[f"rstc_{sk}_{key}"] = cc(d)

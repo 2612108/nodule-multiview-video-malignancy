@@ -17,7 +17,7 @@ A = {  # item -> anchor phrase (start of the sentence/heading that reports it)
  "18c": "The study protocol and amendments", "18d": "the study was not registered", "18e": "Data Sharing Statement:", "18f": "The analysis code, the protocol",
  "19": "Patients and the public were not involved", "20a": "Figure 1. Flow of nodules", "20b": "Table 1. Characteristics", "20c": "Table 1. Characteristics",
  "21": "On the primary external set (Table 3, Figure 4)", "22": "The same V4 architecture was trained on the rendered clips", "23a": "On the primary external set (Table 3, Figure 4)", "23b": "Within annotated-diameter strata",
- "24": "After recalibration on LUNA25 only", "25": "Path-traced, rotating 3D renderings of a nodule", "26": "There are several limitations", "27a": "Outside research would need",
+ "24": "After recalibration on LUNA25 only", "25": "In NLST, path-traced, rotating 3D renderings raised", "26": "There are several limitations", "27a": "Outside research would need",
  "27b": "Outside research would need", "27c": "Future external tests of nodule models",
 }
 doc = pymupdf.open(f"{H}/out/Manuscript.pdf"); lines = []  # (page, printed line number or None, text)

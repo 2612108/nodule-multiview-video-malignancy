@@ -1,6 +1,6 @@
 # Supplementary material
 
-Path-traced versus planar views of lung nodules for frozen video foundation models: development in LUNA25, external validation in NLST and a held-out test in the Duke Lung Cancer Screening dataset
+Path-traced versus planar views of lung nodules for frozen video foundation models: development in LUNA25, external validation in NLST and a held-out test in the Duke Lung Cancer Screening dataset (an exploratory study)
 
 **Contents**
 
@@ -47,7 +47,7 @@ In 1,000 nodules (285 malignant, 458 participants), the predicted probability va
 
 **Secondary encoders**
 
-With V-JEPA 2 (Table 2), external AUCs were 0.851 (95% CI: 0.828–0.873) for V1, 0.894 (95% CI: 0.872–0.914) for V2, 0.904 (95% CI: 0.883–0.922) for V3 and 0.889 (95% CI: 0.866–0.909) for V4. V-JEPA 2 was higher than VideoMAE in all four settings (V1 +0.081 (95% CI: +0.062 to +0.100), P<0.001; V2 +0.021 (95% CI: +0.008 to +0.035), P=0.006; V3 +0.013 (95% CI: +0.001 to +0.025), P=0.03; V4 +0.025 (95% CI: +0.012 to +0.040), P<0.001; Holm-adjusted over the eight encoder comparisons). With V-JEPA 2, V4 remained below the CNN (−0.039 (95% CI: −0.053 to −0.027)), was above FMCIB (+0.026 (95% CI: +0.010 to +0.041)), and its difference from Brock on linked nodules was +0.026 (95% CI: −0.003 to +0.056) (P=0.09). VideoMAE v2 was lower than VideoMAE in all four settings (V1 −0.055 (95% CI: −0.079 to −0.033); V2 −0.050 (95% CI: −0.066 to −0.035); V3 −0.041 (95% CI: −0.057 to −0.024); V4 −0.094 (95% CI: −0.111 to −0.079); all P<0.001 after Holm adjustment), with external AUCs of 0.715 (95% CI: 0.686–0.742), 0.823 (95% CI: 0.797–0.847), 0.850 (95% CI: 0.825–0.874) and 0.769 (95% CI: 0.741–0.796). The same ordering was seen in LUNA25 cross-validation (V3 0.832; V4 0.790). These planar comparisons are the baseline for the rendered results above: the encoder that was weakest with planar clips gained the most from rendering.
+With V-JEPA 2 (Table 2), external AUCs were 0.851 (95% CI: 0.828–0.873) for V1, 0.894 (95% CI: 0.872–0.914) for V2, 0.904 (95% CI: 0.883–0.922) for V3 and 0.889 (95% CI: 0.866–0.909) for V4. V-JEPA 2 was higher than VideoMAE in all four settings (V1 +0.081 (95% CI: +0.062 to +0.100), P<0.001; V2 +0.021 (95% CI: +0.008 to +0.035), P=0.006; V3 +0.013 (95% CI: +0.001 to +0.025), P=0.029; V4 +0.025 (95% CI: +0.012 to +0.040), P<0.001; Holm-adjusted over the eight encoder comparisons). With V-JEPA 2, V4 remained below the CNN (−0.039 (95% CI: −0.053 to −0.027)), was above FMCIB (+0.026 (95% CI: +0.010 to +0.041)), and its difference from Brock on linked nodules was +0.026 (95% CI: −0.003 to +0.056) (P=0.086). VideoMAE v2 was lower than VideoMAE in all four settings (V1 −0.055 (95% CI: −0.079 to −0.033); V2 −0.050 (95% CI: −0.066 to −0.035); V3 −0.041 (95% CI: −0.057 to −0.024); V4 −0.094 (95% CI: −0.111 to −0.079); all P<0.001 after Holm adjustment), with external AUCs of 0.715 (95% CI: 0.686–0.742), 0.823 (95% CI: 0.797–0.847), 0.850 (95% CI: 0.825–0.874) and 0.769 (95% CI: 0.741–0.796). The same ordering was seen in LUNA25 cross-validation (V3 0.832; V4 0.790). These planar comparisons are the baseline for the rendered results above: the encoder that was weakest with planar clips gained the most from rendering.
 
 
 ## Table S1. Discrimination by participant sex and age (primary external set; exploratory fairness check)
@@ -79,7 +79,7 @@ VideoMAE-base encoder; the block was rotated about its center and all 13 clips w
 |---|---|---|---|---|
 | V1 axial only | +0.081 (95% CI: +0.062 to +0.100) | P<0.001 | −0.055 (95% CI: −0.079 to −0.033) | P<0.001 |
 | V2 three axes | +0.021 (95% CI: +0.008 to +0.035) | P=0.006 | −0.050 (95% CI: −0.066 to −0.035) | P<0.001 |
-| V3 13 axes | +0.013 (95% CI: +0.001 to +0.025) | P=0.03 | −0.041 (95% CI: −0.057 to −0.024) | P<0.001 |
+| V3 13 axes | +0.013 (95% CI: +0.001 to +0.025) | P=0.029 | −0.041 (95% CI: −0.057 to −0.024) | P<0.001 |
 | V4 learned views | +0.025 (95% CI: +0.012 to +0.040) | P<0.001 | −0.094 (95% CI: −0.111 to −0.079) | P<0.001 |
 
 Holm correction over the eight comparisons. Participant-level bootstrap, two-sided. AUC, area under the receiver operating characteristic curve.
@@ -115,7 +115,7 @@ The intercept update shifted the logit by 1.70, raising the mean predicted risk 
 | VideoMAE v2, rendered V3, fixed | 0.783 (0.649–0.886) | 0.730 (0.659–0.799) | 0.736 (0.663–0.807) |
 | VideoMAE v2, rendered V3, adaptive | 0.760 (0.691–0.853) | 0.723 (0.652–0.796) | 0.758 (0.687–0.822) |
 
-Strata by annotated diameter (NLST independent set). Values are AUC (95% CI). The ≥20 mm stratum had 7 benign nodules and was not estimated. The <6 mm stratum had only 10 malignant nodules, so its CIs are very wide. Planar V3 and rendered V3 use the same 13-axis mean-pooled probe. CNN, convolutional neural network; FMCIB, foundation-model probe; CI, confidence interval.
+Strata by annotated diameter (NLST independent set). Values are AUC (95% CI). The ≥20 mm stratum had seven benign nodules and was not estimated. The <6 mm stratum had only 10 malignant nodules, so its CIs are very wide. Planar V3 and rendered V3 use the same 13-axis mean-pooled probe. CNN, convolutional neural network; FMCIB, foundation-model probe; CI, confidence interval.
 
 
 ## Table S6. Size-adjusted models and rendered-minus-planar differences within annotated-diameter strata (amendment A4)
@@ -146,7 +146,7 @@ Strata by annotated diameter (NLST independent set). Values are AUC (95% CI). Th
 | VideoMAE v2, fixed | +0.157 (95% CI: +0.030 to +0.338) | +0.052 (95% CI: −0.016 to +0.122) | +0.032 (95% CI: −0.024 to +0.086) |
 | VideoMAE v2, adaptive | +0.133 (95% CI: −0.054 to +0.374) | +0.044 (95% CI: −0.020 to +0.115) | +0.054 (95% CI: −0.001 to +0.110) |
 
-Column headings give the number of nodules and of malignant nodules. The ≥20 mm stratum (468 nodules, 7 benign) was not estimated. Stratum results are descriptive and were not adjusted for multiplicity. LUNA25 has no annotated diameter. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CV, cross-validation.
+Column headings give the number of nodules and of malignant nodules. The ≥20 mm stratum (468 nodules, seven benign) was not estimated. Stratum results are descriptive and were not adjusted for multiplicity. LUNA25 has no annotated diameter. AUC, area under the receiver operating characteristic curve; CI, confidence interval; CV, cross-validation.
 
 ## Table S7. DLCS held-out cohort: discrimination at the participant level and in participants with one nodule (amendments A4 and A5)
 

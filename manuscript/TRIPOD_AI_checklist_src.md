@@ -1,6 +1,6 @@
 # TRIPOD+AI checklist
 
-Path-traced rotating 3D views of lung nodules for malignancy risk on screening CT (Translational Lung Cancer Research, Original Article). Items follow the TRIPOD+AI statement (Collins et al., BMJ 2024;385:e078378). Locations refer to sections of the manuscript file. Page and line numbers refer to the submitted manuscript file (continuous line numbering).
+Path-traced versus planar views of lung nodules for frozen video foundation models: an exploratory study (Translational Lung Cancer Research, Original Article). Items follow the TRIPOD+AI statement (Collins et al., BMJ 2024;385:e078378). Locations refer to sections of the manuscript file. Page and line numbers refer to the submitted manuscript file (continuous line numbering).
 
 | Item | Topic | Where reported |
 |---|---|---|
@@ -15,7 +15,7 @@ Path-traced rotating 3D views of lung nodules for malignancy risk on screening C
 | 6a | Setting, eligibility | Methods – data sources |
 | 6b | Eligibility criteria | Methods – data sources (reference standard; exclusion of LUNA25 overlap) |
 | 6c | Treatments received | Not applicable (screening CT before diagnosis) |
-| 7 | Data preparation and quality checks | Methods – Image preprocessing; planar clips; rendered orbit clips (automatic nodule mask, no annotation) |
+| 7 | Data preparation and quality checks | Methods – Image preprocessing; planar clips; rendered orbit clips (automatic image-based size, no annotation); held-out DLCS blocks |
 | 8a | Outcome definition and how assessed | Methods – external test set (NLST outcome record) |
 | 8b | Qualifications of outcome assessors; blinding | Methods – External test set; Outcomes (NLST outcome record, confirmed from medical and pathology records by the trial) |
 | 8c | Outcome assessed blind to predictors | Methods – Outcomes (outcome recorded by the trial, blind to all index model scores) |
@@ -38,16 +38,16 @@ Path-traced rotating 3D views of lung nodules for malignancy risk on screening C
 | 17 | Ethical approval | Methods – Ethical statement |
 | 18a | Funding | Footnote – Funding (none) |
 | 18b | Conflicts of interest | Footnote – Conflicts of Interest (ICMJE forms) |
-| 18c | Protocol | Methods – Statistical analysis (protocol written before external scoring; available on request) |
+| 18c | Protocol | Methods – Statistical analysis (protocol and amendments A1, A3–A6 with dates; A3 retrospective, A6 post hoc; available on request) |
 | 18d | Registration | Methods – Statistical analysis (not registered) |
 | 18e | Data sharing | Footnote – Data Sharing Statement |
-| 18f | Code sharing | Footnote – Data Sharing Statement (on request) |
+| 18f | Code sharing | Footnote – Data Sharing Statement (public repository at submission) |
 | 19 | Patient and public involvement | Methods – Statistical analysis (no patient or public involvement) |
 | 20a | Flow of participants | Figure 1 |
 | 20b | Participant characteristics | Table 1 (age, sex, race, smoking status, slice spacing, attenuation) |
 | 20c | Comparison development vs evaluation distributions | Table 1 |
 | 21 | Number of participants/outcomes in each analysis | Results; Tables 2–5 |
-| 22 | Full model specification | Methods – Index models; Footnote – Data Sharing Statement (code and weights on request) |
+| 22 | Full model specification | Methods – Index models; Footnote – Data Sharing Statement (code in public repository at submission; probe settings in Methods; weights on request) |
 | 23a | Performance with CIs, including calibration | Results; Tables 2–3; Figures 4–5 |
 | 23b | Heterogeneity / subgroups | Results – Nodule size; Table 5 (annotated-diameter strata); Table S5 (strata with CIs); Table 1 and Table S1 (sex, age, attenuation) |
 | 24 | Model updating results | Results – calibration after recalibration |
