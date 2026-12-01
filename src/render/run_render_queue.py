@@ -6,12 +6,13 @@ usage: run_render_queue.py SET [--variant full|unlit|half|nofade] [--modes fixed
 import os, sys, subprocess, time, datetime, argparse
 
 ap = argparse.ArgumentParser(); ap.add_argument("set"); ap.add_argument("--variant", default="full")
-ap.add_argument("--modes", default="fixed,adaptive"); ap.add_argument("--encs", default="videomae-base,vjepa2,videomaev2"); a = ap.parse_args()
+ap.add_argument("--modes", default="fixed,adaptive"); ap.add_argument("--encs", default="videomae-base,vjepa2,videomaev2")
+ap.add_argument("--suffix", default=None, help="A7: output tag overriding the variant suffix (e.g. _rep1, _nofade7)"); a = ap.parse_args()
 SET = a.set; O = "/home/smart/paper6"
 N = {"luna25": 6163, "nlst": 4519}.get(SET)
 if N is None:  # system python3 has no numpy: row count from the index written next to the block file
     N = sum(1 for _ in open(f"/media/smart/USB_SSD/paper6/{SET}/{SET}_index.csv")) - 1
-CH = 300; WORKERS = 2; MAX_PENDING = 4; SUF = "" if a.variant == "full" else f"_{a.variant}"
+CH = 300; WORKERS = 2; MAX_PENDING = 4; SUF = a.suffix if a.suffix is not None else ("" if a.variant == "full" else f"_{a.variant}")
 OUT = f"/media/smart/USB_SSD/paper6/render_chunks/{SET}{SUF}"; os.makedirs(OUT, exist_ok=True)
 RPY = f"{O}/venv_render/bin/python"; EPY = "/home/smart/paper_fm/venv/bin/python"; LOG = f"{O}/logs"; TAG = f"render_{SET}{SUF}"
 

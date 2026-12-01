@@ -22,6 +22,7 @@ from PIL import Image
 
 HU_LO, HU_HI = -1024.0, 2000.0
 FOCUS_MM, FADE_MM = 3.0, 8.0
+FIXED_R0 = 10.0  # A7.1 (a1): fixed fade radius (median of 1.5 r_auto + 3 mm over LUNA25 = 9.65 mm, rounded)
 NF, PX, DIST = 16, 224, 0.12
 GGO = (-750.0, -450.0); SOLID = (-450.0, 250.0); CALC = (250.0, HU_HI)
 
@@ -83,12 +84,12 @@ def lung_weight(hu, r):
     return np.clip(ndi.gaussian_filter(closed.astype(np.float32), 1.0) * 2 - 0.5, 0, 1)
 
 
-def volumes(hu, rr, r, fade=True):
+def volumes(hu, rr, r, fade=True, r0_fixed=None):
     """density on the FIXED HU scale with (i) chest-wall removal (lung_weight; a soft ball of radius r_auto around the centre is
     always kept where it lies within 0.8 r + 1 mm of aerated lung, so juxtapleural nodules survive) and (ii) a spherical focus+context fade: full HU
     inside R0 = 1.5 r + FOCUS_MM, smoothstep fade towards air between R0 and R0 + FADE_MM, so vessels far from the nodule dissolve
     instead of occluding it.  Two pinning voxels fix the per-volume min/max that Clara Viz normalises by (cropped away)."""
-    r0 = 1.5 * r + FOCUS_MM
+    r0 = 1.5 * r + FOCUS_MM if r0_fixed is None else r0_fixed  # A7.1 (a1): size-independent fade radius
     w = np.clip(1 - (rr - r0) / FADE_MM, 0, 1); w = w * w * (3 - 2 * w)
     if not fade: w = np.ones_like(w)  # A5.4 (e): spherical focus+context fade disabled
     # the nodule core is always kept (protects juxtapleural nodules): soft ball of radius r_auto, limited to tissue within 0.8 r + 1 mm
@@ -105,6 +106,12 @@ def volumes(hu, rr, r, fade=True):
 def fade_weight(rr, r):
     """the spherical focus+context fade alone (A5.4 (b)): 1 within 1.5 r + FOCUS_MM, smoothstep to 0 over FADE_MM."""
     w = np.clip(1 - (rr - (1.5 * r + FOCUS_MM)) / FADE_MM, 0, 1); return w * w * (3 - 2 * w)
+
+
+def fade_weight_fixed(rr, r, r0=FIXED_R0):
+    """A7.1 (a2): fixed-radius fade (1 within r0, smoothstep to 0 over FADE_MM) combined with the soft nodule core ball of radius r."""
+    w = np.clip(1 - (rr - r0) / FADE_MM, 0, 1); w = w * w * (3 - 2 * w)
+    return np.maximum(w, np.clip(1 - (rr - r) / 2.0, 0, 1))
 
 
 def tf_settings(shading="HYBRID"):
@@ -138,7 +145,7 @@ class OrbitRenderer:
     def __init__(self, iterations=64, quality=92, light=0.1, variant="full"):
         """variant (A5.4): full (A3 renderer), unlit (key light off, PHASE_ONLY shading), half (0-180 deg orbit),
         nofade (spherical focus+context fade disabled).  'full' is byte-identical to the A3 renderer."""
-        assert variant in ("full", "unlit", "half", "nofade"); self.variant = variant
+        assert variant in ("full", "unlit", "half", "nofade", "fixedr"); self.variant = variant  # fixedr: A7.1 (a1)
         from clara.viz.core import Renderer, ColorImageType, Array
         self.Array, self.CIT, self.q = Array, ColorImageType, quality
         v0 = np.zeros((64, 64, 64), np.float32); v0[0, 0, 1] = 1.0
@@ -173,7 +180,7 @@ class OrbitRenderer:
 
     def nodule(self, hu, modes=("fixed", "adaptive"), axes=range(13)):
         """returns dict mode -> list over axes of list of 16 JPEG bytes, plus info"""
-        rr, r, found = auto_mask(hu); self.set_volume(volumes(hu, rr, r, fade=self.variant != "nofade")); d = 2 * r
+        rr, r, found = auto_mask(hu); self.set_volume(volumes(hu, rr, r, fade=self.variant != "nofade", r0_fixed=FIXED_R0 if self.variant == "fixedr" else None)); d = 2 * r
         fovs = {"fixed": 48.0, "adaptive": float(np.clip(2.5 * d, 12.0, 60.0))}
         out = {}
         for m in modes:
