@@ -185,3 +185,8 @@ Why: three A4 items cannot be run exactly as worded, and the ablations needed op
 
 ### A5.6 Figure 3 nodule
 - The first LUNA25 nodule in file order that is malignant and has an automatic diameter of 10–20 mm (chosen by rule, not by appearance).
+
+## Amendment A6 (1/12/2026, POST HOC: written after the A4/A5 results and a second blind pre-submission review; all A6 analyses are exploratory and labelled post hoc in the report)
+- DLCS (participant level): Holm adjustment over the six rendered-minus-planar contrasts; paired differences of planar V3 against the exam Lung-RADS category, largest box edge, 3D CNN and Sybil (published whole-CT model, 1-year risk, scores from the public v1.7.2 weights computed for another project on the same release); added value over Lung-RADS + log box size and over log nodule count (out-of-fold logistic models, 5 participant folds); AUC within Lung-RADS 3 and 4 and in one-nodule vs multi-nodule participants; calibration and net benefit (5%, 10%) of V3 after logistic recalibration on LUNA25 out-of-fold scores.
+- Planar focus-and-context fade (ablation b) applied in DLCS (VideoMAE-base, V3), to test whether the NLST fade gain holds with one annotation procedure. GPU, one job, after p7_fix releases the GPU.
+- No claim of similarity or equivalence will be made without a margin; differences are reported with CIs.
