@@ -1,9 +1,9 @@
-"""Build the TLCR submission Word files from the filled Markdown (run fill_values.py first):
-  out/Manuscript.docx         title page block, abstract, main text, footnote, references, tables (each on a new page),
-                              figure legends; Times New Roman 12 pt, double spacing, continuous line numbers, page numbers
-  out/Supplementary_material.docx   (from supplement_filled.md)
-  out/TRIPOD_AI_checklist.docx      (from TRIPOD_AI_checklist.md)
-out/ is git-ignored. usage: PYTHONPATH=../pylib ~/paper_fm/venv/bin/python manuscript/build_docx.py"""
+"""Build the CMIG submission Word files from the filled Markdown (run fill_values.py first):
+  out/Manuscript.docx   title and author block, abstract, main text, declarations, references; each table and figure is placed
+                        after the paragraph that first cites it (figures also saved as separate files in out/figures)
+  out/Supplementary_material.docx, out/Cover_letter.docx, out/Highlights.docx
+Times New Roman 12 pt, double spacing, continuous line numbers, page numbers. out/ is git-ignored.
+usage: PYTHONPATH=../pylib ~/paper_fm/venv/bin/python manuscript/build_docx.py"""
 import os, re
 from docx import Document
 from docx.shared import Pt, Cm
@@ -72,6 +72,11 @@ def table(doc, rows, notes, size=9):
     tb._tbl.tblPr.append(b)
     for c in tb.rows[0].cells:
         tcPr = c._tc.get_or_add_tcPr(); bb = OxmlElement("w:tcBorders"); e = OxmlElement("w:bottom"); e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "6"); bb.append(e); tcPr.append(bb)
+    for ri, row in enumerate(tb.rows):  # keep each table on one page where it fits; repeat the header row
+        trPr = row._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); trPr.append(cs)
+        if ri == 0: h = OxmlElement("w:tblHeader"); trPr.append(h)
+        for c in row.cells:
+            for q in c.paragraphs: q.paragraph_format.keep_with_next = ri < len(tb.rows) - 1
     for n in notes:
         p = doc.add_paragraph(); p.paragraph_format.line_spacing = 1.0; runs(p, n, 10)
 
@@ -91,10 +96,32 @@ def blocks(lines):
         yield "line", l; i += 1
 
 
+FIGS = {"1": "figures/Figure_1.png", "2": "figures_private/Figure_3.png", "3": "figures/Figure_4.png"}
+
+
 def manuscript():
     md = open(f"{H}/manuscript_filled.md").read(); body, _, refs = md.partition("<!--REFERENCES-->")
-    main, _, rest = body.partition("## Tables"); tables, _, legends = rest.partition("## Figure legends")
-    d = Document(); base(d); first = True
+    main, _, rest = body.partition("<!--TABLES-->"); tables, _, legends = rest.partition("<!--FIGURES-->")
+    tab = {}; cur = None  # table number -> (caption, rows, notes)
+    for kind, x in blocks(tables.split("\n")):
+        if kind == "line" and x.startswith("**Table"): cur = re.match(r"\*\*Table (\d+)", x).group(1); tab[cur] = [x, None]
+        elif kind == "table": tab[cur][1] = x
+    fig = {re.match(r"\*\*Figure (\d+)", x).group(1): x for k, x in blocks(legends.split("\n")) if k == "line" and x.startswith("**Figure")}
+    done = set()
+    def place(d, text):
+        for m in re.finditer(r"(Table|Figure)s? (\d+)", text):
+            key = m.group(1)[0] + m.group(2)
+            if key in done: continue
+            done.add(key)
+            if key[0] == "T" and m.group(2) in tab:
+                cap, (rows, notes) = tab[m.group(2)]; para(d, cap, keep=True); table(d, rows, notes)
+            elif key[0] == "F" and m.group(2) in fig:
+                f = f"{H}/{FIGS[m.group(2)]}"
+                if os.path.exists(f): d.add_picture(f, width=Cm(16)); d.paragraphs[-1].paragraph_format.keep_with_next = True
+                q = para(d, fig[m.group(2)]); q.paragraph_format.line_spacing = 1.0
+    d = Document(); base(d); first = True; in_body = False
+    TOP = ("Abstract", "CRediT authorship contribution statement", "Declaration of competing interest", "Funding", "Ethics statement",
+           "Data and code availability", "Acknowledgments", "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")
     for kind, x in blocks(main.split("\n")):
         if kind == "table": table(d, *x); continue
         l = x
@@ -104,20 +131,21 @@ def manuscript():
             continue
         if l.startswith("## "):
             if l[3:] == "Abstract": page_break(d)
-            heading(d, l[3:], 1 if l[3:] in ("Abstract", "Introduction", "Methods", "Results", "Discussion", "Conclusions", "Acknowledgments", "Footnote") else 2); continue
+            if l[3:] == "1 Introduction": page_break(d); in_body = True
+            if l[3:].startswith("CRediT"): in_body = False
+            heading(d, l[3:], 1 if (l[3:] in TOP or re.match(r"^\d+ ", l[3:])) else 2); continue
         if l.startswith("### "): heading(d, l[4:], 3); continue
         para(d, l)
+        if in_body: place(d, l)
+    missing = [k for k in [f"T{t}" for t in tab] + [f"F{f}" for f in fig] if k not in done]
+    assert not missing, f"never cited in the body: {missing}"
     page_break(d); heading(d, "References", 1)
     for r in [x for x in refs.strip().split("\n") if x.strip()]:
         p = d.add_paragraph(); p.paragraph_format.left_indent = Cm(0.75); p.paragraph_format.first_line_indent = Cm(-0.75); runs(p, r)
-    for kind, x in blocks(tables.split("\n")):
-        if kind == "table": table(d, *x); continue
-        if x.startswith("**Table"): page_break(d); para(d, x, keep=True)
-        else: para(d, x)
-    page_break(d); heading(d, "Figure legends", 1)
-    for kind, x in blocks(legends.split("\n")):
-        if kind == "line": para(d, x).paragraph_format.space_after = Pt(6)
     d.save(f"{OUT}/Manuscript.docx")
+    os.makedirs(f"{OUT}/figures", exist_ok=True)
+    import shutil
+    for k, f in FIGS.items(): shutil.copy(f"{H}/{f}", f"{OUT}/figures/Figure_{k}.png")
 
 
 def simple(src, dst, spacing=1.5, size=None):
@@ -136,5 +164,5 @@ def simple(src, dst, spacing=1.5, size=None):
 
 
 if __name__ == "__main__":
-    manuscript(); simple("supplement_filled.md", "Supplementary_material.docx"); simple("TRIPOD_AI_checklist.md", "TRIPOD_AI_checklist.docx", 1.0, 8)
-    simple("cover_letter_filled.md", "Cover_letter.docx", 1.15); print("built", sorted(os.listdir(OUT)))
+    manuscript(); simple("supplement_filled.md", "Supplementary_material.docx")
+    simple("cover_letter_filled.md", "Cover_letter.docx", 1.15); simple("highlights_filled.md", "Highlights.docx", 1.5); print("built", sorted(os.listdir(OUT)))

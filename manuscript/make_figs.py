@@ -52,7 +52,8 @@ def fig4_forest():
     rows = [("3D CNN", A["CNN"], GRIS, "^", False), ("FMCIB probe", A["FMCIB"], GRIS, "^", False), ("Annotated diameter", RV["size_annot"], GRIS, "^", False), ("Automatic diameter", A["Size"], GRIS, "^", False)]
     for e, lab, col in ENCS:
         rows += [(f"{lab}, planar", RN[f"planar_V3_{e}"], col, "o", True), (f"{lab}, rendered fixed", RN[f"render_fixed_V3_{e}"], col, "s", False), (f"{lab}, rendered adaptive", RN[f"render_adaptive_V3_{e}"], col, "D", False)]
-    rows2 = [("Exam Lung-RADS", DL["lungrads"], GRIS, "v", False), ("3D CNN", DL["cnn"], GRIS, "^", False), ("FMCIB probe", DL["fmcib"], GRIS, "^", False), ("Box size", DL["box_mm"], GRIS, "^", False), ("Automatic diameter", DL["auto_mm"], GRIS, "^", False)]
+    rows2 = [("Exam Lung-RADS", DL["lungrads"], GRIS, "v", False), ("3D CNN", DL["cnn"], GRIS, "^", False), ("FMCIB probe", DL["fmcib"], GRIS, "^", False), ("Box size", DL["box_mm"], GRIS, "^", False), ("Automatic diameter", DL["auto_mm"], GRIS, "^", False),
+             ("Sybil (post hoc)", J("dlcs_extra.json")["auc"]["sybil"], GRIS, "^", False)]
     for e, lab, col in ENCS:
         rows2 += [(f"{lab}, planar", DL[f"planar_{e}"], col, "o", True), (f"{lab}, rendered fixed", DL[f"fixed_{e}"], col, "s", False), (f"{lab}, rendered adaptive", DL[f"adaptive_{e}"], col, "D", False)]
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 5.2), gridspec_kw=dict(wspace=0.75))

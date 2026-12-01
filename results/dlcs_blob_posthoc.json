@@ -1,0 +1,15 @@
+{
+ "n_participants": 1613,
+ "n_cancer": 144,
+ "auc_participant": {
+  "est": 0.777995234853642,
+  "ci": [
+   0.7349746399602055,
+   0.8204010876985185
+  ]
+ },
+ "spearman_vs_box_nodule": 0.8612341013833613,
+ "frac_at_lower_clip": 0.014877362283876157,
+ "median_blob_nodule": 7.094480107802123,
+ "median_box_nodule": 5.46875
+}

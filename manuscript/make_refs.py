@@ -1,4 +1,4 @@
-"""Vancouver reference strings (TLCR: >3 authors -> first three + et al.). Every DOI checked against Crossref/DataCite
+"""Vancouver-type reference strings (>3 authors -> first three + et al.; numbered in order of citation, as accepted by CMIG). Every DOI checked against Crossref/DataCite
 (refs_cache.json, crossref_check.py) on 27/11/2026. -> refs.json"""
 import json
 R = {
@@ -73,6 +73,20 @@ R = {
  "viola04": "Viola I, Kanitsar A, Groller ME. Importance-driven volume rendering. In: IEEE Visualization 2004. IEEE; 2004:139-45. doi: 10.1109/VISUAL.2004.48",
  "bordoloi05": "Bordoloi UD, Shen HW. View selection for volume rendering. In: IEEE Visualization 2005. IEEE; 2005:487-94. doi: 10.1109/VISUAL.2005.1532833",
  "ji06": "Ji G, Shen HW. Dynamic view selection for time-varying volumes. IEEE Trans Vis Comput Graph 2006;12:1109-16. doi: 10.1109/TVCG.2006.137",
+ # shortcut learning (Crossref-checked 1/12/2026)
+ "geirhos": "Geirhos R, Jacobsen JH, Michaelis C, et al. Shortcut learning in deep neural networks. Nat Mach Intell 2020;2:665-73. doi: 10.1038/s42256-020-00257-z",
+ "degrave": "DeGrave AJ, Janizek JD, Lee SI. AI for radiographic COVID-19 detection selects shortcuts over signal. Nat Mach Intell 2021;3:610-9. doi: 10.1038/s42256-021-00338-7",
+ "zech": "Zech JR, Badgeley MA, Liu M, et al. Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: a cross-sectional study. PLoS Med 2018;15:e1002683. doi: 10.1371/journal.pmed.1002683",
+ "lidcds": "[dataset] Armato SG 3rd, McLennan G, Bidaut L, et al; 2015; Data from LIDC-IDRI; The Cancer Imaging Archive; Version 4; doi: 10.7937/K9/TCIA.2015.LO9QL9SX",
+ "dlcs": "Wang AJ, Tushar FI, Harowicz MR, et al. The Duke Lung Cancer Screening (DLCS) dataset: a reference dataset of annotated low-dose screening thoracic CT. Radiol Artif Intell 2025;7:e240248. doi: 10.1148/ryai.240248",
+ "dlcsds": "[dataset] Wang A, Tushar FI, Harowicz MR, et al; 2024; Duke Lung Cancer Screening Dataset 2024; Zenodo; Version 1.1; doi: 10.5281/zenodo.13799069",
+ # Computerized Medical Imaging and Graphics (target journal; Crossref-checked and abstracts read 1/12/2026)
+ "cmig_xue": "Xue P, Lu H, Fu Y, et al. Prior knowledge-based multi-task learning network for pulmonary nodule classification. Comput Med Imaging Graph 2025;121:102511. doi: 10.1016/j.compmedimag.2025.102511",
+ "cmig_cui": "Cui J, Gu Y, Wang M, et al. DARTS-searched feedback-augmented state space model for 3D pulmonary nodule classification. Comput Med Imaging Graph 2026;135:102820. doi: 10.1016/j.compmedimag.2026.102820",
+ "cmig_aslani": "Aslani S, Alluri P, Gudmundsson E, et al. Enhancing cancer prediction in challenging screen-detected incident lung nodules using time-series deep learning. Comput Med Imaging Graph 2024;116:102399. doi: 10.1016/j.compmedimag.2024.102399",
+ "cmig_wang": "Wang J, Cai J, Tang W, et al. A comparison of an integrated and image-only deep learning model for predicting the disappearance of indeterminate pulmonary nodules. Comput Med Imaging Graph 2025;123:102553. doi: 10.1016/j.compmedimag.2025.102553",
+ "cmig_lin": "Lin N, Ding Y, Qin Z, et al. Medical vision foundation models: a comprehensive review from technical evolution to clinical translation. Comput Med Imaging Graph 2026;136:102832. doi: 10.1016/j.compmedimag.2026.102832",
+ "cmig_bilal": "Bilal M, Gulzar MA, Jaffar N, et al. Benchmarking pathology foundation models for predicting microsatellite instability in colorectal cancer histopathology. Comput Med Imaging Graph 2026;127:102680. doi: 10.1016/j.compmedimag.2025.102680",
 }
 if __name__ == "__main__":
     json.dump(R, open("refs.json", "w"), indent=1); print(len(R), "references")

@@ -2,25 +2,23 @@
 
 Ho Chi Minh City, 1 December 2026
 
-To the Editors, *Translational Lung Cancer Research*
+To the Editors, *Computerized Medical Imaging and Graphics*
 
 Dear Editors,
 
-We submit the Original Article "Path-traced versus planar views of lung nodules for frozen video foundation models: development in LUNA25, external validation in NLST and a held-out test in the Duke Lung Cancer Screening dataset (an exploratory study)" for consideration in *Translational Lung Cancer Research*.
+We submit the Full Length Article "Rendered three-dimensional views of lung nodules for frozen video foundation models: an apparent external gain that did not replicate" for consideration in *Computerized Medical Imaging and Graphics*.
 
-Frozen video foundation models can read short clips of a pulmonary nodule. We asked whether path-traced, rotating 3D renderings of each nodule (NVIDIA Clara Viz) are a better input for three such models than planar clips of the same 13 axes. Models were developed on LUNA25, tested without tuning in 2,617 nodules from National Lung Screening Trial (NLST) participants not in the development data, and then tested in a held-out cohort, the Duke Lung Cancer Screening dataset (1,613 participants, 144 with cancer), in which all nodules were annotated by one procedure. Comparators were a 3D convolutional neural network, a CT foundation-model probe, nodule size, the Brock model and, in the held-out cohort, the exam Lung-RADS category. The report follows TRIPOD+AI.
+Video foundation models trained on natural video are now used as frozen feature extractors in medical imaging. We asked whether path-traced, photorealistic renderings of a lung nodule, shown as orbit clips, are a better input for three such models than planar clips of the same viewing axes. This question joins two themes of the journal: medical visualization and foundation models.
 
-The main finding is negative, and we think it is useful. Rendering raised the AUC of all three encoders in NLST, but in NLST no model added more than 0.002 to annotated nodule size, because benign and malignant nodules came from different annotation sources. In the held-out cohort, rendering lowered the AUC for every encoder and zoom mode, and none of the six prespecified contrasts was replicated. Ablations showed that the NLST gain came from fading the context around the nodule, not from path tracing or lighting. In post hoc analyses of the held-out cohort, planar clips read by a frozen video model added information to the exam Lung-RADS category and box size. The study shows how annotation-source differences can create apparent gains in external validation of nodule models.
+The main result is negative, and we think it is useful to readers who build or evaluate imaging models. Rendering raised the AUC of all three encoders in an external set from the National Lung Screening Trial (2,617 nodules). In that set, however, benign and malignant nodules came mostly from different annotation sources and differed greatly in size. Annotated diameter alone reached an AUC of 0.978, and no image score added more than 0.002 to it. Prespecified ablations tied most of the gain to a fade of the context whose radius is set from the renderer's own size estimate; that estimate alone reached an AUC of 0.906. In post hoc checks, no gain was detected after size adjustment or in size-matched nodules. In a held-out screening cohort with one annotation procedure for all nodules (Duke Lung Cancer Screening dataset, 1,613 participants), all six rendered-minus-planar differences were negative, and none replicated. The planar clips, read by encoders that had never seen CT, reached AUCs similar to those of the exam Lung-RADS category and a trained 3D CNN; the paired comparisons were post hoc and set no equivalence margin.
 
-The rendered comparison was added by protocol amendment (A3) after the planar NLST results were known; the Methods give the timeline. The size-adjusted, ablation and held-out analyses, with the rule for calling a result replicated, were prespecified in later amendments (A4, A5) before they were run.
+We report which analyses were prespecified and which were not. The rendered comparison was added after the planar external results were known, so it is exploratory. The size-adjusted analyses, the ablations and the held-out test, with its rule for replication, were written before they were run. The comparisons with Lung-RADS and Sybil in the held-out cohort were post hoc. A table in the Methods gives the status of each analysis.
 
-Disclosure of related work: our group has two other manuscripts under review at other journals that use some of the same data. One uses the same NLST cohort, 3D network, foundation-model comparator and Brock linkage to study how much of deep learning malignancy estimation is explained by nodule size. The other uses the Duke dataset with the same 3D network and foundation-model scores to study risk estimation within Lung-RADS categories. Neither uses video encoders, rendered or planar clips, or any of the analyses reported here. The text, figures and analyses of the present manuscript are original.
-
-This manuscript has not been published and is not under consideration elsewhere. All authors have approved the manuscript and agree with its submission. The study used only publicly available, de-identified data. This research received no specific funding, and the authors have no conflicts of interest to declare.
+The manuscript is a short article (about 4,056 words in the main text, five tables and three figures), with details in one supplementary file. It has not been published and is not under consideration elsewhere. Both authors have approved the manuscript and agree with its submission. The study used only publicly available, de-identified data. This research received no specific funding, and the authors have no competing interests to declare. The analysis code repository is made public at submission.
 
 Sincerely,
 
 Thanh-Nghia Nguyen, PhD (corresponding author)
-Faculty of Electrical and Electronics Engineering, HCMC University of Technology and Engineering (HCMUTE), 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam. Email: nghiant@hcmute.edu.vn
+Department of Biomedical Engineering, Faculty of Electrical and Electronics Engineering, HCMC University of Technology and Engineering (HCMUTE), 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam. Email: nghiant@hcmute.edu.vn. Tel: +84 90 178 8455
 
 on behalf of Quang-Tuyen Lai and Thanh-Nghia Nguyen

@@ -275,7 +275,7 @@ RCV, RNL = J("render_cv_compare.json"), J("render_external.json")
 EN = {"videomae-base": "vm", "vjepa2": "vj", "videomaev2": "v2"}; ENL = {"vm": "VideoMAE-base", "vj": "V-JEPA 2", "v2": "VideoMAE v2"}
 MD = {"fixed": "fx", "adaptive": "ad"}; ARM = {"planar": "pl", "render_fixed": "fx", "render_adaptive": "ad"}; ZL = {"fx": "Fixed", "ad": "Adaptive"}
 def cisc(d, nd=3):  # compact signed difference for tables: +0.013 (−0.002 to +0.028)
-    m = lambda x: f"{x:+.{nd}f}".replace("-", "−")
+    m = lambda x: _sg(x, nd).replace("-", "−")
     return f"{m(d['est'])} ({m(d['ci'][0])} to {m(d['ci'][1])})"
 def cc(d, nd=3): return f"{d['est']:.{nd}f} ({d['ci'][0]:.{nd}f}–{d['ci'][1]:.{nd}f})"
 def holm(pv):
@@ -304,7 +304,7 @@ for setn, sd in (("ind", RNL["sets"]["independent"]), ("lid", RNL["sets"]["lidc_
         if k.startswith(("planar", "render")): V[f"r{setn}_{nm(k)}"] = cc(d); V[f"r{setn}e_{nm(k)}"] = f3(d["est"])
     for k, d in sd["diff"].items():
         a, b = k.split(" - ")
-        if b.startswith(("planar", "render")): V[f"r{setn}_dd_{nm(a)}"] = cisc(d); V[f"r{setn}_ddp_{nm(a)}"] = d["p_two"]
+        if b.startswith(("planar", "render")): V[f"r{setn}_dd_{nm(a)}"] = cisc(d); V[f"r{setn}_ddt_{nm(a)}"] = cis(d); V[f"r{setn}_ddp_{nm(a)}"] = d["p_two"]
         elif b in ("CNN", "FMCIB"): V[f"r{setn}_d{b}_{nm(a)}"] = cisc(d)
 IND = RNL["sets"]["independent"]
 pv3 = {(e, m): IND["diff"][f"render_{m}_V3_{e} - planar_V3_{e}"]["p_two"] for e in EN for m in MD}
@@ -324,10 +324,10 @@ for st, sd in IND["strata"].items():
     if "auc" not in sd:
         for key in ("CNN","FMCIB","size_annot"): V[f"rst_{sk}_{key}"] = "—"; V[f"rstc_{sk}_{key}"] = "—"
 # Table 3 (primary contrast) and Table S5 (strata with CI): generated rows
-rows3 = ["| Encoder | Zoom | NLST: planar V3 AUC | NLST: rendered V3 AUC (95% CI) | NLST: rendered minus planar (95% CI) | NLST: Holm-adjusted P | LUNA25 CV: rendered minus planar (95% CI) | DLCS: planar V3 AUC | DLCS: rendered minus planar (95% CI) |", "|---|---|---|---|---|---|---|---|---|"]
+rows3 = ["| Encoder, zoom | NLST AUC, planar / rendered | NLST: rendered minus planar (95% CI) | NLST: Holm-adjusted P | LUNA25 CV: rendered minus planar (95% CI) | DLCS AUC, planar / rendered | DLCS: rendered minus planar (95% CI) |", "|---|---|---|---|---|---|---|"]
 for e, sh in EN.items():
     for m, mm in MD.items():
-        rows3.append(f"| {ENL[sh]} | {ZL[mm]} | {V[f'rinde_pl3_{sh}']} | {V[f'rind_{mm}3_{sh}']} | {V[f'rind_dd_{mm}3_{sh}']} | {V[f'rnd_holm3_{mm}_{sh}']} | {V[f'rcv_d_{mm}3_{sh}']} | {V[f'dl_auce_pl_{sh}']} | {V[f'dl_r1_{mm}_{sh}']} |")
+        rows3.append(f"| {ENL[sh]}, {ZL[mm].lower()} | {V[f'rinde_pl3_{sh}']} / {V[f'rinde_{mm}3_{sh}']} | {V[f'rind_dd_{mm}3_{sh}']} | {V[f'rnd_holm3_{mm}_{sh}'].replace('P=', '').replace('P', '')} | {V[f'rcv_d_{mm}3_{sh}']} | {V[f'dl_auce_pl_{sh}']} / {V[f'dl_auce_{mm}_{sh}']} | {V[f'dl_r1_{mm}_{sh}'].replace('95% CI: ', '')} |")
 V["tab3"] = "\n".join(rows3)
 S5 = ["| Model | <6 mm | 6–<10 mm | 10–<20 mm |", "|---|---|---|---|",
       f"| Malignant / benign, n | {V['rst_m_lt6']}/{V['rst_b_lt6']} | {V['rst_m_6_10']}/{V['rst_b_6_10']} | {V['rst_m_10_20']}/{V['rst_b_10_20']} |",
@@ -349,7 +349,76 @@ for st, lab in (("lt6", "<6 mm"), ("6_10", "6–<10 mm"), ("10_20", "10–<20 mm
 T5.append("| ≥20 mm (" + V["rst_n_ge20"] + ", " + V["rst_m_ge20"] + ") | — | — | " + " | ".join(["—"] * 9) + " |")
 V["tab5"] = "\n".join(T5)
 
+
+# ---------------------------------------------------------------- post hoc size analyses (1/12/2026; src/dlcs_size_posthoc.py, src/nlst_size_posthoc.py)
+def est(d): return f"{d['est']:+.3f}".replace("-", "−")
+DS = J("dlcs_size_posthoc.json"); ENL2 = {"vm": "VideoMAE-base", "vj": "V-JEPA 2", "v2": "VideoMAE v2"}
+V["dls_box"] = ci(DS["box_oof_auc"])
+V["dl_r1_maxupper"] = _sg(max(d["ci"][1] for d in DL["participant_level"]["R1"].values()), 3)
+for e_ in ("vm", "vj", "v2"):
+    for m_ in ("fx", "ad"): V[f"rind_dd_{m_}3_{e_}_e"] = est(IND["diff"][f"render_{dict(fx='fixed', ad='adaptive')[m_]}_V3_{dict(vm='videomae-base', vj='vjepa2', v2='videomaev2')[e_]} - planar_V3_{dict(vm='videomae-base', vj='vjepa2', v2='videomaev2')[e_]}"])
+for k, d in DS["size_adjusted_R1"].items(): V[f"dls_adj_{k}"] = cis(d["diff"]); V[f"dlsc_adj_{k}"] = cisc(d["diff"])
+DB = J("dlcs_blob_posthoc.json"); V["dlb_auce"] = f3(DB["auc_participant"]["est"]); V["dlb_auc"] = ci(DB["auc_participant"]); V["dlb_rho"] = f"{DB['spearman_vs_box_nodule']:.2f}"
+V["dl_pl_min2"] = f"{min(DL['participant_level']['auc'][f'planar_{e}']['est'] for e in EC_):.2f}"; V["dl_pl_max2"] = f"{max(DL['participant_level']['auc'][f'planar_{e}']['est'] for e in EC_):.2f}"
+V["dls_adj_n_excl0"] = w(sum(d["diff"]["ci"][1] < 0 for d in DS["size_adjusted_R1"].values()))
+st = DS["box_strata"]
+for lab, kk in (("<6", "lt6"), ("6-<10", "6_10"), (">=10", "ge10")):
+    V[f"dlst_n_{kk}"] = n(st[lab]["n"]); V[f"dlst_ca_{kk}"] = n(st[lab]["ca"])
+    for x, d in st[lab].items():
+        if isinstance(d, dict): V[f"dlst_{kk}_{x}"] = f3(d["est"]); V[f"dlstc_{kk}_{x}"] = cc(d) if not x.startswith("fx_minus") else cisc(d)
+for kk in ("lt6", "6_10", "ge10"):
+    vals = [float(V[f"dlst_{kk}_pl_{e}"]) for e in ("vm", "vj", "v2")]; V[f"dlst_{kk}_plmin"] = f3(min(vals)); V[f"dlst_{kk}_plmax"] = f3(max(vals))
+    vals = [float(V[f"dlst_{kk}_fx_{e}"]) for e in ("vm", "vj", "v2")]; V[f"dlst_{kk}_fxmin"] = f3(min(vals)); V[f"dlst_{kk}_fxmax"] = f3(max(vals))
+for kk in ("lr4", "lr3"):
+    vals = [X[f"pl_{e}"][f"auc_{kk}"]["est"] for e in ("vm", "vj", "v2")]; V[f"x_{kk}_plmin"] = f3(min(vals)); V[f"x_{kk}_plmax"] = f3(max(vals))
+rows = ["| Analysis | VideoMAE-base | V-JEPA 2 | VideoMAE v2 |", "|---|---|---|---|"]
+for m, ml in (("fx", "fixed"), ("ad", "adaptive")):
+    rows.append(f"| Rendered ({ml}) minus planar, both adjusted for log box size | " + " | ".join(V[f"dlsc_adj_{m}_{e}"] for e in ("vm", "vj", "v2")) + " |")
+for lab, kk in (("<6", "lt6"), ("6-<10", "6_10"), (">=10", "ge10")):
+    rows.append(f"| Box edge {lab.replace('>=', '≥').replace('-<', '–<')} mm ({V[f'dlst_n_{kk}']} participants, {V[f'dlst_ca_{kk}']} with cancer): planar / rendered fixed AUC | " + " | ".join(f"{V[f'dlst_{kk}_pl_{e}']} / {V[f'dlst_{kk}_fx_{e}']}" for e in ("vm", "vj", "v2")) + " |")
+V["tabS6_dlcs_size"] = ("**Table S6. Post hoc size analyses in DLCS (participant level; 1 December 2026, after the A6 results)**\n\n" + "\n".join(rows) +
+    f"\n\nSize adjustment: out-of-fold logistic models of log largest box edge plus the logit of the V3 score (five participant folds); the paired difference compares the rendered and the planar model; participant bootstrap, 2,000 replicates. Log box size alone: out-of-fold AUC {V['dls_box']}. Within strata (largest box edge per participant), the box edge reached {V['dlst_lt6_box']}, {V['dlst_6_10_box']} and {V['dlst_ge10_box']}. AUC, area under the receiver operating characteristic curve; DLCS, Duke Lung Cancer Screening dataset.")
+if os.path.exists(f"{R}/nlst_size_posthoc.json"):
+    NS = J("nlst_size_posthoc.json"); rl = NS["renderer_log_diameter"]
+    V.update(nls_log_auc=ci(rl["auc"]), nls_log_auce=f3(rl["auc"]["est"]), nls_log_auce2=f"{rl['auc']['est']:.2f}", nls_log_rho=f"{rl['spearman_vs_annotated']:.2f}", nls_log_med_b=f"{rl['median_benign']:.1f}", nls_log_med_m=f"{rl['median_malig']:.1f}")
+    for k, d in NS["size_adjusted_R1"].items():
+        mode, enc = k.split("_", 1); t = f"{AR_[mode]}_{EC_[enc]}"; V[f"nls_adj_{t}"] = cis(d["diff"]); V[f"nlsc_adj_{t}"] = cisc(d["diff"])
+    mt = NS["size_matched"]; assert max(abs(d['diff']['est']) for d in NS['size_adjusted_R1'].values()) < 0.003
+    V.update(nlm_pairs=n(mt["n_pairs"]), nlm_dauc=f"{mt['annotated_diameter_auc']:.3f}", nlm_med=f"{mt['diam_median_malig']:.1f}")
+    for e, sh in EC_.items():
+        V[f"nlm_pl_{sh}"] = f3(mt[f"planar_{e}"]["est"])
+        for m in ("fixed", "adaptive"): V[f"nlm_{AR_[m]}_{sh}"] = f3(mt[f"{m}_{e}"]["est"]); V[f"nlm_d_{AR_[m]}_{sh}"] = cis(mt[f"{m}_{e}_minus_planar"]); V[f"nlmc_d_{AR_[m]}_{sh}"] = cisc(mt[f"{m}_{e}_minus_planar"])
+    rows = ["| Analysis | VideoMAE-base | V-JEPA 2 | VideoMAE v2 |", "|---|---|---|---|"]
+    for m, ml in (("fx", "fixed"), ("ad", "adaptive")):
+        rows.append(f"| Rendered ({ml}) minus planar, both adjusted for log annotated diameter | " + " | ".join(V[f"nlsc_adj_{m}_{e}"] for e in ("vm", "vj", "v2")) + " |")
+    rows.append(f"| Size-matched subset ({V['nlm_pairs']} pairs): planar AUC | " + " | ".join(V[f"nlm_pl_{e}"] for e in ("vm", "vj", "v2")) + " |")
+    for m, ml in (("fx", "fixed"), ("ad", "adaptive")):
+        rows.append(f"| Size-matched subset: rendered ({ml}) minus planar | " + " | ".join(V[f"nlmc_d_{m}_{e}"] for e in ("vm", "vj", "v2")) + " |")
+    V["tabS4_nlst_size"] = ("**Table S4. Post hoc size analyses in the NLST external set (1 December 2026, after the A6 results)**\n\n" + "\n".join(rows) +
+        f"\n\nRenderer size cue: the image-only blob-filter diameter that sets the fade radius and the adaptive field of view reached an AUC of {V['nls_log_auc']} for malignancy (median {V['nls_log_med_b']} mm in benign and {V['nls_log_med_m']} mm in malignant nodules; Spearman rho with the annotated diameter {V['nls_log_rho']}). Size adjustment: out-of-fold logistic models of log annotated diameter plus the logit of the V3 score (five participant folds). Size matching: each malignant nodule was matched to the benign nodule with the nearest annotated diameter (caliper 1 mm, without replacement); annotated diameter AUC in the matched subset {V['nlm_dauc']}. Participant bootstrap, 2,000 replicates. AUC, area under the receiver operating characteristic curve; NLST, National Lung Screening Trial.")
+else:
+    V["tabS4_nlst_size"] = ""
+
 # --------------------------------------------------------------------------------------------------- text fill
+# ---------------------------------------------------------------- short-paper keys (1/12/2026 rewrite)
+def est(d): return f"{d['est']:+.3f}".replace("-", "−")
+if os.path.exists(f"{R}/dlcs_heldout.json"):
+    for k, d in DL["participant_level"]["R1"].items():
+        arm = k.split(" - ")[0]; mode, enc = arm.split("_", 1); V[f"dle_r1_{AR_[mode]}_{EC_[enc]}"] = est(d)
+    for k, d in DL["single_nodule_participants"]["R1"].items():
+        arm = k.split(" - ")[0]; mode, enc = arm.split("_", 1); V[f"dle1_r1_{AR_[mode]}_{EC_[enc]}"] = est(d)
+V["dc_age_t"] = f"{DC['age_q'][1]:.0f} ({DC['age_q'][0]:.0f}–{DC['age_q'][2]:.0f})"
+for k, d in T1.items():
+    V[f"t1_{k}_femp"] = pct(d["pct_female"]); V[f"t1_{k}_black_p"] = pct(d["pct_black"])
+for v_, d in AB["ablations"].items():
+    V[f"abc_{v_}_nlst_d"] = cisc(d["nlst"]["diff"]); V[f"abc_{v_}_luna_d"] = cisc(d["luna25"]["diff"])
+for r_, d in AB["reference_auc"].items(): V[f"abe_ref_{r_}_luna"] = f3(d["luna25"]["est"]); V[f"abe_ref_{r_}_nlst"] = f3(d["nlst"]["est"])
+V["sze2_ind_size_annot"] = f"{SZ['independent']['auc']['size_annot']['est']:.2f}"; V["dlf_diff"] = cis(DF["diff"]); V["dlf_auc"] = ci(DF["auc"])
+V["x_fx_max_add"] = f"{max(X[k]['added_over_lr_box']['est'] for k in ('fx_vm', 'fx_vj', 'fx_v2')):.3f}"
+for k in ("pl_vm", "pl_vj", "pl_v2"): V[f"x_{k}_add_e"] = f"{X[k]['added_over_lr_box']['est']:.3f}"
+V["n_holm_sig_nlst"] = w(sum(A3[x] < 0.05 for x in A3)); V["N_holm_sig_nlst"] = V["n_holm_sig_nlst"].capitalize()
+V["dl_pl_min"] = f3(min(DL["participant_level"]["auc"][f"planar_{e}"]["est"] for e in EC_)); V["dl_pl_max"] = f3(max(DL["participant_level"]["auc"][f"planar_{e}"]["est"] for e in EC_))
+
 REF = json.load(open(f"{H}/refs.json"))
 
 
@@ -370,10 +439,10 @@ def fill(src):
             j = i
             while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1: j += 1
             out.append(f"{nums[i]}" if j == i else (f"{nums[i]},{nums[j]}" if j == i + 1 else f"{nums[i]}–{nums[j]}")); i = j + 1
-        return "(" + ",".join(out) + ")"
+        return "[" + ",".join(out) + "]"
     body, _, _ = txt.partition("<!--REFERENCES-->")
     body = re.sub(r"\[(@[^\]]+)\]", cite, body)
-    refs = "\n".join(f"{i + 1}. {REF[k]}" for i, k in enumerate(order))
+    refs = "\n".join(f"[{i + 1}] {REF[k]}" for i, k in enumerate(order))
     return body + "<!--REFERENCES-->\n" + refs + "\n", miss, order
 
 
@@ -382,14 +451,16 @@ if __name__ == "__main__":
         for k in sorted(V): print(f"{k} = {V[k]}")
     import datetime
     V["title"] = open(f"{H}/manuscript_src.md").readline()[2:].strip(); V["date"] = f"{datetime.date.today():%d %B %Y}".lstrip("0")
-    V.update(wc_main="0", wc_abs="0"); out, miss, order = fill("manuscript_src.md")  # first pass to count words
-    _b = out.split("<!--REFERENCES-->")[0]; _m = _b[_b.index("## Introduction"):_b.index("## Acknowledgments")]; _a = _b[_b.index("**Background:**"):_b.index("**Keywords:**")]
-    _m = re.sub(r"^#+ .*$", "", _m, flags=re.M); V.update(wc_main=n(len(re.findall(r"\S+", _m))), wc_abs=n(len(re.findall(r"\S+", _a))))
-    assert len(re.findall(r"\S+", _a)) <= 450
-    out, miss, order = fill("manuscript_src.md")
+    V.setdefault("art_type", "Full Length Article"); V.setdefault("back_matter", ""); V.setdefault("title_page_extra", "")
+    V.update(wc_main="0", wc_abs="0"); out, miss, order = fill("manuscript_src.md")
+    _b = out.split("<!--TABLES-->")[0]; _m = _b[_b.index("## 1 Introduction"):]; _m = _m[:_m.index("## CRediT")]
+    _a = _b[_b.index("## Abstract") + 11:_b.index("**Keywords:**")]
+    _m = re.sub(r"^#+ .*$", "", _m, flags=re.M); _a = re.sub(r"\*\*[A-Za-z]+:\*\*", "", _a)
+    V.update(wc_main=n(len(re.findall(r"\S+", _m))), wc_abs=n(len(re.findall(r"\S+", _a))))
+    print("words: main", V["wc_main"], "abstract", V["wc_abs"]); out, miss, order = fill("manuscript_src.md")
     open(f"{H}/manuscript_filled.md", "w").write(out)
-    for src in ("supplement_src.md", "cover_letter.md"):
+    for src in ("supplement_src.md", "cover_letter_src.md", "highlights_src.md"):
         if os.path.exists(f"{H}/{src}"):
-            o2, m2, _ = fill(src); miss += m2; open(f"{H}/{src.replace('_src', '').replace('.md', '')}_filled.md", "w").write(o2.partition("<!--REFERENCES-->")[0])
+            o2, m2, _ = fill(src); miss += m2; open(f"{H}/{src.replace('_src.md', '')}_filled.md", "w").write(o2.partition("<!--REFERENCES-->")[0])
     unused = [k for k in REF if k not in order]
-    print(f"refs cited {len(order)}; unused in refs.json: {unused}; unresolved keys: {miss}")
+    print(f"refs cited {len(order)}; unresolved keys: {sorted(set(miss))}")
