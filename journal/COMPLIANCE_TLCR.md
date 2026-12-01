@@ -12,7 +12,7 @@ Indexing (site): SCIE, Scopus, PubMed/PMC, DOAJ. IF 3.4 (2025). JCR quartile NOT
 - [ ] Figures/tables: no limit, <=10 figures recommended.
 
 ## Title page
-- [ ] Title; full names + affiliations; degrees; corresponding author full address, phone, email; ORCID; running title <=60 chars incl. spaces; word count; n figures/tables; contributions.
+- [x] (degrees BEng/PhD and corresponding phone filled 1/12) Title; full names + affiliations; degrees; corresponding author full address, phone, email; ORCID; running title <=60 chars incl. spaces; word count; n figures/tables; contributions.
 - Authors: Quang-Tuyen Lai first; Thanh-Nghia Nguyen corresponding (per standing rule).
 
 ## Footnote / statements

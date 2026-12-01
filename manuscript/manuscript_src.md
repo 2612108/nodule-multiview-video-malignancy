@@ -4,11 +4,11 @@
 
 **Article type:** Original Article
 
-**Authors:** Quang-Tuyen Lai^1^, Thanh-Nghia Nguyen^1^
+**Authors:** Quang-Tuyen Lai, BEng^1^, Thanh-Nghia Nguyen, PhD^1^
 
 ^1^ Faculty of Electrical and Electronics Engineering, HCMC University of Technology and Engineering (HCMUTE), Ho Chi Minh City, Vietnam
 
-**Correspondence to:** Thanh-Nghia Nguyen, PhD. Faculty of Electrical and Electronics Engineering, HCMC University of Technology and Engineering (HCMUTE), 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam. Email: nghiant@hcmute.edu.vn. ORCID: 0000-0001-7366-2257.
+**Correspondence to:** Thanh-Nghia Nguyen, PhD. Faculty of Electrical and Electronics Engineering, HCMC University of Technology and Engineering (HCMUTE), 1 Vo Van Ngan Street, Thu Duc, Ho Chi Minh City 700000, Vietnam. Tel: +84 90 178 8455. Email: nghiant@hcmute.edu.vn. ORCID: 0000-0001-7366-2257.
 
 Quang-Tuyen Lai, master's student, ORCID 0009-0003-9898-9696.
 
