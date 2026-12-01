@@ -13,7 +13,7 @@ A = {  # item -> anchor phrase (start of the sentence/heading that reports it)
  "11": "Family history of lung cancer is not", "12a": "All model fitting and tuning used", "12b": "participant-level five-fold cross-validation with a fixed split",
  "12c": "used standardized logistic regression", "12d": "V4 was the original primary model", "12e": "Subgroups were formed by attenuation", "12f": "The unit of analysis was the nodule",
  "12g": "Calibration of V4 was assessed after logistic", "13": "class-weighted binary cross-entropy", "14": "by sex and by age", "15": "At a 10% risk threshold, V4 had",
- "16": "The proportion of malignant nodules was", "17": "The study was conducted in accordance", "18a": "Funding:", "18b": "Conflicts of Interest:",
+ "16": "In brief, AUC rose with the number", "17": "The study was conducted in accordance", "18a": "Funding:", "18b": "Conflicts of Interest:",
  "18c": "The study protocol and amendments", "18d": "the study was not registered", "18e": "Data Sharing Statement:", "18f": "The analysis code, the protocol",
  "19": "Patients and the public were not involved", "20a": "Figure 1. Flow of nodules", "20b": "Table 1. Characteristics", "20c": "Table 1. Characteristics",
  "21": "On the primary external set (Table 3, Figure 4)", "22": "The same V4 architecture was trained on the rendered clips", "23a": "On the primary external set (Table 3, Figure 4)", "23b": "Within annotated-diameter strata",
