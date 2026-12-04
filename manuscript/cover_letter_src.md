@@ -6,7 +6,7 @@ To the Editors, *Computerized Medical Imaging and Graphics*
 
 Dear Editors,
 
-We submit the Full Length Article "{{title}}" for consideration in *Computerized Medical Imaging and Graphics*.
+We submit the research paper "{{title}}" for consideration in the *Journal of Medical Imaging*.
 
 Video foundation models trained on natural video are now used as frozen feature extractors in medical imaging. We asked whether path-traced, photorealistic renderings of a lung nodule, shown as orbit clips, are a better input for three such models than planar clips of the same viewing axes. This question joins two themes of the journal: medical visualization and foundation models.
 
@@ -14,7 +14,7 @@ The main result is negative, and we think it is useful to readers who build or e
 
 We report which analyses were prespecified and which were not. The rendered comparison was added after the planar external results were known, so it is exploratory. The size-adjusted analyses, the ablations and the held-out test, with its rule for replication, were written before they were run. The comparisons with Lung-RADS and Sybil in the held-out cohort were post hoc. A table in the Methods gives the status of each analysis.
 
-The manuscript is a short article (about {{wc_main}} words in the main text, five tables and three figures), with details in one supplementary file. It has not been published and is not under consideration elsewhere. Both authors have approved the manuscript and agree with its submission. The study used only publicly available, de-identified data. This research received no specific funding, and the authors have no competing interests to declare. The analysis code repository is made public at submission.
+The manuscript has about {{wc_main}} words in the main text, six tables and three figures, with details in one supplementary file. It has not been published and is not under consideration elsewhere. Both authors have approved the manuscript and agree with its submission. The study used only publicly available, de-identified data. This research received no specific funding, and the authors have no competing interests to declare. The analysis code repository is made public at submission.
 
 Sincerely,
 
