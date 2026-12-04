@@ -87,6 +87,12 @@ R = {
  "cmig_wang": "Wang J, Cai J, Tang W, et al. A comparison of an integrated and image-only deep learning model for predicting the disappearance of indeterminate pulmonary nodules. Comput Med Imaging Graph 2025;123:102553. doi: 10.1016/j.compmedimag.2025.102553",
  "cmig_lin": "Lin N, Ding Y, Qin Z, et al. Medical vision foundation models: a comprehensive review from technical evolution to clinical translation. Comput Med Imaging Graph 2026;136:102832. doi: 10.1016/j.compmedimag.2026.102832",
  "cmig_bilal": "Bilal M, Gulzar MA, Jaffar N, et al. Benchmarking pathology foundation models for predicting microsatellite instability in colorectal cancer histopathology. Comput Med Imaging Graph 2026;127:102680. doi: 10.1016/j.compmedimag.2025.102680",
+ # Journal of Medical Imaging (added 4/12/2026; Crossref-checked)
+ "jmi_paul": "Paul R, Schabath MB, Gillies R, et al. Hybrid models for lung nodule malignancy prediction utilizing convolutional neural network ensembles and clinical data. J Med Imaging 2020;7:024502. doi: 10.1117/1.JMI.7.2.024502",
+ "jmi_joshi": "Joshi A, Sivaswamy J, Joshi GD. Lung nodule malignancy classification with weakly supervised explanation generation. J Med Imaging 2021;8:044502. doi: 10.1117/1.JMI.8.4.044502",
+ "jmi_yu": "Yu J, Yang B, Wang J, et al. 2D CNN versus 3D CNN for false-positive reduction in lung cancer screening. J Med Imaging 2020;7:051202. doi: 10.1117/1.JMI.7.5.051202",
+ "jmi_tushar": "Tushar FI, Dahal L, Sotoudeh-Paima S, et al. Utility of the virtual imaging trials methodology for objective characterization of AI systems and training data. J Med Imaging 2026;13:014506. doi: 10.1117/1.JMI.13.1.014506",
+ "jmi_chaker": "Chaker SC, Sethi S, Whitney HM. Beyond accuracy: a systematic scoping review of algorithmic bias measurement and mitigation in peer-reviewed publications in medical imaging AI development and evaluation for classification. J Med Imaging 2026;13:040901. doi: 10.1117/1.JMI.13.4.040901",
 }
 if __name__ == "__main__":
     json.dump(R, open("refs.json", "w"), indent=1); print(len(R), "references")

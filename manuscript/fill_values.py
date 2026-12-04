@@ -355,6 +355,12 @@ def est(d): return f"{d['est']:+.3f}".replace("-", "−")
 DS = J("dlcs_size_posthoc.json"); ENL2 = {"vm": "VideoMAE-base", "vj": "V-JEPA 2", "v2": "VideoMAE v2"}
 V["dls_box"] = ci(DS["box_oof_auc"])
 V["dl_r1_maxupper"] = _sg(max(d["ci"][1] for d in DL["participant_level"]["R1"].values()), 3)
+# minimal detectable gain (80% power, two-sided 0.05) from the bootstrap SE (CI width / 3.92) of the six DLCS contrasts (added 4/12/2026)
+_se = [(d["ci"][1] - d["ci"][0]) / 3.92 for d in DL["participant_level"]["R1"].values()]
+V["dl_mdd_lo"] = f"{2.80 * min(_se):.3f}"; V["dl_mdd_hi"] = f"{2.80 * max(_se):.3f}"
+L4P = J("dlcs_lr4_paired.json")  # post hoc paired differences within Lung-RADS 4 (4/12/2026)
+for _s in ("vm", "vj", "v2"):
+    for _c in ("lr", "sybil", "cnn"): V[f"x_lr4_{_s}_m{_c}"] = cisc(L4P[f"pl_{_s}_minus_{_c}"])
 for e_ in ("vm", "vj", "v2"):
     for m_ in ("fx", "ad"): V[f"rind_dd_{m_}3_{e_}_e"] = est(IND["diff"][f"render_{dict(fx='fixed', ad='adaptive')[m_]}_V3_{dict(vm='videomae-base', vj='vjepa2', v2='videomaev2')[e_]} - planar_V3_{dict(vm='videomae-base', vj='vjepa2', v2='videomaev2')[e_]}"])
 for k, d in DS["size_adjusted_R1"].items(): V[f"dls_adj_{k}"] = cis(d["diff"]); V[f"dlsc_adj_{k}"] = cisc(d["diff"])
@@ -377,7 +383,7 @@ for m, ml in (("fx", "fixed"), ("ad", "adaptive")):
 for lab, kk in (("<6", "lt6"), ("6-<10", "6_10"), (">=10", "ge10")):
     rows.append(f"| Box edge {lab.replace('>=', '≥').replace('-<', '–<')} mm ({V[f'dlst_n_{kk}']} participants, {V[f'dlst_ca_{kk}']} with cancer): planar / rendered fixed AUC | " + " | ".join(f"{V[f'dlst_{kk}_pl_{e}']} / {V[f'dlst_{kk}_fx_{e}']}" for e in ("vm", "vj", "v2")) + " |")
 V["tabS6_dlcs_size"] = ("**Table S6. Post hoc size analyses in DLCS (participant level; 1 December 2026, after the A6 results)**\n\n" + "\n".join(rows) +
-    f"\n\nSize adjustment: out-of-fold logistic models of log largest box edge plus the logit of the V3 score (five participant folds); the paired difference compares the rendered and the planar model; participant bootstrap, 2,000 replicates. Log box size alone: out-of-fold AUC {V['dls_box']}. Within strata (largest box edge per participant), the box edge reached {V['dlst_lt6_box']}, {V['dlst_6_10_box']} and {V['dlst_ge10_box']}. AUC, area under the receiver operating characteristic curve; DLCS, Duke Lung Cancer Screening dataset.")
+    f"\n\nSize adjustment: out-of-fold logistic models of log largest box edge plus the logit of the V3 score (five participant folds); the paired difference compares the rendered and the planar model; participant bootstrap, 2,000 replicates. Log box size alone: out-of-fold AUC {V['dls_box']}. Renderer size estimate alone (participant maximum): AUC {V['dlb_auc']} (Spearman rho {V['dlb_rho']} with box size, per nodule). Within strata (largest box edge per participant), the box edge reached {V['dlst_lt6_box']}, {V['dlst_6_10_box']} and {V['dlst_ge10_box']}. AUC, area under the receiver operating characteristic curve; DLCS, Duke Lung Cancer Screening dataset.")
 if os.path.exists(f"{R}/nlst_size_posthoc.json"):
     NS = J("nlst_size_posthoc.json"); rl = NS["renderer_log_diameter"]
     V.update(nls_log_auc=ci(rl["auc"]), nls_log_auce=f3(rl["auc"]["est"]), nls_log_auce2=f"{rl['auc']['est']:.2f}", nls_log_rho=f"{rl['spearman_vs_annotated']:.2f}", nls_log_med_b=f"{rl['median_benign']:.1f}", nls_log_med_m=f"{rl['median_malig']:.1f}")
@@ -497,9 +503,9 @@ if __name__ == "__main__":
     V["title"] = open(f"{H}/manuscript_src.md").readline()[2:].strip(); V["date"] = f"{datetime.date.today():%d %B %Y}".lstrip("0")
     V.setdefault("art_type", "Full Length Article"); V.setdefault("back_matter", ""); V.setdefault("title_page_extra", "")
     V.update(wc_main="0", wc_abs="0"); out, miss, order = fill("manuscript_src.md")
-    _b = out.split("<!--TABLES-->")[0]; _m = _b[_b.index("## 1 Introduction"):]; _m = _m[:_m.index("## CRediT")]
+    _b = out.split("<!--TABLES-->")[0]; _m = _b[_b.index("## 1 Introduction"):]; _m = _m[:_m.index("## Disclosures")]
     _a = _b[_b.index("## Abstract") + 11:_b.index("**Keywords:**")]
-    _m = re.sub(r"^#+ .*$", "", _m, flags=re.M); _a = re.sub(r"\*\*[A-Za-z]+:\*\*", "", _a)
+    _m = re.sub(r"^#+ .*$", "", _m, flags=re.M); _a = _a.replace("**", "")  # JMI: headings count toward the 250-word limit
     V.update(wc_main=n(len(re.findall(r"\S+", _m))), wc_abs=n(len(re.findall(r"\S+", _a))))
     print("words: main", V["wc_main"], "abstract", V["wc_abs"]); out, miss, order = fill("manuscript_src.md")
     open(f"{H}/manuscript_filled.md", "w").write(out)

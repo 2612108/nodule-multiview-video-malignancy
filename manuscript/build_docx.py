@@ -120,8 +120,7 @@ def manuscript():
                 if os.path.exists(f): d.add_picture(f, width=Cm(16)); d.paragraphs[-1].paragraph_format.keep_with_next = True
                 q = para(d, fig[m.group(2)]); q.paragraph_format.line_spacing = 1.0
     d = Document(); base(d); first = True; in_body = False
-    TOP = ("Abstract", "CRediT authorship contribution statement", "Declaration of competing interest", "Funding", "Ethics statement",
-           "Data and code availability", "Acknowledgments", "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process")
+    TOP = ("Abstract", "Disclosures", "Code and Data Availability", "Acknowledgments")
     for kind, x in blocks(main.split("\n")):
         if kind == "table": table(d, *x); continue
         l = x
@@ -132,7 +131,7 @@ def manuscript():
         if l.startswith("## "):
             if l[3:] == "Abstract": page_break(d)
             if l[3:] == "1 Introduction": page_break(d); in_body = True
-            if l[3:].startswith("CRediT"): in_body = False
+            if l[3:].startswith("Disclosures"): in_body = False
             heading(d, l[3:], 1 if (l[3:] in TOP or re.match(r"^\d+ ", l[3:])) else 2); continue
         if l.startswith("### "): heading(d, l[4:], 3); continue
         para(d, l)
