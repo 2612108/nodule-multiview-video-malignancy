@@ -291,6 +291,29 @@ The intercept update shifted the logit by {{rc_shift}}, raising the mean predict
 
 V1, axial-only clip; V4, learned per-nodule weighting of the 13 axes (VideoMAE-base). Holm correction across H1–H4. AUC, area under the receiver operating characteristic curve; CI, confidence interval (participant-level bootstrap); CNN, convolutional neural network; LIDC-IDRI, Lung Image Database Consortium and Image Database Resource Initiative; rho, Spearman correlation.
 
+**Table S13. Post hoc analyses after the second internal review (4 December 2026)**
+
+| Analysis | VideoMAE-base | V-JEPA 2 | VideoMAE v2 |
+|---|---|---|---|
+| NLST: planar V3 added to log annotated diameter, likelihood-ratio χ² (P) | {{jr_lrt_pl_vm}} ({{jr_lrtp_pl_vm}}) | {{jr_lrt_pl_vj}} ({{jr_lrtp_pl_vj}}) | {{jr_lrt_pl_v2}} ({{jr_lrtp_pl_v2}}) |
+| NLST: rendered fixed V3 added to log annotated diameter, χ² (P) | {{jr_lrt_fx_vm}} ({{jr_lrtp_fx_vm}}) | {{jr_lrt_fx_vj}} ({{jr_lrtp_fx_vj}}) | {{jr_lrt_fx_v2}} ({{jr_lrtp_fx_v2}}) |
+| NLST: rendered adaptive V3 added to log annotated diameter, χ² (P) | {{jr_lrt_ad_vm}} ({{jr_lrtp_ad_vm}}) | {{jr_lrt_ad_vj}} ({{jr_lrtp_ad_vj}}) | {{jr_lrt_ad_v2}} ({{jr_lrtp_ad_v2}}) |
+| NLST: decrease in out-of-fold log loss, planar V3 | {{jr_dll_pl_vm}} | {{jr_dll_pl_vj}} | {{jr_dll_pl_v2}} |
+| NLST: decrease in out-of-fold log loss, rendered fixed V3 | {{jr_dll_fx_vm}} | {{jr_dll_fx_vj}} | {{jr_dll_fx_v2}} |
+| NLST: decrease in out-of-fold log loss, rendered adaptive V3 | {{jr_dll_ad_vm}} | {{jr_dll_ad_vj}} | {{jr_dll_ad_v2}} |
+| NLST: decrease in out-of-fold Brier score, planar V3 | {{jr_dbr_pl_vm}} | {{jr_dbr_pl_vj}} | {{jr_dbr_pl_v2}} |
+| NLST: decrease in out-of-fold Brier score, rendered fixed V3 | {{jr_dbr_fx_vm}} | {{jr_dbr_fx_vj}} | {{jr_dbr_fx_v2}} |
+| NLST: rendered fixed minus planar, log-loss decrease (both with diameter) | {{jr_rvp_fx_vm}} | {{jr_rvp_fx_vj}} | {{jr_rvp_fx_v2}} |
+| NLST: rendered adaptive minus planar, log-loss decrease (both with diameter) | {{jr_rvp_ad_vm}} | {{jr_rvp_ad_vj}} | {{jr_rvp_ad_v2}} |
+| DLCS: rendered fixed minus planar AUC, adjusted for log nodule count | {{jr_cadj_fx_vm}} | {{jr_cadj_fx_vj}} | {{jr_cadj_fx_v2}} |
+| DLCS: rendered adaptive minus planar AUC, adjusted for log nodule count | {{jr_cadj_ad_vm}} | {{jr_cadj_ad_vj}} | {{jr_cadj_ad_v2}} |
+| DLCS: rendered fixed minus planar AUC, multi-nodule participants ({{jr_n_multi}}; {{jr_ca_multi}} with cancer) | {{jr_multi_fx_vm}} | {{jr_multi_fx_vj}} | {{jr_multi_fx_v2}} |
+| DLCS: AUC within Lung-RADS 4, rendered fixed V3 | {{jr_fxlr4_vm}} | {{jr_fxlr4_vj}} | {{jr_fxlr4_v2}} |
+| DLCS: planar V3 minus LUNA25 3D baseline | {{jr_pl_vm_mb3}} | {{jr_pl_vj_mb3}} | {{jr_pl_v2_mb3}} |
+| DLCS: planar V3 minus LUNA25 2D baseline | {{jr_pl_vm_mb2}} | {{jr_pl_vj_mb2}} | {{jr_pl_v2_mb2}} |
+
+LUNA25 baseline models (official challenge baselines; public code and weights, unchanged; participant score = highest nodule probability): 3D, AUC {{jr_b3_auc}}, within Lung-RADS 4 {{jr_b3_lr4}}, one-nodule participants {{jr_b3_one}}; 2D, AUC {{jr_b2_auc}}, within Lung-RADS 4 {{jr_b2_lr4}}, one-nodule participants {{jr_b2_one}}. NLST: diameter alone, out-of-fold log loss {{jr_size_ll}} and Brier score {{jr_size_br}}. Likelihood-ratio tests compare in-sample logistic models with and without the logit of the score (1 df). Log-loss and Brier decreases are out-of-fold (five participant folds) with participant bootstrap 95% CIs (2,000 replicates); positive values favor the score (or the rendered arm). Size-matched NLST analysis: {{nlm_pairs}} of {{ind_malig}} malignant nodules were matched; the {{jr_um_n}} unmatched nodules had a median annotated diameter of {{jr_um_med}} mm ({{jr_um_ge20}} at least 20 mm; largest benign nodule {{jr_ben_max}} mm). All analyses were post hoc. AUC, area under the receiver operating characteristic curve; DLCS, Duke Lung Cancer Screening dataset; NLST, National Lung Screening Trial.
+
 ## Supplementary figures
 
 **Figure S1.** Construction of planar rotating-plane clips, shown for one LIDC-IDRI nodule (18.8 mm; median spiculation rating 5). (A) The 13 rotation axes through the nodule center: 3 orthogonal, 6 face-diagonal and 4 body-diagonal. (B) Six of the 16 frames of one clip per axis type; each frame is a 48 mm plane (224×224 pixels) containing the axis, turned from 0° to 168.75° in 11.25° steps. The bottom row shows the axial-only clip (V1): 16 parallel axial planes 2 mm apart. Window −1,000 to 400 HU. Image data from LIDC-IDRI (The Cancer Imaging Archive, CC BY 3.0). HU, Hounsfield units.

@@ -40,6 +40,8 @@ def fig1():
     box(0.1, 0.85, 3.0, 1.1, f"Interpretability: LIDC-IDRI\n{ST['lidc']['n']:,} nodules, {ST['lidc']['n_pt']:,} patients\nCIRDataset: {I['cir']['n_nodules']:,} nodules")
     DL_ = J("dlcs_heldout.json"); RV_ = J("review_p6.json")["excluded"]
     box(0.1, -1.1, 3.0, 1.4, f"Held-out test: DLCS (Duke)\n{DL_['n_nodules']:,} nodules\n{DL_['n_participants']:,} participants\n{DL_['n_cancer_participants']:,} with cancer")
+    SN = DL_["single_nodule_participants"]; arr(3.1, -0.4, 3.5, -0.4)
+    box(3.5, -0.95, 3.0, 1.1, f"Sensitivity subset: one nodule\n{SN['n']:,} participants\n({SN['n_malig']:,} with cancer)\nlabel applies to the nodule")
     ax.text(6.95, 3.75, f"({RV_['independent']:,} in participants not in LUNA25,\n{RV_['total'] - RV_['independent']:,} in LUNA25 participants)", fontsize=6, va="top", color=INK)
     save(fig, "Figure_1")
 
@@ -61,8 +63,9 @@ def fig4_forest():
         y = list(range(len(R_)))[::-1]
         for yi, (lab, d, col, mk, hollow) in zip(y, R_):
             ax.errorbar(d["est"], yi, xerr=[[d["est"] - d["ci"][0]], [d["ci"][1] - d["est"]]], fmt=mk, color=col, mfc="white" if hollow else col, ms=4.2, lw=1, capsize=0)
-        ax.set_yticks(y); ax.set_yticklabels([r[0] for r in R_], fontsize=7); ax.set_xlabel("AUC (95% CI)")
+        ax.set_yticks(y); ax.set_yticklabels([r[0] for r in R_], fontsize=7); ax.set_xlabel(f"AUC (95% CI); axis {xl[0]:.2f}–{xl[1]:.2f}")
         ax.axvline(ref, color=MUTED, lw=0.9, ls="--", zorder=0); ax.grid(axis="x", color=GRID, lw=0.5)
+        ax.text(ref, -0.75, " 3D CNN", fontsize=6, color=MUTED, va="top", ha="left")
         ax.axhline(8.5, color=GRID, lw=0.8); ax.set_xlim(*xl); ax.set_title(ttl, fontsize=8, loc="left")
     save(fig, "Figure_4")
 

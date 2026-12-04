@@ -358,6 +358,21 @@ V["dl_r1_maxupper"] = _sg(max(d["ci"][1] for d in DL["participant_level"]["R1"].
 # minimal detectable gain (80% power, two-sided 0.05) from the bootstrap SE (CI width / 3.92) of the six DLCS contrasts (added 4/12/2026)
 _se = [(d["ci"][1] - d["ci"][0]) / 3.92 for d in DL["participant_level"]["R1"].values()]
 V["dl_mdd_lo"] = f"{2.80 * min(_se):.3f}"; V["dl_mdd_hi"] = f"{2.80 * max(_se):.3f}"
+if os.path.exists(f"{R}/jmi_r2_posthoc.json"):  # post hoc analyses after the second JMI mock review (4/12/2026)
+    JR = J("jmi_r2_posthoc.json"); NL_ = JR["nlst_added_over_size"]; DL2 = JR["dlcs"]
+    for _s in ("vm", "vj", "v2"):
+        for _a in ("pl", "fx", "ad"):
+            d_ = NL_[f"{_a}_{_s}"]; V[f"jr_lrt_{_a}_{_s}"] = f"{d_['lrt']['chi2']:.1f}"; V[f"jr_lrtp_{_a}_{_s}"] = ("P<0.001" if d_["lrt"]["p"] < 0.001 else f"P={d_['lrt']['p']:.3f}")
+            V[f"jr_dll_{_a}_{_s}"] = cisc(d_["d_logloss"]); V[f"jr_dbr_{_a}_{_s}"] = cisc(d_["d_brier"], 4)
+        for _a in ("fx", "ad"):
+            V[f"jr_rvp_{_a}_{_s}"] = cisc(NL_[f"{_a}_{_s}_vs_pl_logloss"])
+            V[f"jr_cadj_{_a}_{_s}"] = cisc(DL2[f"{_a}_{_s}_count_adj"]); V[f"jr_multi_{_a}_{_s}"] = cisc(DL2[f"{_a}_{_s}_multi"])
+        V[f"jr_fxlr4_{_s}"] = ci(DL2[f"fx_{_s}_auc_lr4"])
+        for _b, _bb in (("luna25_3d", "b3"), ("luna25_2d", "b2")): V[f"jr_pl_{_s}_m{_bb}"] = cisc(DL2[f"pl_{_s}_minus_{_b}"])
+    for _b, _bb in (("luna25_3d", "b3"), ("luna25_2d", "b2")):
+        V[f"jr_{_bb}_auc"] = ci(DL2[f"{_b}_auc"]); V[f"jr_{_bb}_auce"] = f3(DL2[f"{_b}_auc"]["est"]); V[f"jr_{_bb}_lr4"] = ci(DL2[f"{_b}_auc_lr4"]); V[f"jr_{_bb}_one"] = ci(DL2[f"{_b}_auc_one"])
+    U_ = JR["nlst_size_matched_unmatched"]; V.update(jr_um_n=n(U_["n_unmatched"]), jr_um_med=f"{U_['median_diam_unmatched']:.1f}", jr_um_ge20=pct(U_["frac_unmatched_ge20mm"]), jr_ben_max=f"{U_['max_benign_diam']:.1f}", jr_n_multi=n(DL2["n_multi"]), jr_ca_multi=n(DL2["ca_multi"]))
+    _ss = JR["nlst_size_only"]; V.update(jr_size_ll=f"{_ss['logloss']:.3f}", jr_size_br=f"{_ss['brier']:.3f}")
 L4P = J("dlcs_lr4_paired.json")  # post hoc paired differences within Lung-RADS 4 (4/12/2026)
 for _s in ("vm", "vj", "v2"):
     for _c in ("lr", "sybil", "cnn"): V[f"x_lr4_{_s}_m{_c}"] = cisc(L4P[f"pl_{_s}_minus_{_c}"])
