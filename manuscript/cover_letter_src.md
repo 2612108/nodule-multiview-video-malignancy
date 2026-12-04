@@ -2,7 +2,7 @@
 
 Ho Chi Minh City, {{date}}
 
-To the Editors, *Computerized Medical Imaging and Graphics*
+To the Editor, *Journal of Medical Imaging*
 
 Dear Editors,
 

@@ -73,3 +73,633 @@
 2026-11-28 09:14:40 encoder_compare3 done: V1 0.770/0.851/0.715; V2 0.873/0.894/0.823; V3 0.891/0.904/0.850; V4 0.864/0.889/0.769
 2026-11-28 09:14:41 encoder_compare3 exit 0
 2026-11-28 09:14:41 V2_RETEST QUEUE DONE
+2026-11-29 01:44:10 render_luna25 start: 21/21 chunks to do
+2026-11-29 02:39:50 render_luna25 chunk 0-300 encoded (0.9 h)
+2026-11-29 03:02:52 render_luna25 chunk 300-600 encoded (1.3 h)
+2026-11-29 03:25:56 render_luna25 chunk 600-900 encoded (1.7 h)
+2026-11-29 04:11:45 render_luna25 chunk 900-1200 encoded (2.5 h)
+2026-11-29 04:34:48 render_luna25 chunk 1200-1500 encoded (2.8 h)
+2026-11-29 05:19:17 render_luna25 chunk 1500-1800 encoded (3.6 h)
+2026-11-29 05:42:21 render_luna25 chunk 1800-2100 encoded (4.0 h)
+2026-11-29 06:29:49 render_luna25 chunk 2100-2400 encoded (4.8 h)
+2026-11-29 06:52:54 render_luna25 chunk 2400-2700 encoded (5.1 h)
+2026-11-29 07:46:49 render_luna25 chunk 2700-3000 encoded (6.0 h)
+2026-11-29 08:09:53 render_luna25 chunk 3000-3300 encoded (6.4 h)
+2026-11-29 08:32:58 render_luna25 chunk 3300-3600 encoded (6.8 h)
+2026-11-29 09:30:08 render_luna25 chunk 3600-3900 encoded (7.8 h)
+2026-11-29 09:53:17 render_luna25 chunk 3900-4200 encoded (8.2 h)
+2026-11-29 10:16:23 render_luna25 chunk 4200-4500 encoded (8.5 h)
+2026-11-29 11:02:09 render_luna25 chunk 4500-4800 encoded (9.3 h)
+2026-11-29 11:25:13 render_luna25 chunk 4800-5100 encoded (9.7 h)
+2026-11-29 12:09:22 render_luna25 chunk 5100-5400 encoded (10.4 h)
+2026-11-29 12:32:26 render_luna25 chunk 5400-5700 encoded (10.8 h)
+2026-11-29 13:12:45 render_luna25 chunk 5700-6000 encoded (11.5 h)
+2026-11-29 13:25:23 render_luna25 chunk 6000-6163 encoded (11.7 h)
+2026-11-29 13:25:23 render_luna25 DONE
+2026-11-29 13:27:30 probes_rfixed_videomae-base start
+2026-11-29 13:38:53 probes_rfixed_videomae-base done: V2 0.854, V3 0.867, B1 0.842, B7 0.866
+2026-11-29 13:38:54 probes_rfixed_videomae-base exit 0
+2026-11-29 13:38:54 v4_rfixed_videomae-base start
+2026-11-29 13:40:01 view_attention_rfixed_videomae-base done: LUNA25 OOF V4 0.837, V4top1 0.836, V4top3 0.837
+2026-11-29 13:40:02 v4_rfixed_videomae-base exit 0
+2026-11-29 13:40:02 probes_rfixed_vjepa2 start
+2026-11-29 13:52:02 probes_rfixed_vjepa2 done: V2 0.861, V3 0.875, B1 0.853, B7 0.871
+2026-11-29 13:52:03 probes_rfixed_vjepa2 exit 0
+2026-11-29 13:52:03 v4_rfixed_vjepa2 start
+2026-11-29 13:53:06 view_attention_rfixed_vjepa2 done: LUNA25 OOF V4 0.856, V4top1 0.854, V4top3 0.856
+2026-11-29 13:53:07 v4_rfixed_vjepa2 exit 0
+2026-11-29 13:53:07 probes_rfixed_videomaev2 start
+2026-11-29 14:03:06 probes_rfixed_videomaev2 done: V2 0.846, V3 0.854, B1 0.834, B7 0.855
+2026-11-29 14:03:07 probes_rfixed_videomaev2 exit 0
+2026-11-29 14:03:07 v4_rfixed_videomaev2 start
+2026-11-29 14:04:05 view_attention_rfixed_videomaev2 done: LUNA25 OOF V4 0.833, V4top1 0.828, V4top3 0.833
+2026-11-29 14:04:06 v4_rfixed_videomaev2 exit 0
+2026-11-29 14:04:06 probes_radaptive_videomae-base start
+2026-11-29 14:15:55 probes_radaptive_videomae-base done: V2 0.857, V3 0.866, B1 0.841, B7 0.862
+2026-11-29 14:15:56 probes_radaptive_videomae-base exit 0
+2026-11-29 14:15:56 v4_radaptive_videomae-base start
+2026-11-29 14:16:55 view_attention_radaptive_videomae-base done: LUNA25 OOF V4 0.844, V4top1 0.841, V4top3 0.844
+2026-11-29 14:16:56 v4_radaptive_videomae-base exit 0
+2026-11-29 14:16:56 probes_radaptive_vjepa2 start
+2026-11-29 14:27:25 probes_radaptive_vjepa2 done: V2 0.872, V3 0.880, B1 0.861, B7 0.876
+2026-11-29 14:27:26 probes_radaptive_vjepa2 exit 0
+2026-11-29 14:27:26 v4_radaptive_vjepa2 start
+2026-11-29 14:28:29 view_attention_radaptive_vjepa2 done: LUNA25 OOF V4 0.863, V4top1 0.859, V4top3 0.862
+2026-11-29 14:28:30 v4_radaptive_vjepa2 exit 0
+2026-11-29 14:28:30 probes_radaptive_videomaev2 start
+2026-11-29 14:37:39 probes_radaptive_videomaev2 done: V2 0.855, V3 0.862, B1 0.840, B7 0.859
+2026-11-29 14:37:40 probes_radaptive_videomaev2 exit 0
+2026-11-29 14:37:40 v4_radaptive_videomaev2 start
+2026-11-29 14:38:35 view_attention_radaptive_videomaev2 done: LUNA25 OOF V4 0.848, V4top1 0.843, V4top3 0.847
+2026-11-29 14:38:36 v4_radaptive_videomaev2 exit 0
+2026-11-29 14:38:36 render_compare start
+2026-11-29 14:58:28 render_compare done: go=True
+2026-11-29 14:58:29 render_compare exit 0
+2026-11-29 14:58:29 RENDER CV DONE
+2026-11-29 15:03:26 render_nlst start
+2026-11-29 15:03:26 render_nlst start: 16/16 chunks to do
+2026-11-29 15:49:48 render_nlst chunk 0-300 encoded (0.8 h)
+2026-11-29 16:12:52 render_nlst chunk 300-600 encoded (1.2 h)
+2026-11-29 16:59:01 render_nlst chunk 600-900 encoded (1.9 h)
+2026-11-29 17:22:10 render_nlst chunk 900-1200 encoded (2.3 h)
+2026-11-29 18:20:47 render_nlst chunk 1200-1500 encoded (3.3 h)
+2026-11-29 18:43:52 render_nlst chunk 1500-1800 encoded (3.7 h)
+2026-11-29 19:06:56 render_nlst chunk 1800-2100 encoded (4.1 h)
+2026-11-29 20:05:53 render_nlst chunk 2100-2400 encoded (5.0 h)
+2026-11-29 20:28:58 render_nlst chunk 2400-2700 encoded (5.4 h)
+2026-11-29 20:52:03 render_nlst chunk 2700-3000 encoded (5.8 h)
+2026-11-29 21:39:50 render_nlst chunk 3000-3300 encoded (6.6 h)
+2026-11-29 22:02:54 render_nlst chunk 3300-3600 encoded (7.0 h)
+2026-11-29 23:04:35 render_nlst chunk 3600-3900 encoded (8.0 h)
+2026-11-29 23:27:39 render_nlst chunk 3900-4200 encoded (8.4 h)
+2026-11-29 23:50:42 render_nlst chunk 4200-4500 encoded (8.8 h)
+2026-11-29 23:53:27 render_nlst chunk 4500-4519 encoded (8.8 h)
+2026-11-29 23:53:27 render_nlst DONE
+2026-11-29 23:53:27 render_nlst exit 0
+2026-11-29 23:53:27 probesx_rfixed_videomae-base start
+2026-11-29 23:56:31 probes_rxfixed_videomae-base done: V3 0.867
+2026-11-29 23:56:32 probesx_rfixed_videomae-base exit 0
+2026-11-29 23:56:32 v4x_rfixed_videomae-base start
+2026-11-29 23:57:49 view_attention_rxfixed_videomae-base done: LUNA25 OOF V4 0.837, V4top1 0.836, V4top3 0.837
+2026-11-29 23:57:50 v4x_rfixed_videomae-base exit 0
+2026-11-29 23:57:50 probesx_rfixed_vjepa2 start
+2026-11-30 00:00:46 probes_rxfixed_vjepa2 done: V3 0.875
+2026-11-30 00:00:47 probesx_rfixed_vjepa2 exit 0
+2026-11-30 00:00:47 v4x_rfixed_vjepa2 start
+2026-11-30 00:02:01 view_attention_rxfixed_vjepa2 done: LUNA25 OOF V4 0.856, V4top1 0.854, V4top3 0.856
+2026-11-30 00:02:02 v4x_rfixed_vjepa2 exit 0
+2026-11-30 00:02:02 probesx_rfixed_videomaev2 start
+2026-11-30 00:04:56 probes_rxfixed_videomaev2 done: V3 0.854
+2026-11-30 00:04:57 probesx_rfixed_videomaev2 exit 0
+2026-11-30 00:04:57 v4x_rfixed_videomaev2 start
+2026-11-30 00:06:04 view_attention_rxfixed_videomaev2 done: LUNA25 OOF V4 0.833, V4top1 0.828, V4top3 0.833
+2026-11-30 00:06:06 v4x_rfixed_videomaev2 exit 0
+2026-11-30 00:06:06 probesx_radaptive_videomae-base start
+2026-11-30 00:08:58 probes_rxadaptive_videomae-base done: V3 0.866
+2026-11-30 00:08:59 probesx_radaptive_videomae-base exit 0
+2026-11-30 00:08:59 v4x_radaptive_videomae-base start
+2026-11-30 00:10:08 view_attention_rxadaptive_videomae-base done: LUNA25 OOF V4 0.844, V4top1 0.841, V4top3 0.844
+2026-11-30 00:10:09 v4x_radaptive_videomae-base exit 0
+2026-11-30 00:10:09 probesx_radaptive_vjepa2 start
+2026-11-30 00:13:14 probes_rxadaptive_vjepa2 done: V3 0.880
+2026-11-30 00:13:15 probesx_radaptive_vjepa2 exit 0
+2026-11-30 00:13:15 v4x_radaptive_vjepa2 start
+2026-11-30 00:14:30 view_attention_rxadaptive_vjepa2 done: LUNA25 OOF V4 0.863, V4top1 0.859, V4top3 0.862
+2026-11-30 00:14:31 v4x_radaptive_vjepa2 exit 0
+2026-11-30 00:14:31 probesx_radaptive_videomaev2 start
+2026-11-30 00:16:54 probes_rxadaptive_videomaev2 done: V3 0.862
+2026-11-30 00:16:55 probesx_radaptive_videomaev2 exit 0
+2026-11-30 00:16:55 v4x_radaptive_videomaev2 start
+2026-11-30 00:18:00 view_attention_rxadaptive_videomaev2 done: LUNA25 OOF V4 0.848, V4top1 0.843, V4top3 0.847
+2026-11-30 00:18:01 v4x_radaptive_videomaev2 exit 0
+2026-11-30 00:18:01 render_external start
+2026-11-30 00:42:48 render_external done: CNN 0.928, FMCIB 0.863, planar_V3_videomae-base 0.891, render_fixed_V3_videomae-base 0.904, render_adaptive_V3_videomae-base 0.911, planar_V3_vjepa2 0.904, render_fixed_V3_vjepa2 0.919, render_adaptive_V3_vjepa2 0.910, planar_V3_videomaev2 0.850, render_fixed_V3_videomaev2 0.909, render_adaptive_V3_videomaev2 0.906
+2026-11-30 00:42:49 render_external exit 0
+2026-11-30 00:42:49 RENDER NLST DONE
+2026-11-30 05:14:34 brock_linked done (A4.2, CPU)
+2026-11-30 05:27:15 size_adjusted: NLST combined models done
+2026-11-30 05:30:04 size_adjusted: strata done
+2026-11-30 05:34:28 dlcs_prep start
+2026-11-30 05:36:47 a4_gpu queue launched
+2026-11-30 05:36:47 a4_gpu waiting for GPU (active: p7_crop_full.service p7_full.service )
+2026-11-30 05:38:05 size_adjusted done (A4.1, CPU)
+2026-11-30 05:38:22 brock_linked done (A4.2, CPU)
+2026-11-30 05:44:00 ablation_eval done: 
+2026-11-30 06:18:47 a4_gpu GPU free
+2026-11-30 06:18:47 fig3_render start
+2026-11-30 06:19:05 fig3_render exit 0
+2026-11-30 08:25:18 dlcs_prep DONE (merged)
+2026-11-30 08:29:05 a4_gpu waiting for GPU (active: p7_thk_crop.service )
+2026-11-30 09:20:05 a4_gpu queue launched
+2026-11-30 09:22:05 feats_dlcs_videomae-base start
+2026-11-30 09:32:42 feats dlcs videomae-base done (2487 blocks, 13 views)
+2026-11-30 09:32:44 feats_dlcs_videomae-base exit 0
+2026-11-30 09:34:44 feats_dlcs_vjepa2 start
+2026-11-30 10:38:37 feats dlcs vjepa2 done (2487 blocks, 13 views)
+2026-11-30 10:38:38 feats_dlcs_vjepa2 exit 0
+2026-11-30 10:40:38 feats_dlcs_videomaev2 start
+2026-11-30 10:56:13 feats dlcs videomaev2 done (2487 blocks, 13 views)
+2026-11-30 10:56:15 feats_dlcs_videomaev2 exit 0
+2026-11-30 10:58:15 render_dlcs start
+2026-11-30 10:58:15 render_dlcs start: 9/9 chunks to do (variant full, modes fixed,adaptive, encoders videomae-base,vjepa2,videomaev2)
+2026-11-30 11:45:23 render_dlcs chunk 0-300 encoded (0.8 h)
+2026-11-30 12:08:42 render_dlcs chunk 300-600 encoded (1.2 h)
+2026-11-30 12:55:56 render_dlcs chunk 600-900 encoded (2.0 h)
+2026-11-30 13:19:02 render_dlcs chunk 900-1200 encoded (2.3 h)
+2026-11-30 14:16:24 render_dlcs chunk 1200-1500 encoded (3.3 h)
+2026-11-30 14:39:31 render_dlcs chunk 1500-1800 encoded (3.7 h)
+2026-11-30 15:02:40 render_dlcs chunk 1800-2100 encoded (4.1 h)
+2026-11-30 15:42:58 render_dlcs chunk 2100-2400 encoded (4.7 h)
+2026-11-30 15:49:51 render_dlcs chunk 2400-2487 encoded (4.9 h)
+2026-11-30 15:49:51 render_dlcs DONE
+2026-11-30 15:49:51 render_dlcs exit 0
+2026-11-30 15:49:51 probes_dlcs_planar_videomae-base start
+2026-11-30 15:52:47 probes_dlcs_planar_videomae-base done: V3 0.863
+2026-11-30 15:52:48 probes_dlcs_planar_videomae-base exit 0
+2026-11-30 15:52:48 probes_dlcs_rfixed_videomae-base start
+2026-11-30 15:56:47 probes_dlcs_rfixed_videomae-base done: V3 0.867
+2026-11-30 15:56:48 probes_dlcs_rfixed_videomae-base exit 0
+2026-11-30 15:56:48 probes_dlcs_radaptive_videomae-base start
+2026-11-30 15:59:33 probes_dlcs_radaptive_videomae-base done: V3 0.866
+2026-11-30 15:59:34 probes_dlcs_radaptive_videomae-base exit 0
+2026-11-30 15:59:34 probes_dlcs_planar_vjepa2 start
+2026-11-30 16:02:14 probes_dlcs_planar_vjepa2 done: V3 0.890
+2026-11-30 16:02:16 probes_dlcs_planar_vjepa2 exit 0
+2026-11-30 16:02:16 probes_dlcs_rfixed_vjepa2 start
+2026-11-30 16:05:14 probes_dlcs_rfixed_vjepa2 done: V3 0.875
+2026-11-30 16:05:15 probes_dlcs_rfixed_vjepa2 exit 0
+2026-11-30 16:05:15 probes_dlcs_radaptive_vjepa2 start
+2026-11-30 16:08:01 probes_dlcs_radaptive_vjepa2 done: V3 0.880
+2026-11-30 16:08:02 probes_dlcs_radaptive_vjepa2 exit 0
+2026-11-30 16:08:02 probes_dlcs_planar_videomaev2 start
+2026-11-30 16:10:39 probes_dlcs_planar_videomaev2 done: V3 0.832
+2026-11-30 16:10:41 probes_dlcs_planar_videomaev2 exit 0
+2026-11-30 16:10:41 probes_dlcs_rfixed_videomaev2 start
+2026-11-30 16:13:51 probes_dlcs_rfixed_videomaev2 done: V3 0.854
+2026-11-30 16:13:52 probes_dlcs_rfixed_videomaev2 exit 0
+2026-11-30 16:13:52 probes_dlcs_radaptive_videomaev2 start
+2026-11-30 16:16:52 probes_dlcs_radaptive_videomaev2 done: V3 0.862
+2026-11-30 16:16:53 probes_dlcs_radaptive_videomaev2 exit 0
+2026-11-30 16:16:53 A4 DLCS FEATURES AND PROBES DONE
+2026-11-30 16:18:53 planar_jpeg_luna25 start
+2026-11-30 16:26:08 dlcs_eval done (A4.4)
+2026-11-30 17:32:29 planar_ablation jpeg luna25 done (6163 blocks, 1.22 h)
+2026-11-30 17:32:31 planar_jpeg_luna25 exit 0
+2026-11-30 17:34:31 planar_jpeg_nlst start
+2026-11-30 18:29:07 planar_ablation jpeg nlst done (4519 blocks, 0.91 h)
+2026-11-30 18:29:20 planar_jpeg_nlst exit 0
+2026-11-30 18:29:20 probes_abl_jpeg start
+2026-11-30 18:32:15 probes_abl_jpeg done: V3 0.866
+2026-11-30 18:32:16 probes_abl_jpeg exit 0
+2026-11-30 18:34:16 planar_fade_luna25 start
+2026-11-30 18:35:30 ablation_eval done: jpeg +0.004
+2026-11-30 19:06:12 planar_ablation fade luna25 done (6163 blocks, 0.53 h)
+2026-11-30 19:06:13 planar_fade_luna25 exit 0
+2026-11-30 19:08:13 planar_fade_nlst start
+2026-11-30 19:31:38 planar_ablation fade nlst done (4519 blocks, 0.39 h)
+2026-11-30 19:31:40 planar_fade_nlst exit 0
+2026-11-30 19:31:40 probes_abl_fade start
+2026-11-30 19:35:11 probes_abl_fade done: V3 0.884
+2026-11-30 19:35:12 probes_abl_fade exit 0
+2026-11-30 19:37:13 render_luna25_unlit start
+2026-11-30 19:37:13 render_luna25_unlit start: 21/21 chunks to do (variant unlit, modes fixed, encoders videomae-base)
+2026-11-30 19:49:24 render_luna25_unlit chunk 0-300 encoded (0.2 h)
+2026-11-30 19:52:39 render_luna25_unlit chunk 300-600 encoded (0.3 h)
+2026-11-30 19:55:54 render_luna25_unlit chunk 600-900 encoded (0.3 h)
+2026-11-30 20:03:38 render_luna25_unlit chunk 900-1200 encoded (0.4 h)
+2026-11-30 20:09:18 render_luna25_unlit chunk 1200-1500 encoded (0.5 h)
+2026-11-30 20:14:18 render_luna25_unlit chunk 1500-1800 encoded (0.6 h)
+2026-11-30 20:20:16 render_luna25_unlit chunk 1800-2100 encoded (0.7 h)
+2026-11-30 20:26:26 render_luna25_unlit chunk 2100-2400 encoded (0.8 h)
+2026-11-30 20:33:18 render_luna25_unlit chunk 2400-2700 encoded (0.9 h)
+2026-11-30 20:36:53 render_luna25_unlit chunk 2700-3000 encoded (1.0 h)
+2026-11-30 20:43:41 render_luna25_unlit chunk 3000-3300 encoded (1.1 h)
+2026-11-30 20:47:37 render_luna25_unlit chunk 3300-3600 encoded (1.2 h)
+2026-11-30 20:56:37 render_luna25_unlit chunk 3600-3900 encoded (1.3 h)
+2026-11-30 20:58:51 render_luna25_unlit chunk 3900-4200 encoded (1.4 h)
+2026-11-30 21:09:09 render_luna25_unlit chunk 4200-4500 encoded (1.5 h)
+2026-11-30 21:11:59 render_luna25_unlit chunk 4500-4800 encoded (1.6 h)
+2026-11-30 21:19:12 render_luna25_unlit chunk 4800-5100 encoded (1.7 h)
+2026-11-30 21:23:12 render_luna25_unlit chunk 5100-5400 encoded (1.8 h)
+2026-11-30 21:29:52 render_luna25_unlit chunk 5400-5700 encoded (1.9 h)
+2026-11-30 21:33:17 render_luna25_unlit chunk 5700-6000 encoded (1.9 h)
+2026-11-30 21:35:25 render_luna25_unlit chunk 6000-6163 encoded (2.0 h)
+2026-11-30 21:35:25 render_luna25_unlit DONE
+2026-11-30 21:35:25 render_luna25_unlit exit 0
+2026-11-30 21:37:26 render_nlst_unlit start
+2026-11-30 21:37:26 render_nlst_unlit start: 16/16 chunks to do (variant unlit, modes fixed, encoders videomae-base)
+2026-11-30 21:48:24 render_nlst_unlit chunk 0-300 encoded (0.2 h)
+2026-11-30 21:50:38 render_nlst_unlit chunk 300-600 encoded (0.2 h)
+2026-11-30 22:02:14 render_nlst_unlit chunk 600-900 encoded (0.4 h)
+2026-11-30 22:05:06 render_nlst_unlit chunk 900-1200 encoded (0.5 h)
+2026-11-30 22:12:38 render_nlst_unlit chunk 1200-1500 encoded (0.6 h)
+2026-11-30 22:17:16 render_nlst_unlit chunk 1500-1800 encoded (0.7 h)
+2026-11-30 22:24:40 render_nlst_unlit chunk 1800-2100 encoded (0.8 h)
+2026-11-30 22:30:06 render_nlst_unlit chunk 2100-2400 encoded (0.9 h)
+2026-11-30 22:37:05 render_nlst_unlit chunk 2400-2700 encoded (1.0 h)
+2026-11-30 22:42:42 render_nlst_unlit chunk 2700-3000 encoded (1.1 h)
+2026-11-30 22:49:42 render_nlst_unlit chunk 3000-3300 encoded (1.2 h)
+2026-11-30 22:55:52 render_nlst_unlit chunk 3300-3600 encoded (1.3 h)
+2026-11-30 23:03:59 render_nlst_unlit chunk 3600-3900 encoded (1.4 h)
+2026-11-30 23:09:12 render_nlst_unlit chunk 3900-4200 encoded (1.5 h)
+2026-11-30 23:16:44 render_nlst_unlit chunk 4200-4500 encoded (1.7 h)
+2026-11-30 23:17:05 render_nlst_unlit chunk 4500-4519 encoded (1.7 h)
+2026-11-30 23:17:05 render_nlst_unlit DONE
+2026-11-30 23:17:05 render_nlst_unlit exit 0
+2026-11-30 23:17:05 probes_abl_unlit start
+2026-11-30 23:21:19 probes_abl_unlit done: V3 0.862
+2026-11-30 23:21:20 probes_abl_unlit exit 0
+2026-11-30 23:23:20 render_luna25_half start
+2026-11-30 23:23:20 render_luna25_half start: 21/21 chunks to do (variant half, modes fixed, encoders videomae-base)
+2026-11-30 23:35:52 render_luna25_half chunk 0-300 encoded (0.2 h)
+2026-11-30 23:38:42 render_luna25_half chunk 300-600 encoded (0.3 h)
+2026-11-30 23:42:39 render_luna25_half chunk 600-900 encoded (0.3 h)
+2026-11-30 23:49:36 render_luna25_half chunk 900-1200 encoded (0.4 h)
+2026-11-30 23:55:55 render_luna25_half chunk 1200-1500 encoded (0.5 h)
+2026-12-01 00:00:22 render_luna25_half chunk 1500-1800 encoded (0.6 h)
+2026-12-01 00:06:59 render_luna25_half chunk 1800-2100 encoded (0.7 h)
+2026-12-01 00:12:25 render_luna25_half chunk 2100-2400 encoded (0.8 h)
+2026-12-01 00:20:03 render_luna25_half chunk 2400-2700 encoded (0.9 h)
+2026-12-01 00:23:00 render_luna25_half chunk 2700-3000 encoded (1.0 h)
+2026-12-01 00:30:19 render_luna25_half chunk 3000-3300 encoded (1.1 h)
+2026-12-01 00:33:45 render_luna25_half chunk 3300-3600 encoded (1.2 h)
+2026-12-01 00:43:12 render_luna25_half chunk 3600-3900 encoded (1.3 h)
+2026-12-01 00:45:25 render_luna25_half chunk 3900-4200 encoded (1.4 h)
+2026-12-01 00:55:39 render_luna25_half chunk 4200-4500 encoded (1.5 h)
+2026-12-01 00:58:29 render_luna25_half chunk 4500-4800 encoded (1.6 h)
+2026-12-01 01:05:44 render_luna25_half chunk 4800-5100 encoded (1.7 h)
+2026-12-01 01:09:44 render_luna25_half chunk 5100-5400 encoded (1.8 h)
+2026-12-01 01:16:25 render_luna25_half chunk 5400-5700 encoded (1.9 h)
+2026-12-01 01:19:49 render_luna25_half chunk 5700-6000 encoded (1.9 h)
+2026-12-01 01:21:57 render_luna25_half chunk 6000-6163 encoded (2.0 h)
+2026-12-01 01:21:57 render_luna25_half DONE
+2026-12-01 01:21:57 render_luna25_half exit 0
+2026-12-01 01:23:57 render_nlst_half start
+2026-12-01 01:23:57 render_nlst_half start: 16/16 chunks to do (variant half, modes fixed, encoders videomae-base)
+2026-12-01 01:34:55 render_nlst_half chunk 0-300 encoded (0.2 h)
+2026-12-01 01:37:09 render_nlst_half chunk 300-600 encoded (0.2 h)
+2026-12-01 01:48:44 render_nlst_half chunk 600-900 encoded (0.4 h)
+2026-12-01 01:51:37 render_nlst_half chunk 900-1200 encoded (0.5 h)
+2026-12-01 01:59:11 render_nlst_half chunk 1200-1500 encoded (0.6 h)
+2026-12-01 02:03:49 render_nlst_half chunk 1500-1800 encoded (0.7 h)
+2026-12-01 02:11:17 render_nlst_half chunk 1800-2100 encoded (0.8 h)
+2026-12-01 02:16:33 render_nlst_half chunk 2100-2400 encoded (0.9 h)
+2026-12-01 02:23:44 render_nlst_half chunk 2400-2700 encoded (1.0 h)
+2026-12-01 02:29:06 render_nlst_half chunk 2700-3000 encoded (1.1 h)
+2026-12-01 02:36:17 render_nlst_half chunk 3000-3300 encoded (1.2 h)
+2026-12-01 02:42:21 render_nlst_half chunk 3300-3600 encoded (1.3 h)
+2026-12-01 02:49:54 render_nlst_half chunk 3600-3900 encoded (1.4 h)
+2026-12-01 02:54:50 render_nlst_half chunk 3900-4200 encoded (1.5 h)
+2026-12-01 03:01:44 render_nlst_half chunk 4200-4500 encoded (1.6 h)
+2026-12-01 03:02:03 render_nlst_half chunk 4500-4519 encoded (1.6 h)
+2026-12-01 03:02:03 render_nlst_half DONE
+2026-12-01 03:02:03 render_nlst_half exit 0
+2026-12-01 03:02:03 probes_abl_half start
+2026-12-01 03:05:38 probes_abl_half done: V3 0.851
+2026-12-01 03:05:39 probes_abl_half exit 0
+2026-12-01 03:07:39 render_luna25_nofade start
+2026-12-01 03:07:39 render_luna25_nofade start: 21/21 chunks to do (variant nofade, modes fixed, encoders videomae-base)
+2026-12-01 03:41:36 render_luna25_nofade chunk 0-300 encoded (0.6 h)
+2026-12-01 03:44:51 render_luna25_nofade chunk 300-600 encoded (0.6 h)
+2026-12-01 04:07:46 render_luna25_nofade chunk 600-900 encoded (1.0 h)
+2026-12-01 04:15:31 render_luna25_nofade chunk 900-1200 encoded (1.1 h)
+2026-12-01 04:41:10 render_luna25_nofade chunk 1200-1500 encoded (1.6 h)
+2026-12-01 04:48:18 render_luna25_nofade chunk 1500-1800 encoded (1.7 h)
+2026-12-01 05:13:24 render_luna25_nofade chunk 1800-2100 encoded (2.1 h)
+2026-12-01 05:20:47 render_luna25_nofade chunk 2100-2400 encoded (2.2 h)
+2026-12-01 05:47:15 render_luna25_nofade chunk 2400-2700 encoded (2.7 h)
+2026-12-01 05:52:34 render_luna25_nofade chunk 2700-3000 encoded (2.7 h)
+2026-12-01 06:18:39 render_luna25_nofade chunk 3000-3300 encoded (3.2 h)
+2026-12-01 06:25:16 render_luna25_nofade chunk 3300-3600 encoded (3.3 h)
+2026-12-01 06:53:40 render_luna25_nofade chunk 3600-3900 encoded (3.8 h)
+2026-12-01 06:58:15 render_luna25_nofade chunk 3900-4200 encoded (3.8 h)
+2026-12-01 07:26:20 render_luna25_nofade chunk 4200-4500 encoded (4.3 h)
+2026-12-01 07:28:34 render_luna25_nofade chunk 4500-4800 encoded (4.3 h)
+2026-12-01 08:04:09 render_luna25_nofade chunk 4800-5100 encoded (4.9 h)
+2026-12-01 08:07:23 render_luna25_nofade chunk 5100-5400 encoded (5.0 h)
+2026-12-01 08:29:57 render_luna25_nofade chunk 5400-5700 encoded (5.4 h)
+2026-12-01 08:38:12 render_luna25_nofade chunk 5700-6000 encoded (5.5 h)
+2026-12-01 08:43:50 render_luna25_nofade chunk 6000-6163 encoded (5.6 h)
+2026-12-01 08:43:50 render_luna25_nofade DONE
+2026-12-01 08:43:50 render_luna25_nofade exit 0
+2026-12-01 08:45:50 render_nlst_nofade start
+2026-12-01 08:45:50 render_nlst_nofade start: 16/16 chunks to do (variant nofade, modes fixed, encoders videomae-base)
+2026-12-01 09:19:07 render_nlst_nofade chunk 0-300 encoded (0.6 h)
+2026-12-01 09:21:22 render_nlst_nofade chunk 300-600 encoded (0.6 h)
+2026-12-01 09:55:57 render_nlst_nofade chunk 600-900 encoded (1.2 h)
+2026-12-01 09:59:11 render_nlst_nofade chunk 900-1200 encoded (1.2 h)
+2026-12-01 10:26:49 render_nlst_nofade chunk 1200-1500 encoded (1.7 h)
+2026-12-01 10:32:53 render_nlst_nofade chunk 1500-1800 encoded (1.8 h)
+2026-12-01 11:00:40 render_nlst_nofade chunk 1800-2100 encoded (2.2 h)
+2026-12-01 11:07:18 render_nlst_nofade chunk 2100-2400 encoded (2.4 h)
+2026-12-01 11:34:19 render_nlst_nofade chunk 2400-2700 encoded (2.8 h)
+2026-12-01 11:41:14 render_nlst_nofade chunk 2700-3000 encoded (2.9 h)
+2026-12-01 12:08:26 render_nlst_nofade chunk 3000-3300 encoded (3.4 h)
+2026-12-01 12:16:20 render_nlst_nofade chunk 3300-3600 encoded (3.5 h)
+2026-12-01 12:41:24 render_nlst_nofade chunk 3600-3900 encoded (3.9 h)
+2026-12-01 12:52:06 render_nlst_nofade chunk 3900-4200 encoded (4.1 h)
+2026-12-01 13:07:45 render_nlst_nofade chunk 4200-4500 encoded (4.4 h)
+2026-12-01 13:08:04 render_nlst_nofade chunk 4500-4519 encoded (4.4 h)
+2026-12-01 13:08:04 render_nlst_nofade DONE
+2026-12-01 13:08:04 render_nlst_nofade exit 0
+2026-12-01 13:08:04 probes_abl_nofade start
+2026-12-01 13:10:44 probes_abl_nofade done: V3 0.852
+2026-12-01 13:10:45 probes_abl_nofade exit 0
+2026-12-01 13:10:45 A4 GPU QUEUE DONE
+2026-12-01 13:19:56 ablation_eval done: jpeg +0.004, fade +0.019, unlit +0.006, half -0.004, nofade -0.016
+2026-12-01 13:28:05 a6_gpu queued
+2026-12-01 14:40:05 a6_gpu start
+2026-12-01 14:53:06 planar_ablation fade dlcs done (2487 blocks, 0.21 h)
+2026-12-01 14:56:40 probes_dlcs_abl_fade done: V3 0.884
+2026-12-01 14:56:41 A6 GPU DONE
+2026-12-01 16:11:17 planar_ablation fadefixed dlcs videomae-base,vjepa2,videomaev2 done (16 blocks, 0.01 h)
+2026-12-01 16:12:54 raycast_encode dlcs done (20 nodules, 0.02 h this run)
+2026-12-01 16:13:50 planar_ablation fade dlcs videomae-base done (16 blocks, 0.00 h)
+2026-12-01 16:16:49 a7_gpu queue launched
+2026-12-01 16:18:49 a7_pfr_luna25 start
+2026-12-01 16:56:42 a7_rsplits done: R1_nlst_fixed_videomae-base +0.013±0.001, R1_nlst_adaptive_videomae-base +0.018±0.002, R1_nlst_fixed_vjepa2 +0.012±0.003, R1_nlst_adaptive_vjepa2 +0.006±0.001, R1_nlst_fixed_videomaev2 +0.060±0.002, R1_nlst_adaptive_videomaev2 +0.058±0.002
+2026-12-01 20:09:25 planar_ablation fadefixed luna25 videomae-base,vjepa2,videomaev2 done (6163 blocks, 3.83 h)
+2026-12-01 20:09:29 a7_pfr_luna25 exit 0
+2026-12-01 20:11:29 a7_pfr_nlst start
+2026-12-01 22:58:57 planar_ablation fadefixed nlst videomae-base,vjepa2,videomaev2 done (4519 blocks, 2.78 h)
+2026-12-01 22:58:58 a7_pfr_nlst exit 0
+2026-12-01 23:00:58 a7_pfr_dlcs start
+2026-12-02 00:32:24 planar_ablation fadefixed dlcs videomae-base,vjepa2,videomaev2 done (2487 blocks, 1.52 h)
+2026-12-02 00:32:25 a7_pfr_dlcs exit 0
+2026-12-02 00:32:25 probes_a7_pfr_videomae-base start
+2026-12-02 00:35:56 probes_a7_pfr_videomae-base done: V3 0.884
+2026-12-02 00:35:57 probes_a7_pfr_videomae-base exit 0
+2026-12-02 00:35:57 probes_a7_pfr_vjepa2 start
+2026-12-02 00:38:46 probes_a7_pfr_vjepa2 done: V3 0.894
+2026-12-02 00:38:47 probes_a7_pfr_vjepa2 exit 0
+2026-12-02 00:38:47 probes_a7_pfr_videomaev2 start
+2026-12-02 00:41:14 probes_a7_pfr_videomaev2 done: V3 0.875
+2026-12-02 00:41:15 probes_a7_pfr_videomaev2 exit 0
+2026-12-02 00:41:15 A7 pfr DONE
+2026-12-02 00:43:15 a7_pfade_luna25 start
+2026-12-02 04:04:19 planar_ablation fade luna25 vjepa2,videomaev2 done (6163 blocks, 3.35 h)
+2026-12-02 04:04:20 a7_pfade_luna25 exit 0
+2026-12-02 04:06:20 a7_pfade_nlst start
+2026-12-02 06:33:57 planar_ablation fade nlst vjepa2,videomaev2 done (4519 blocks, 2.46 h)
+2026-12-02 06:33:59 a7_pfade_nlst exit 0
+2026-12-02 06:35:59 a7_pfade_dlcs start
+2026-12-02 07:57:07 planar_ablation fade dlcs vjepa2,videomaev2 done (2487 blocks, 1.35 h)
+2026-12-02 07:57:08 a7_pfade_dlcs exit 0
+2026-12-02 07:57:08 probes_a7_pfade_vjepa2 start
+2026-12-02 08:00:14 probes_a7_pfade_vjepa2 done: V3 0.888
+2026-12-02 08:00:15 probes_a7_pfade_vjepa2 exit 0
+2026-12-02 08:00:15 probes_a7_pfade_videomaev2 start
+2026-12-02 08:02:55 probes_a7_pfade_videomaev2 done: V3 0.874
+2026-12-02 08:02:56 probes_a7_pfade_videomaev2 exit 0
+2026-12-02 08:02:56 A7 planar fade DONE
+2026-12-02 08:04:56 a7_rc_luna25 start
+2026-12-02 15:14:46 raycast_encode luna25 done (6163 nodules, 7.16 h this run)
+2026-12-02 15:14:51 a7_rc_luna25 exit 0
+2026-12-02 15:16:51 a7_rc_nlst start
+2026-12-02 20:40:15 raycast_encode nlst done (4519 nodules, 5.37 h this run)
+2026-12-02 20:40:16 a7_rc_nlst exit 0
+2026-12-02 20:42:16 a7_rc_dlcs start
+2026-12-02 23:28:27 raycast_encode dlcs done (2487 nodules, 2.77 h this run)
+2026-12-02 23:28:28 a7_rc_dlcs exit 0
+2026-12-02 23:28:28 probes_a7_rc_videomae-base start
+2026-12-02 23:31:43 probes_a7_rc_videomae-base done: V3 0.869
+2026-12-02 23:31:44 probes_a7_rc_videomae-base exit 0
+2026-12-02 23:31:44 probes_a7_rc_vjepa2 start
+2026-12-02 23:34:42 probes_a7_rc_vjepa2 done: V3 0.880
+2026-12-02 23:34:43 probes_a7_rc_vjepa2 exit 0
+2026-12-02 23:34:43 probes_a7_rc_videomaev2 start
+2026-12-02 23:37:11 probes_a7_rc_videomaev2 done: V3 0.865
+2026-12-02 23:37:12 probes_a7_rc_videomaev2 exit 0
+2026-12-02 23:37:12 A7 raycast DONE
+2026-12-02 23:39:12 a7_rfr_luna25 start
+2026-12-02 23:39:12 render_luna25_fixedr start: 21/21 chunks to do (variant fixedr, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-03 00:00:48 render_luna25_fixedr chunk 0-300 encoded (0.4 h)
+2026-12-03 00:12:28 render_luna25_fixedr chunk 300-600 encoded (0.6 h)
+2026-12-03 00:24:10 render_luna25_fixedr chunk 600-900 encoded (0.7 h)
+2026-12-03 00:42:38 render_luna25_fixedr chunk 900-1200 encoded (1.1 h)
+2026-12-03 00:54:19 render_luna25_fixedr chunk 1200-1500 encoded (1.3 h)
+2026-12-03 01:12:34 render_luna25_fixedr chunk 1500-1800 encoded (1.6 h)
+2026-12-03 01:24:14 render_luna25_fixedr chunk 1800-2100 encoded (1.8 h)
+2026-12-03 01:43:06 render_luna25_fixedr chunk 2100-2400 encoded (2.1 h)
+2026-12-03 01:54:47 render_luna25_fixedr chunk 2400-2700 encoded (2.3 h)
+2026-12-03 02:12:58 render_luna25_fixedr chunk 2700-3000 encoded (2.6 h)
+2026-12-03 02:24:39 render_luna25_fixedr chunk 3000-3300 encoded (2.8 h)
+2026-12-03 02:43:16 render_luna25_fixedr chunk 3300-3600 encoded (3.1 h)
+2026-12-03 02:54:57 render_luna25_fixedr chunk 3600-3900 encoded (3.3 h)
+2026-12-03 03:13:17 render_luna25_fixedr chunk 3900-4200 encoded (3.6 h)
+2026-12-03 03:24:59 render_luna25_fixedr chunk 4200-4500 encoded (3.8 h)
+2026-12-03 03:43:22 render_luna25_fixedr chunk 4500-4800 encoded (4.1 h)
+2026-12-03 03:55:04 render_luna25_fixedr chunk 4800-5100 encoded (4.3 h)
+2026-12-03 04:13:26 render_luna25_fixedr chunk 5100-5400 encoded (4.6 h)
+2026-12-03 04:25:09 render_luna25_fixedr chunk 5400-5700 encoded (4.8 h)
+2026-12-03 04:42:45 render_luna25_fixedr chunk 5700-6000 encoded (5.1 h)
+2026-12-03 04:49:13 render_luna25_fixedr chunk 6000-6163 encoded (5.2 h)
+2026-12-03 04:49:13 render_luna25_fixedr DONE
+2026-12-03 04:49:13 a7_rfr_luna25 exit 0
+2026-12-03 04:51:13 a7_rfr_nlst start
+2026-12-03 04:51:13 render_nlst_fixedr start: 16/16 chunks to do (variant fixedr, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-03 05:09:50 render_nlst_fixedr chunk 0-300 encoded (0.3 h)
+2026-12-03 05:21:33 render_nlst_fixedr chunk 300-600 encoded (0.5 h)
+2026-12-03 05:40:09 render_nlst_fixedr chunk 600-900 encoded (0.8 h)
+2026-12-03 05:51:50 render_nlst_fixedr chunk 900-1200 encoded (1.0 h)
+2026-12-03 06:13:34 render_nlst_fixedr chunk 1200-1500 encoded (1.4 h)
+2026-12-03 06:25:16 render_nlst_fixedr chunk 1500-1800 encoded (1.6 h)
+2026-12-03 06:36:58 render_nlst_fixedr chunk 1800-2100 encoded (1.8 h)
+2026-12-03 06:55:45 render_nlst_fixedr chunk 2100-2400 encoded (2.1 h)
+2026-12-03 07:07:27 render_nlst_fixedr chunk 2400-2700 encoded (2.3 h)
+2026-12-03 07:26:09 render_nlst_fixedr chunk 2700-3000 encoded (2.6 h)
+2026-12-03 07:37:50 render_nlst_fixedr chunk 3000-3300 encoded (2.8 h)
+2026-12-03 07:56:50 render_nlst_fixedr chunk 3300-3600 encoded (3.1 h)
+2026-12-03 08:08:31 render_nlst_fixedr chunk 3600-3900 encoded (3.3 h)
+2026-12-03 08:27:29 render_nlst_fixedr chunk 3900-4200 encoded (3.6 h)
+2026-12-03 08:39:10 render_nlst_fixedr chunk 4200-4500 encoded (3.8 h)
+2026-12-03 08:40:37 render_nlst_fixedr chunk 4500-4519 encoded (3.8 h)
+2026-12-03 08:40:37 render_nlst_fixedr DONE
+2026-12-03 08:40:37 a7_rfr_nlst exit 0
+2026-12-03 08:42:37 a7_rfr_dlcs start
+2026-12-03 08:42:37 render_dlcs_fixedr start: 9/9 chunks to do (variant fixedr, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-03 09:01:20 render_dlcs_fixedr chunk 0-300 encoded (0.3 h)
+2026-12-03 09:13:01 render_dlcs_fixedr chunk 300-600 encoded (0.5 h)
+2026-12-03 09:31:51 render_dlcs_fixedr chunk 600-900 encoded (0.8 h)
+2026-12-03 09:43:32 render_dlcs_fixedr chunk 900-1200 encoded (1.0 h)
+2026-12-03 10:02:23 render_dlcs_fixedr chunk 1200-1500 encoded (1.3 h)
+2026-12-03 10:14:04 render_dlcs_fixedr chunk 1500-1800 encoded (1.5 h)
+2026-12-03 10:32:39 render_dlcs_fixedr chunk 1800-2100 encoded (1.8 h)
+2026-12-03 10:44:20 render_dlcs_fixedr chunk 2100-2400 encoded (2.0 h)
+2026-12-03 10:49:30 render_dlcs_fixedr chunk 2400-2487 encoded (2.1 h)
+2026-12-03 10:49:30 render_dlcs_fixedr DONE
+2026-12-03 10:49:30 a7_rfr_dlcs exit 0
+2026-12-03 10:49:30 probes_a7_rfr_videomae-base start
+2026-12-03 10:52:33 probes_a7_rfr_videomae-base done: V3 0.865
+2026-12-03 10:52:34 probes_a7_rfr_videomae-base exit 0
+2026-12-03 10:52:34 probes_a7_rfr_vjepa2 start
+2026-12-03 10:55:35 probes_a7_rfr_vjepa2 done: V3 0.873
+2026-12-03 10:55:36 probes_a7_rfr_vjepa2 exit 0
+2026-12-03 10:55:36 probes_a7_rfr_videomaev2 start
+2026-12-03 10:58:03 probes_a7_rfr_videomaev2 done: V3 0.849
+2026-12-03 10:58:04 probes_a7_rfr_videomaev2 exit 0
+2026-12-03 10:58:04 A7 rendered fixed-radius DONE
+2026-12-03 11:00:04 a7_rnf_luna25 start
+2026-12-03 11:00:04 render_luna25_nofade7 start: 21/21 chunks to do (variant nofade, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-03 11:51:57 render_luna25_nofade7 chunk 0-300 encoded (0.9 h)
+2026-12-03 12:06:58 render_luna25_nofade7 chunk 300-600 encoded (1.1 h)
+2026-12-03 12:18:40 render_luna25_nofade7 chunk 600-900 encoded (1.3 h)
+2026-12-03 12:59:16 render_luna25_nofade7 chunk 900-1200 encoded (2.0 h)
+2026-12-03 13:10:55 render_luna25_nofade7 chunk 1200-1500 encoded (2.2 h)
+2026-12-03 14:01:53 render_luna25_nofade7 chunk 1500-1800 encoded (3.0 h)
+2026-12-03 14:18:01 render_luna25_nofade7 chunk 1800-2100 encoded (3.3 h)
+2026-12-03 14:29:41 render_luna25_nofade7 chunk 2100-2400 encoded (3.5 h)
+2026-12-03 15:21:38 render_luna25_nofade7 chunk 2400-2700 encoded (4.4 h)
+2026-12-03 15:36:33 render_luna25_nofade7 chunk 2700-3000 encoded (4.6 h)
+2026-12-03 15:48:13 render_luna25_nofade7 chunk 3000-3300 encoded (4.8 h)
+2026-12-03 16:30:58 render_luna25_nofade7 chunk 3300-3600 encoded (5.5 h)
+2026-12-03 16:42:39 render_luna25_nofade7 chunk 3600-3900 encoded (5.7 h)
+2026-12-03 17:24:36 render_luna25_nofade7 chunk 3900-4200 encoded (6.4 h)
+2026-12-03 17:36:17 render_luna25_nofade7 chunk 4200-4500 encoded (6.6 h)
+2026-12-03 18:17:48 render_luna25_nofade7 chunk 4500-4800 encoded (7.3 h)
+2026-12-03 18:29:30 render_luna25_nofade7 chunk 4800-5100 encoded (7.5 h)
+2026-12-03 19:20:01 render_luna25_nofade7 chunk 5100-5400 encoded (8.3 h)
+2026-12-03 19:35:38 render_luna25_nofade7 chunk 5400-5700 encoded (8.6 h)
+2026-12-03 19:47:19 render_luna25_nofade7 chunk 5700-6000 encoded (8.8 h)
+2026-12-03 20:02:52 render_luna25_nofade7 chunk 6000-6163 encoded (9.0 h)
+2026-12-03 20:02:52 render_luna25_nofade7 DONE
+2026-12-03 20:02:52 a7_rnf_luna25 exit 0
+2026-12-03 20:04:52 a7_rnf_nlst start
+2026-12-03 20:04:52 render_nlst_nofade7 start: 16/16 chunks to do (variant nofade, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-03 20:47:41 render_nlst_nofade7 chunk 0-300 encoded (0.7 h)
+2026-12-03 20:59:23 render_nlst_nofade7 chunk 300-600 encoded (0.9 h)
+2026-12-03 21:51:41 render_nlst_nofade7 chunk 600-900 encoded (1.8 h)
+2026-12-03 22:09:11 render_nlst_nofade7 chunk 900-1200 encoded (2.1 h)
+2026-12-03 22:20:54 render_nlst_nofade7 chunk 1200-1500 encoded (2.3 h)
+2026-12-03 23:03:36 render_nlst_nofade7 chunk 1500-1800 encoded (3.0 h)
+2026-12-03 23:15:16 render_nlst_nofade7 chunk 1800-2100 encoded (3.2 h)
+2026-12-04 00:08:10 render_nlst_nofade7 chunk 2100-2400 encoded (4.1 h)
+2026-12-04 00:24:44 render_nlst_nofade7 chunk 2400-2700 encoded (4.3 h)
+2026-12-04 00:36:25 render_nlst_nofade7 chunk 2700-3000 encoded (4.5 h)
+2026-12-04 01:19:44 render_nlst_nofade7 chunk 3000-3300 encoded (5.2 h)
+2026-12-04 01:31:25 render_nlst_nofade7 chunk 3300-3600 encoded (5.4 h)
+2026-12-04 02:14:19 render_nlst_nofade7 chunk 3600-3900 encoded (6.2 h)
+2026-12-04 02:26:01 render_nlst_nofade7 chunk 3900-4200 encoded (6.4 h)
+2026-12-04 02:57:26 render_nlst_nofade7 chunk 4200-4500 encoded (6.9 h)
+2026-12-04 02:58:27 render_nlst_nofade7 chunk 4500-4519 encoded (6.9 h)
+2026-12-04 02:58:27 render_nlst_nofade7 DONE
+2026-12-04 02:58:27 a7_rnf_nlst exit 0
+2026-12-04 03:00:27 a7_rnf_dlcs start
+2026-12-04 03:00:27 render_dlcs_nofade7 start: 9/9 chunks to do (variant nofade, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-04 03:58:21 render_dlcs_nofade7 chunk 0-300 encoded (1.0 h)
+2026-12-04 04:16:36 render_dlcs_nofade7 chunk 300-600 encoded (1.3 h)
+2026-12-04 04:28:18 render_dlcs_nofade7 chunk 600-900 encoded (1.5 h)
+2026-12-04 05:25:09 render_dlcs_nofade7 chunk 900-1200 encoded (2.4 h)
+2026-12-04 05:43:13 render_dlcs_nofade7 chunk 1200-1500 encoded (2.7 h)
+2026-12-04 05:54:56 render_dlcs_nofade7 chunk 1500-1800 encoded (2.9 h)
+2026-12-04 06:41:12 render_dlcs_nofade7 chunk 1800-2100 encoded (3.7 h)
+2026-12-04 06:52:58 render_dlcs_nofade7 chunk 2100-2400 encoded (3.9 h)
+2026-12-04 07:02:18 render_dlcs_nofade7 chunk 2400-2487 encoded (4.0 h)
+2026-12-04 07:02:18 render_dlcs_nofade7 DONE
+2026-12-04 07:02:18 a7_rnf_dlcs exit 0
+2026-12-04 07:02:18 probes_a7_rnf_videomae-base start
+2026-12-04 07:05:59 probes_a7_rnf_videomae-base done: V3 0.852
+2026-12-04 07:06:00 probes_a7_rnf_videomae-base exit 0
+2026-12-04 07:06:00 probes_a7_rnf_vjepa2 start
+2026-12-04 07:08:46 probes_a7_rnf_vjepa2 done: V3 0.878
+2026-12-04 07:08:47 probes_a7_rnf_vjepa2 exit 0
+2026-12-04 07:08:47 probes_a7_rnf_videomaev2 start
+2026-12-04 07:11:04 probes_a7_rnf_videomaev2 done: V3 0.866
+2026-12-04 07:11:05 probes_a7_rnf_videomaev2 exit 0
+2026-12-04 07:11:05 A7 rendered no-fade DONE
+2026-12-04 07:13:05 a7_rep1_nlst start
+2026-12-04 07:13:05 render_nlst_rep1 start: 16/16 chunks to do (variant full, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-04 07:33:32 render_nlst_rep1 chunk 0-300 encoded (0.3 h)
+2026-12-04 07:45:13 render_nlst_rep1 chunk 300-600 encoded (0.5 h)
+2026-12-04 08:05:39 render_nlst_rep1 chunk 600-900 encoded (0.9 h)
+2026-12-04 08:17:20 render_nlst_rep1 chunk 900-1200 encoded (1.1 h)
+2026-12-04 08:42:36 render_nlst_rep1 chunk 1200-1500 encoded (1.5 h)
+2026-12-04 08:54:17 render_nlst_rep1 chunk 1500-1800 encoded (1.7 h)
+2026-12-04 09:05:58 render_nlst_rep1 chunk 1800-2100 encoded (1.9 h)
+2026-12-04 09:31:29 render_nlst_rep1 chunk 2100-2400 encoded (2.3 h)
+2026-12-04 09:43:10 render_nlst_rep1 chunk 2400-2700 encoded (2.5 h)
+2026-12-04 09:54:50 render_nlst_rep1 chunk 2700-3000 encoded (2.7 h)
+2026-12-04 10:16:15 render_nlst_rep1 chunk 3000-3300 encoded (3.1 h)
+2026-12-04 10:27:56 render_nlst_rep1 chunk 3300-3600 encoded (3.2 h)
+2026-12-04 10:55:05 render_nlst_rep1 chunk 3600-3900 encoded (3.7 h)
+2026-12-04 11:06:45 render_nlst_rep1 chunk 3900-4200 encoded (3.9 h)
+2026-12-04 11:18:27 render_nlst_rep1 chunk 4200-4500 encoded (4.1 h)
+2026-12-04 11:19:53 render_nlst_rep1 chunk 4500-4519 encoded (4.1 h)
+2026-12-04 11:19:53 render_nlst_rep1 DONE
+2026-12-04 11:19:53 a7_rep1_nlst exit 0
+2026-12-04 11:21:53 a7_rep1_dlcs start
+2026-12-04 11:21:53 render_dlcs_rep1 start: 9/9 chunks to do (variant full, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-04 11:44:58 render_dlcs_rep1 chunk 0-300 encoded (0.4 h)
+2026-12-04 11:56:39 render_dlcs_rep1 chunk 300-600 encoded (0.6 h)
+2026-12-04 12:08:19 render_dlcs_rep1 chunk 600-900 encoded (0.8 h)
+2026-12-04 12:28:30 render_dlcs_rep1 chunk 900-1200 encoded (1.1 h)
+2026-12-04 12:40:11 render_dlcs_rep1 chunk 1200-1500 encoded (1.3 h)
+2026-12-04 13:03:00 render_dlcs_rep1 chunk 1500-1800 encoded (1.7 h)
+2026-12-04 13:14:41 render_dlcs_rep1 chunk 1800-2100 encoded (1.9 h)
+2026-12-04 13:26:21 render_dlcs_rep1 chunk 2100-2400 encoded (2.1 h)
+2026-12-04 13:31:45 render_dlcs_rep1 chunk 2400-2487 encoded (2.2 h)
+2026-12-04 13:31:45 render_dlcs_rep1 DONE
+2026-12-04 13:31:45 a7_rep1_dlcs exit 0
+2026-12-04 13:33:45 a7_rep2_nlst start
+2026-12-04 13:33:45 render_nlst_rep2 start: 16/16 chunks to do (variant full, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-04 13:54:08 render_nlst_rep2 chunk 0-300 encoded (0.3 h)
+2026-12-04 14:05:49 render_nlst_rep2 chunk 300-600 encoded (0.5 h)
+2026-12-04 14:30:55 render_nlst_rep2 chunk 600-900 encoded (1.0 h)
+2026-12-04 14:42:36 render_nlst_rep2 chunk 900-1200 encoded (1.1 h)
+2026-12-04 14:54:17 render_nlst_rep2 chunk 1200-1500 encoded (1.3 h)
+2026-12-04 15:19:12 render_nlst_rep2 chunk 1500-1800 encoded (1.8 h)
+2026-12-04 15:30:53 render_nlst_rep2 chunk 1800-2100 encoded (2.0 h)
+2026-12-04 15:42:35 render_nlst_rep2 chunk 2100-2400 encoded (2.1 h)
+2026-12-04 16:03:37 render_nlst_rep2 chunk 2400-2700 encoded (2.5 h)
+2026-12-04 16:15:18 render_nlst_rep2 chunk 2700-3000 encoded (2.7 h)
+2026-12-04 16:36:42 render_nlst_rep2 chunk 3000-3300 encoded (3.0 h)
+2026-12-04 16:48:23 render_nlst_rep2 chunk 3300-3600 encoded (3.2 h)
+2026-12-04 17:15:33 render_nlst_rep2 chunk 3600-3900 encoded (3.7 h)
+2026-12-04 17:27:16 render_nlst_rep2 chunk 3900-4200 encoded (3.9 h)
+2026-12-04 17:38:57 render_nlst_rep2 chunk 4200-4500 encoded (4.1 h)
+2026-12-04 17:40:23 render_nlst_rep2 chunk 4500-4519 encoded (4.1 h)
+2026-12-04 17:40:23 render_nlst_rep2 DONE
+2026-12-04 17:40:23 a7_rep2_nlst exit 0
+2026-12-04 17:42:23 a7_rep2_dlcs start
+2026-12-04 17:42:23 render_dlcs_rep2 start: 9/9 chunks to do (variant full, modes fixed, encoders videomae-base,vjepa2,videomaev2)
+2026-12-04 18:05:28 render_dlcs_rep2 chunk 0-300 encoded (0.4 h)
+2026-12-04 18:17:09 render_dlcs_rep2 chunk 300-600 encoded (0.6 h)
+2026-12-04 18:28:50 render_dlcs_rep2 chunk 600-900 encoded (0.8 h)
+2026-12-04 18:49:00 render_dlcs_rep2 chunk 900-1200 encoded (1.1 h)
+2026-12-04 19:00:41 render_dlcs_rep2 chunk 1200-1500 encoded (1.3 h)
+2026-12-04 19:23:29 render_dlcs_rep2 chunk 1500-1800 encoded (1.7 h)
+2026-12-04 19:35:10 render_dlcs_rep2 chunk 1800-2100 encoded (1.9 h)
+2026-12-04 19:46:50 render_dlcs_rep2 chunk 2100-2400 encoded (2.1 h)
+2026-12-04 19:52:10 render_dlcs_rep2 chunk 2400-2487 encoded (2.2 h)
+2026-12-04 19:52:10 render_dlcs_rep2 DONE
+2026-12-04 19:52:10 a7_rep2_dlcs exit 0
+2026-12-04 19:52:10 a7_rep_scores start
+2026-12-04 19:56:01 a7_rep_scores videomae-base: refit check 0.0e+00, C [0.03, 0.03, 0.01, 0.1, 0.03]
+2026-12-04 19:59:39 a7_rep_scores vjepa2: refit check 0.0e+00, C [0.01, 0.01, 0.003, 0.01, 0.01]
+2026-12-04 20:02:10 a7_rep_scores videomaev2: refit check 0.0e+00, C [0.003, 0.003, 0.001, 0.001, 0.003]
+2026-12-04 20:02:11 a7_rep_scores exit 0
+2026-12-04 20:02:11 A7 repeats DONE
+2026-12-04 20:02:11 a7_eval start
+2026-12-04 20:23:10 a7_eval done: F7a_nlst rfr-planar_videomae-base=+0.006 rfr-planar_vjepa2=+0.008 rfr-planar_videomaev2=+0.045 pfr-planar_videomae-base=+0.024 pfr-planar_vjepa2=+0.017 pfr-planar_videomaev2=+0.041, F7b_nlst rc-rendered_videomae-base=-0.003 rc-rendered_vjepa2=-0.001 rc-rendered_videomaev2=-0.006, F7c_nlst planar_fade-planar_vjepa2=+0.019 planar_fade-planar_videomaev2=+0.040 rnf-rendered_vjepa2=-0.013 rnf-rendered_videomaev2=-0.025, F7a_dlcs rfr-planar_videomae-base=-0.020 rfr-planar_vjepa2=-0.038 rfr-planar_videomaev2=-0.015 pfr-planar_videomae-base=-0.004 pfr-planar_vjepa2=+0.002 pfr-planar_videomaev2=+0.019, F7b_dlcs rc-rendered_videomae-base=-0.006 rc-rendered_vjepa2=+0.007 rc-rendered_videomaev2=+0.003, F7c_dlcs planar_fade-planar_videomae-base=-0.015 planar_fade-planar_vjepa2=-0.005 planar_fade-planar_videomaev2=+0.015 rnf-rendered_videomae-base=-0.011 rnf-rendered_vjepa2=-0.008 rnf-rendered_videomaev2=-0.002
+2026-12-04 20:23:11 a7_eval exit 0
+2026-12-04 20:23:11 A7 GPU QUEUE DONE
