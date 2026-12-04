@@ -419,6 +419,50 @@ for k in ("pl_vm", "pl_vj", "pl_v2"): V[f"x_{k}_add_e"] = f"{X[k]['added_over_lr
 V["n_holm_sig_nlst"] = w(sum(A3[x] < 0.05 for x in A3)); V["N_holm_sig_nlst"] = V["n_holm_sig_nlst"].capitalize()
 V["dl_pl_min"] = f3(min(DL["participant_level"]["auc"][f"planar_{e}"]["est"] for e in EC_)); V["dl_pl_max"] = f3(max(DL["participant_level"]["auc"][f"planar_{e}"]["est"] for e in EC_))
 
+# ---------------------------------------------------------------- amendment A7 (post hoc; results/a7.json, a7_rsplits.json, a7_dlcs_strata.json)
+A7 = J("a7.json"); A7F = A7["families"]; ENS = (("videomae-base", "vm"), ("vjepa2", "vj"), ("videomaev2", "v2"))
+def a7get(fam, key): return A7F[fam][key]
+V["a7_n_nod"] = n(A7["n"]["nlst_nodules"])
+for st in ("nlst", "dlcs"):
+    for e, sh in ENS:
+        for c, key in (("rfr", f"rfr-planar_{e}"), ("pfr", f"pfr-planar_{e}")):
+            d = a7get(f"F7a_{st}", key); V[f"a7_{c}_{st}_{sh}"] = cis(d); V[f"a7c_{c}_{st}_{sh}"] = cisc(d) + ("*" if d["p_holm"] < 0.05 else "")
+            V[f"a7h_{c}_{st}_{sh}"] = P(d["p_holm"])
+        d = a7get(f"F7b_{st}", f"rc-rendered_{e}"); V[f"a7_rc_{st}_{sh}"] = cis(d); V[f"a7c_rc_{st}_{sh}"] = cisc(d) + ("*" if d["p_holm"] < 0.05 else "")
+        for c, key in (("pfd", f"planar_fade-planar_{e}"), ("rnf", f"rnf-rendered_{e}")):
+            if key in A7F[f"F7c_{st}"]:
+                d = A7F[f"F7c_{st}"][key]; V[f"a7_{c}_{st}_{sh}"] = cis(d); V[f"a7c_{c}_{st}_{sh}"] = cisc(d) + ("*" if d["p_holm"] < 0.05 else "")
+# VideoMAE-base NLST fade ablations come from A4.3 (Table 5), marked with a dagger
+V["a7c_pfd_dlcs_vm"] = cisc(DF["diff"]) + "†"; V["a7c_pfd_nlst_vm"] = cisc(AB["ablations"]["fade"]["nlst"]["diff"]) + "†"; V["a7c_rnf_nlst_vm"] = cisc(AB["ablations"]["nofade"]["nlst"]["diff"]) + "†"
+def rng(fam, pre): xs = [A7F[fam][f"{pre}_{e}"]["est"] for e, _ in ENS if f"{pre}_{e}" in A7F[fam]]; return _sg(min(xs), 3).replace("-", "−"), _sg(max(xs), 3).replace("-", "−")
+V["a7_pfr_nlst_lo"], V["a7_pfr_nlst_hi"] = rng("F7a_nlst", "pfr-planar"); V["a7_pfr_dlcs_lo"], V["a7_pfr_dlcs_hi"] = rng("F7a_dlcs", "pfr-planar")
+V["a7_rc_nlst_lo"], V["a7_rc_nlst_hi"] = rng("F7b_nlst", "rc-rendered"); V["a7_rc_dlcs_lo"], V["a7_rc_dlcs_hi"] = rng("F7b_dlcs", "rc-rendered")
+V["a7_n_pfr_nlst_sig"] = w(sum(A7F["F7a_nlst"][f"pfr-planar_{e}"]["p_holm"] < 0.05 for e, _ in ENS))
+V["a7_n_rc_sig"] = w(sum(d["p_holm"] < 0.05 for f in ("F7b_nlst", "F7b_dlcs") for d in A7F[f].values()))
+V["a7_n_f7_dlcs_pos_sig"] = w(sum(d["est"] > 0 and d["p_holm"] < 0.05 for f in ("F7a_dlcs", "F7b_dlcs", "F7c_dlcs") for d in A7F[f].values()))
+SAN = A7["size_adjusted_nlst"]; V["a7_sa_max"] = f"{max(SAN[f'{c}_{e}']['est'] for c in ('rfr', 'pfr') for e, _ in ENS):.3f}"; V["a7_sa_diam"] = f3(SAN["diameter_alone"]["est"])
+RP = A7["repeats"]
+V["a7_rep_sd_max"] = f"{max(RP[e][s]['auc_sd'] for e, _ in ENS for s in ('nlst', 'dlcs')):.4f}"
+V["a7_rep_icc_min"] = f"{min(RP[e][s]['icc21'] for e, _ in ENS for s in ('nlst', 'dlcs')):.3f}"
+V["a7_rep_dsd_max"] = f"{max(RP[e][s]['diff_sd'] for e, _ in ENS for s in ('nlst', 'dlcs')):.4f}"
+assert all(len(set(RP[e][s]["ci_excludes_zero"])) == 1 for e, _ in ENS for s in ("nlst", "dlcs"))  # no R1 reading changes across realisations
+RS = J("a7_rsplits.json")["summary"]; r1 = {k: v for k, v in RS.items() if k.startswith("R1_") and not k.startswith("R1_luna25")}
+assert all(v["n_positive"] == (11 if "_nlst_" in k else 0) for k, v in r1.items())  # sign of every external R1 contrast is the same in all 11 splits
+V["a7_split_sd_max"] = f"{max(v['sd'] for v in r1.values()):.3f}"; V["a7_n_splits"] = n(len(J("a7_rsplits.json")["seeds"]))
+rows = []
+for lab, c, st in (("Rendered, fixed-radius fade − planar", "rfr", "nlst"), ("Planar, fixed-radius fade − planar", "pfr", "nlst"),
+                   ("Ray casting − path tracing (rendered)", "rc", "nlst"), ("Planar, size-scaled fade − planar", "pfd", "nlst"),
+                   ("Rendered, no fade − rendered", "rnf", "nlst"),
+                   ("Rendered, fixed-radius fade − planar", "rfr", "dlcs"), ("Planar, fixed-radius fade − planar", "pfr", "dlcs"),
+                   ("Ray casting − path tracing (rendered)", "rc", "dlcs"), ("Planar, size-scaled fade − planar", "pfd", "dlcs"),
+                   ("Rendered, no fade − rendered", "rnf", "dlcs")):
+    rows.append(f"| {st.upper()} | {lab} | " + " | ".join(V[f"a7c_{c}_{st}_{sh}"] for _, sh in ENS) + " |")
+V["tab6"] = "| Set | Contrast (V3, fixed zoom) | VideoMAE-base | V-JEPA 2 | VideoMAE v2 |\n|---|---|---|---|---|\n" + "\n".join(rows)
+
+SS = J("a7_dlcs_strata.json")["strata"]
+for tag, k in (("ge", "kernel_group: GE STANDARD"), ("si", "kernel_group: Siemens Br40/I31f/B31f/Bf37")):
+    d = SS[k]; xs = [v["est"] for v in d["R1"].values()]
+    V[f"a7s_{tag}_n"] = n(d["n"]); V[f"a7s_{tag}_ca"] = n(d["n_cancer"]); V[f"a7s_{tag}_lo"] = _sg(min(xs), 3).replace("-", "−"); V[f"a7s_{tag}_hi"] = _sg(max(xs), 3).replace("-", "−")
 REF = json.load(open(f"{H}/refs.json"))
 
 
