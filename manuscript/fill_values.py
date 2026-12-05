@@ -530,7 +530,8 @@ def fill(src):
         return "[" + ",".join(out) + "]"
     body, _, _ = txt.partition("<!--REFERENCES-->")
     body = re.sub(r"\[(@[^\]]+)\]", cite, body)
-    refs = "\n".join(f"[{i + 1}] {REF[k]}" for i, k in enumerate(order))
+    _rf = lambda r: re.sub(r"\s*doi: (\S+)$", r" [doi:\1]", r.replace("[dataset] ", "")) if src == "manuscript_src.md" else r  # SPIE: DOI in brackets
+    refs = "\n".join(f"[{i + 1}] {_rf(REF[k])}" for i, k in enumerate(order))
     return body + "<!--REFERENCES-->\n" + refs + "\n", miss, order
 
 
@@ -540,6 +541,7 @@ if __name__ == "__main__":
     import datetime
     V["title"] = open(f"{H}/manuscript_src.md").readline()[2:].strip(); V["date"] = f"{datetime.date.today():%d %B %Y}".lstrip("0")
     V.setdefault("art_type", "Full Length Article"); V.setdefault("back_matter", ""); V.setdefault("title_page_extra", "")
+    V["Dls_adj_n_excl0"] = V["dls_adj_n_excl0"].capitalize()
     V.update(wc_main="0", wc_abs="0"); out, miss, order = fill("manuscript_src.md")
     _b = out.split("<!--TABLES-->")[0]; _m = _b[_b.index("## 1 Introduction"):]; _m = _m[:_m.index("## Disclosures")]
     _a = _b[_b.index("## Abstract") + 11:_b.index("**Keywords:**")]
