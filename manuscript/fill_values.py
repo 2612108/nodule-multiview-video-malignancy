@@ -387,6 +387,17 @@ else:
 if os.path.exists(f"{R}/subsolid_check.json"):  # faint-nodule check after visual QC (5/12/2026)
     SB = J("subsolid_check.json")
     for _k, _v in SB.items(): V[f"sb_{_k}"] = pct(_v["frac_below"], 0) if _v["frac_below"] is not None else "—"; V[f"sbn_{_k}"] = n(_v["n"])
+if os.path.exists(f"{R}/a8.json"):  # amendment A8 (visible ground glass) + LUNA25 baselines on NLST (5/12/2026)
+    A8 = J("a8.json"); _e = {"videomae-base": "vm", "vjepa2": "vj", "videomaev2": "v2"}
+    for e_, s_ in _e.items():
+        V[f"a8_dl_{s_}"] = cisc(A8["F8_dlcs"][e_]); V[f"a8_nl_{s_}"] = cisc(A8["F8_nlst"][e_]); V[f"a8h_dl_{s_}"] = f"{A8['F8_dlcs'][e_]['p_holm']:.2f}"
+        V[f"a8_ggrx_nl_{s_}"] = cisc(A8["rgg_minus_rendered_nlst"][e_]); V[f"a8_ggrx_dl_{s_}"] = cisc(A8["rgg_minus_rendered_dlcs"][e_])
+    _v = [A8["rgg_minus_rendered_nlst"][e_]["est"] for e_ in _e]; V["a8_ggrx_nl_lo"] = _sg(min(_v), 3).replace("-", "−"); V["a8_ggrx_nl_hi"] = _sg(max(_v), 3).replace("-", "−")
+    _v = [A8["F8_dlcs"][e_]["est"] for e_ in _e]; V["a8_dl_lo"] = _sg(min(_v), 3).replace("-", "−"); V["a8_dl_hi"] = _sg(max(_v), 3).replace("-", "−")
+    _v = [A8["strata"]["dlcs_lt6"][f"gg_{e_}"]["est"] for e_ in _e]; V["a8_lt6_lo"] = f"{min(_v):.3f}"; V["a8_lt6_hi"] = f"{max(_v):.3f}"
+    V["a8_rep"] = "not supported" if not A8["visibility_cue_supported"] else "supported"
+    BL = A8["nlst_luna25_baseline"]; V["nb3_auc"] = ci(BL["luna25_3d_auc"]); V["nb2_auc"] = ci(BL["luna25_2d_auc"]); V["nb3_e"] = f3(BL["luna25_3d_auc"]["est"]); V["nb2_e"] = f3(BL["luna25_2d_auc"]["est"])
+    V["nb_vj_m2"] = cisc(BL["planar_vjepa2_minus_luna25_2d"]); V["nb_v2_m2"] = cisc(BL["planar_videomaev2_minus_luna25_2d"])
 L4P = J("dlcs_lr4_paired.json")  # post hoc paired differences within Lung-RADS 4 (4/12/2026)
 for _s in ("vm", "vj", "v2"):
     for _c in ("lr", "sybil", "cnn"): V[f"x_lr4_{_s}_m{_c}"] = cisc(L4P[f"pl_{_s}_minus_{_c}"])
