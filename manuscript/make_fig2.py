@@ -23,11 +23,11 @@ for i in range(8):
 col = {1: "#1f6fb4", 2: "#d9822b", 3: "#3a9a5b"}
 for a in A13:
     k = np.count_nonzero(a); u = a / np.abs(a).max(); ax.plot([-u[2], u[2]], [-u[1], u[1]], [-u[0], u[0]], color=col[k], lw=1.2)
-ax.set_axis_off(); ax.set_title("A  13 rotation axes", loc="left", fontsize=9, fontweight="bold")
+ax.set_axis_off(); ax.set_title("(a) 13 rotation axes", loc="left", fontsize=9, fontweight="bold")
 for k, lab in col.items(): pass
 fig.text(0.02, 0.12, "orthogonal (3)", color=col[1]); fig.text(0.02, 0.08, "face-diagonal (6)", color=col[2]); fig.text(0.02, 0.04, "body-diagonal (4)", color=col[3])
 fr = [0, 3, 6, 9, 12, 15]; x0, w = 0.30, 0.115
-fig.text(x0, 0.95, "B  Clip frames (plane angle about the axis)", fontsize=9, fontweight="bold")
+fig.text(x0, 0.95, "(b) Clip frames (plane angle about the axis)", fontsize=9, fontweight="bold")
 for r, (name, C) in enumerate(rows):
     y = 0.735 - r * 0.215
     fig.text(x0 - 0.005, y + 0.10, name, rotation=90, va="center", ha="right", fontsize=7)

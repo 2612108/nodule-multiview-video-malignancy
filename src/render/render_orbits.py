@@ -114,7 +114,7 @@ def fade_weight_fixed(rr, r, r0=FIXED_R0):
     return np.maximum(w, np.clip(1 - (rr - r) / 2.0, 0, 1))
 
 
-def tf_settings(shading="HYBRID"):
+def tf_settings(shading="HYBRID", ggo_op=0.06):  # ggo_op=0.50: amendment A8 arm "rgg" (visible ground glass)
     def comp(rng, col, op, regions, trans):
         c3 = dict(zip("xyz", col))
         return {"activeRegions": regions, "range": {"min": nrm(rng[0]), "max": nrm(rng[1])}, "opacity": op, "opacityProfile": "SQUARE",
@@ -123,7 +123,7 @@ def tf_settings(shading="HYBRID"):
                 "specularEnd": {"x": 1, "y": 1, "z": 1}, "roughness": 0.5}
     return {"blendingProfile": "MAXIMUM_OPACITY", "densityScale": 100.0, "globalOpacity": 1.0, "gradientScale": 10.0, "hiddenRegions": [],
             "shadingProfile": shading,
-            "components": [comp(GGO, (0.80, 0.80, 0.88), 0.06, [0], 0.2),
+            "components": [comp(GGO, (0.80, 0.80, 0.88), ggo_op, [0], 0.2),
                            comp(SOLID, (0.95, 0.72, 0.62), 1.0, [0], 0.2),
                            comp(CALC, (1.0, 1.0, 0.97), 1.0, [0], 0.1)]}
 
@@ -145,7 +145,7 @@ class OrbitRenderer:
     def __init__(self, iterations=64, quality=92, light=0.1, variant="full"):
         """variant (A5.4): full (A3 renderer), unlit (key light off, PHASE_ONLY shading), half (0-180 deg orbit),
         nofade (spherical focus+context fade disabled).  'full' is byte-identical to the A3 renderer."""
-        assert variant in ("full", "unlit", "half", "nofade", "fixedr"); self.variant = variant  # fixedr: A7.1 (a1)
+        assert variant in ("full", "unlit", "half", "nofade", "fixedr", "ggo"); self.variant = variant  # fixedr: A7.1 (a1); ggo: A8.1
         from clara.viz.core import Renderer, ColorImageType, Array
         self.Array, self.CIT, self.q = Array, ColorImageType, quality
         v0 = np.zeros((64, 64, 64), np.float32); v0[0, 0, 1] = 1.0
@@ -153,7 +153,7 @@ class OrbitRenderer:
         lights = self.r.get_settings()["Lights"]; lights[0].update({"enable": variant != "unlit", "intensity": light, "size": 0.03})
         self.lights = lights
         self.r.merge_settings({
-            "TransferFunction": tf_settings("PHASE_ONLY" if variant == "unlit" else "HYBRID"),
+            "TransferFunction": tf_settings("PHASE_ONLY" if variant == "unlit" else "HYBRID", 0.50 if variant == "ggo" else 0.06),
             "RenderSettings": {"maxIterations": iterations},
             "PostProcessDenoise": {"method": "AI", "enableIterationLimit": True, "iterationLimit": iterations},
             "PostProcessTonemap": {"enable": True, "exposure": 0.5},

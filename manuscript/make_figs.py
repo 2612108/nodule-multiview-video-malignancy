@@ -76,13 +76,13 @@ def fig4():
     fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.4))
     d = E["calibration_V4_independent"]["deciles"]; ax = axs[0]
     ax.plot([0, 1], [0, 1], color=GRID, lw=0.8); ax.plot([x["pred"] for x in d], [x["obs"] for x in d], "o-", color=C1, ms=3, lw=1)
-    ax.set_xlabel("Predicted risk (V4)"); ax.set_ylabel("Observed proportion malignant"); ax.set_title("(A) Calibration", loc="left", fontsize=8)
+    ax.set_xlabel("Predicted risk (V4)"); ax.set_ylabel("Observed proportion malignant"); ax.set_title("(a) Calibration", loc="left", fontsize=8)
     dc = E["decision_curve"]; t = dc["thresholds"]; ax = axs[1]
     ax.plot(t, dc["treat_all"], color=C4, lw=1, ls="--", label="Treat all"); ax.plot(t, dc["V4"], color=C1, lw=1.2, label="V4"); ax.plot(t, dc["CNN"], color=C3, lw=1.2, label="3D CNN")
-    ax.axhline(0, color=INK, lw=0.6); ax.set_xlabel("Threshold probability"); ax.set_ylabel("Net benefit"); ax.set_title("(B) Primary external set", loc="left", fontsize=8); ax.legend(frameon=False, fontsize=6.5)
+    ax.axhline(0, color=INK, lw=0.6); ax.set_xlabel("Threshold probability"); ax.set_ylabel("Net benefit"); ax.set_title("(b) Primary external set", loc="left", fontsize=8); ax.legend(frameon=False, fontsize=6.5)
     li = dc["linked"]; ax = axs[2]
     ax.plot(t, li["treat_all"], color=C4, lw=1, ls="--", label="Treat all"); ax.plot(t, li["V4"], color=C1, lw=1.2, label="V4"); ax.plot(t, li["Brock"], color=C2, lw=1.2, label="Brock")
-    ax.axhline(0, color=INK, lw=0.6); ax.set_xlabel("Threshold probability"); ax.set_title("(C) Brock-linked subset", loc="left", fontsize=8); ax.legend(frameon=False, fontsize=6.5)
+    ax.axhline(0, color=INK, lw=0.6); ax.set_xlabel("Threshold probability"); ax.set_title("(c) Brock-linked subset", loc="left", fontsize=8); ax.legend(frameon=False, fontsize=6.5)
     fig.tight_layout(); save(fig, "Figure_5")
 
 

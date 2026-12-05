@@ -318,11 +318,11 @@ LUNA25 baseline models (official challenge baselines; public code and weights, u
 
 ## Supplementary figures
 
-**Figure S1.** Construction of planar rotating-plane clips, shown for one LIDC-IDRI nodule (18.8 mm; median spiculation rating 5). (A) The 13 rotation axes through the nodule center: 3 orthogonal, 6 face-diagonal and 4 body-diagonal. (B) Six of the 16 frames of one clip per axis type; each frame is a 48 mm plane (224×224 pixels) containing the axis, turned from 0° to 168.75° in 11.25° steps. The bottom row shows the axial-only clip (V1): 16 parallel axial planes 2 mm apart. Window −1,000 to 400 HU. Image data from LIDC-IDRI (The Cancer Imaging Archive, CC BY 3.0). HU, Hounsfield units.
+**Figure S1.** Construction of planar rotating-plane clips, shown for one LIDC-IDRI nodule (18.8 mm; median spiculation rating 5). (a) The 13 rotation axes through the nodule center: 3 orthogonal, 6 face-diagonal and 4 body-diagonal. (b) Six of the 16 frames of one clip per axis type; each frame is a 48 mm plane (224×224 pixels) containing the axis, turned from 0° to 168.75° in 11.25° steps. The bottom row shows the axial-only clip (V1): 16 parallel axial planes 2 mm apart. Window −1,000 to 400 HU. Image data from LIDC-IDRI (The Cancer Imaging Archive, CC BY 3.0). HU, Hounsfield units.
 
 ![Figure S1](figures_private/Figure_2.png)
 
-**Figure S2.** Planar V4. (A) Calibration by decile of predicted risk on the NLST external set after recalibration on the development data. (B) Decision curves for V4 and the 3D CNN on the NLST external set. (C) Decision curves for V4 and the Brock model on Brock-linked nodules.
+**Figure S2.** Planar V4. (a) Calibration by decile of predicted risk on the NLST external set after recalibration on the development data. (b) Decision curves for V4 and the 3D CNN on the NLST external set. (c) Decision curves for V4 and the Brock model on Brock-linked nodules.
 
 ![Figure S2](figures/Figure_5.png)
 
@@ -334,6 +334,6 @@ LUNA25 baseline models (official challenge baselines; public code and weights, u
 
 ![Figure S4](figures/Figure_7.png)
 
-**Figure S5.** Rendering ablations for the nodule of Figure 2 of the main text (fixed zoom; orbit about the same axis). (A) Full rendering, as used for the primary analysis. (B) Without the key light and surface shading. (C) 180° orbit (frames at 0°, 45°, 90° and 135°). (D) Without the spherical fade. (E) Planar rotating-plane clip of the same axis (frames at 0°, 45°, 90° and 135° of its 180° turn). The planar clip shows the full block, including the chest wall and mediastinum that the renderer removes, and a plane through the center rather than a projection of the volume; it therefore looks different from A–D at the same 48 mm field of view. Frames at 0°, 90°, 180° and 270° for A, B and D. Image data from LUNA25.
+**Figure S5.** Rendering ablations for the nodule of Figure 2 of the main text (fixed zoom; orbit about the same axis). (a) Full rendering, as used for the primary analysis. (b) Without the key light and surface shading. (c) 180° orbit (frames at 0°, 45°, 90° and 135°). (d) Without the spherical fade. (e) Planar rotating-plane clip of the same axis (frames at 0°, 45°, 90° and 135° of its 180° turn). The planar clip shows the full block, including the chest wall and mediastinum that the renderer removes, and a plane through the center rather than a projection of the volume; it therefore looks different from A–D at the same 48 mm field of view. Frames at 0°, 90°, 180° and 270° for A, B and D. Image data from LUNA25.
 
 ![Figure S5](figures_private/Figure_S_ablation.png)
