@@ -373,6 +373,16 @@ if os.path.exists(f"{R}/jmi_r2_posthoc.json"):  # post hoc analyses after the se
         V[f"jr_{_bb}_auc"] = ci(DL2[f"{_b}_auc"]); V[f"jr_{_bb}_auce"] = f3(DL2[f"{_b}_auc"]["est"]); V[f"jr_{_bb}_lr4"] = ci(DL2[f"{_b}_auc_lr4"]); V[f"jr_{_bb}_one"] = ci(DL2[f"{_b}_auc_one"])
     U_ = JR["nlst_size_matched_unmatched"]; V.update(jr_um_n=n(U_["n_unmatched"]), jr_um_med=f"{U_['median_diam_unmatched']:.1f}", jr_um_ge20=pct(U_["frac_unmatched_ge20mm"]), jr_ben_max=f"{U_['max_benign_diam']:.1f}", jr_n_multi=n(DL2["n_multi"]), jr_ca_multi=n(DL2["ca_multi"]))
     _ss = JR["nlst_size_only"]; V.update(jr_size_ll=f"{_ss['logloss']:.3f}", jr_size_br=f"{_ss['brier']:.3f}")
+if os.path.exists(f"{R}/small_nodule_check.json"):  # renderer check in small nodules (5/12/2026)
+    SNC = J("small_nodule_check.json"); _rows = ["| Cohort, size stratum | Nodules | Reference size, median (mm) | Renderer estimate, median (mm) | Ratio, median | At lower clip | Kept radius below half the reference size |", "|---|---|---|---|---|---|---|"]
+    for _c, _cl, _ref in (("dlcs", "DLCS", "largest box edge"), ("nlst", "NLST", "annotated diameter")):
+        for _k, _kl in (("lt6", "<6 mm"), ("6_10", "6–<10 mm"), ("ge10", "≥10 mm")):
+            d_ = SNC[_c][_k]; _rows.append(f"| {_cl} ({_ref}), {_kl} | {n(d_['n'])} | {d_['median_ref']:.1f} | {d_['median_est']:.1f} | {d_['median_ratio']:.2f} | {pct(d_['frac_lower_clip'])} | {pct(d_['frac_keep_lt_halfref'])} |")
+            V[f"snc_{_c}_{_k}_ratio"] = f"{d_['median_ratio']:.2f}"; V[f"snc_{_c}_{_k}_cut"] = pct(d_["frac_keep_lt_halfref"])
+    V["tabS14_small"] = ("**Table S14. Renderer size estimate against the reference size, by size stratum (post hoc, 5 December 2026)**\n\n" + "\n".join(_rows) +
+        "\n\nThe renderer size estimate is the blob-filter diameter that sets the fade (tissue kept within 1.5 times the estimated radius plus 3 mm) and the adaptive field of view. Reference size: largest box edge per nodule (DLCS) or annotated diameter (NLST). Lower clip: estimate at the 4 mm minimum. Last column: fraction of nodules in which the kept radius was smaller than half the reference size, so that the fade could remove nodule tissue. DLCS, Duke Lung Cancer Screening dataset; NLST, National Lung Screening Trial.")
+else:
+    V["tabS14_small"] = ""
 L4P = J("dlcs_lr4_paired.json")  # post hoc paired differences within Lung-RADS 4 (4/12/2026)
 for _s in ("vm", "vj", "v2"):
     for _c in ("lr", "sybil", "cnn"): V[f"x_lr4_{_s}_m{_c}"] = cisc(L4P[f"pl_{_s}_minus_{_c}"])
@@ -428,6 +438,15 @@ if os.path.exists(f"{R}/dlcs_heldout.json"):
         arm = k.split(" - ")[0]; mode, enc = arm.split("_", 1); V[f"dle_r1_{AR_[mode]}_{EC_[enc]}"] = est(d)
     for k, d in DL["single_nodule_participants"]["R1"].items():
         arm = k.split(" - ")[0]; mode, enc = arm.split("_", 1); V[f"dle1_r1_{AR_[mode]}_{EC_[enc]}"] = est(d)
+# Table 3 with the one-nodule DLCS subset (added 5/12/2026 after the third JMI mock review) and its minimal detectable gain
+_S1 = DL["single_nodule_participants"]["R1"]
+_se1 = [(d["ci"][1] - d["ci"][0]) / 3.92 for d in _S1.values()]; V["dl1_mdd_lo"] = f"{2.80 * min(_se1):.3f}"; V["dl1_mdd_hi"] = f"{2.80 * max(_se1):.3f}"
+rows3 = ["| Encoder, zoom | NLST AUC, planar / rendered | NLST: rendered minus planar (95% CI) | NLST: Holm-adjusted P | LUNA25 CV: rendered minus planar (95% CI) | DLCS AUC, planar / rendered | DLCS: rendered minus planar (95% CI) | DLCS one-nodule: rendered minus planar (95% CI) |", "|---|---|---|---|---|---|---|---|"]
+_EN3 = {"videomae-base": "vm", "vjepa2": "vj", "videomaev2": "v2"}
+for e, sh in _EN3.items():
+    for m, mm in (("fixed", "fx"), ("adaptive", "ad")):
+        rows3.append(f"| {ENL[sh]}, {m} | {V[f'rinde_pl3_{sh}']} / {V[f'rinde_{mm}3_{sh}']} | {V[f'rind_dd_{mm}3_{sh}']} | {V[f'rnd_holm3_{mm}_{sh}'].replace('P=', '').replace('P', '')} | {V[f'rcv_d_{mm}3_{sh}']} | {V[f'dl_auce_pl_{sh}']} / {V[f'dl_auce_{mm}_{sh}']} | {V[f'dl_r1_{mm}_{sh}'].replace('95% CI: ', '')} | {cisc(_S1[f'{m}_{e} - planar_{e}'])} |")
+V["tab3"] = "\n".join(rows3)
 V["dc_age_t"] = f"{DC['age_q'][1]:.0f} ({DC['age_q'][0]:.0f}–{DC['age_q'][2]:.0f})"
 for k, d in T1.items():
     V[f"t1_{k}_femp"] = pct(d["pct_female"]); V[f"t1_{k}_black_p"] = pct(d["pct_black"])

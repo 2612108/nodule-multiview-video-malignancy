@@ -18,7 +18,7 @@ def base(doc, spacing=2.0, line_numbers=True):
     st = doc.styles["Normal"]; st.font.name = FONT; st.font.size = Pt(12); st.element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
     pf = st.paragraph_format; pf.line_spacing = spacing; pf.space_after = Pt(0); pf.space_before = Pt(0)
     for s in doc.sections:
-        s.page_height, s.page_width = Cm(29.7), Cm(21.0); s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(2.5)
+        s.page_height, s.page_width = Cm(27.94), Cm(21.59); s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(2.54)  # US letter, 1 in (SPIE)
         if line_numbers:
             ln = OxmlElement("w:lnNumType"); ln.set(qn("w:countBy"), "1"); ln.set(qn("w:restart"), "continuous"); ln.set(qn("w:distance"), "283")
             s._sectPr.find(qn("w:pgMar")).addnext(ln)
@@ -90,13 +90,13 @@ def blocks(lines):
             rows = []
             while i < len(lines) and lines[i].startswith("|"): rows.append(lines[i]); i += 1
             notes = []
-            while i + 1 < len(lines) and not lines[i].strip() and lines[i + 1].strip() and not lines[i + 1].startswith(("#", "|", "**Table", "**Figure", "---")):
+            while i + 1 < len(lines) and not lines[i].strip() and lines[i + 1].strip() and not lines[i + 1].startswith(("#", "|", "**Table", "**Figure", "**Fig ", "---")):
                 notes.append(lines[i + 1]); i += 2
             yield "table", (rows, notes); continue
         yield "line", l; i += 1
 
 
-FIGS = {"1": "figures/Figure_1.png", "2": "figures_private/Figure_3.png", "3": "figures/Figure_4.png"}
+FIGS = {"1": "figures/Figure_1.png", "2": "figures_private/Figure_3_jmi.png", "3": "figures/Figure_4.png"}
 
 
 def manuscript():
@@ -106,10 +106,10 @@ def manuscript():
     for kind, x in blocks(tables.split("\n")):
         if kind == "line" and x.startswith("**Table"): cur = re.match(r"\*\*Table (\d+)", x).group(1); tab[cur] = [x, None]
         elif kind == "table": tab[cur][1] = x
-    fig = {re.match(r"\*\*Figure (\d+)", x).group(1): x for k, x in blocks(legends.split("\n")) if k == "line" and x.startswith("**Figure")}
+    fig = {re.match(r"\*\*Fig (\d+)", x).group(1): x for k, x in blocks(legends.split("\n")) if k == "line" and x.startswith("**Fig ")}
     done = set()
     def place(d, text):
-        for m in re.finditer(r"(Table|Figure)s? (\d+)", text):
+        for m in re.finditer(r"(Table|Fig)s?\.? (\d+)", text):
             key = m.group(1)[0] + m.group(2)
             if key in done: continue
             done.add(key)
@@ -119,18 +119,18 @@ def manuscript():
                 f = f"{H}/{FIGS[m.group(2)]}"
                 if os.path.exists(f): d.add_picture(f, width=Cm(16)); d.paragraphs[-1].paragraph_format.keep_with_next = True
                 q = para(d, fig[m.group(2)]); q.paragraph_format.line_spacing = 1.0
-    d = Document(); base(d); first = True; in_body = False
-    TOP = ("Abstract", "Disclosures", "Code and Data Availability", "Acknowledgments")
+    d = Document(); base(d, spacing=1.0); d.styles["Normal"].paragraph_format.space_after = Pt(6); first = True; in_body = False
+    TOP = ("Abstract", "Disclosures", "Code, Data, and Materials Availability", "Acknowledgments", "Biographies")
     for kind, x in blocks(main.split("\n")):
         if kind == "table": table(d, *x); continue
         l = x
         if l.startswith("# "):
-            if first: para(d, l[2:], bold=True, size=14); first = False
+            if first: para(d, l[2:], bold=True, size=16); first = False
             else: heading(d, l[2:], 1)
             continue
         if l.startswith("## "):
-            if l[3:] == "Abstract": page_break(d)
-            if l[3:] == "1 Introduction": page_break(d); in_body = True
+            if l[3:] == "Abstract": pass
+            if l[3:] == "1 Introduction": in_body = True
             if l[3:].startswith("Disclosures"): in_body = False
             heading(d, l[3:], 1 if (l[3:] in TOP or re.match(r"^\d+ ", l[3:])) else 2); continue
         if l.startswith("### "): heading(d, l[4:], 3); continue
@@ -141,6 +141,11 @@ def manuscript():
     page_break(d); heading(d, "References", 1)
     for r in [x for x in refs.strip().split("\n") if x.strip()]:
         p = d.add_paragraph(); p.paragraph_format.left_indent = Cm(0.75); p.paragraph_format.first_line_indent = Cm(-0.75); runs(p, r)
+    if os.path.exists(f"{H}/biographies_src.md"):
+        page_break(d)
+        for kind, x in blocks(open(f"{H}/biographies_src.md").read().split("\n")):
+            if x.startswith("## "): heading(d, x[3:], 1)
+            else: para(d, x).paragraph_format.space_after = Pt(6)
     d.save(f"{OUT}/Manuscript.docx")
     os.makedirs(f"{OUT}/figures", exist_ok=True)
     import shutil

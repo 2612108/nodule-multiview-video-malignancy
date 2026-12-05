@@ -1,6 +1,6 @@
 # Cover letter
 
-Ho Chi Minh City, 4 December 2026
+Ho Chi Minh City, 5 December 2026
 
 To the Editor, *Journal of Medical Imaging*
 
@@ -14,7 +14,7 @@ The main result is negative. Rendering raised the AUC of all three encoders in a
 
 We state which analyses were prespecified and which were not, and a table in the Methods gives the status of each. Post hoc analyses are labeled as such, and we make no equivalence claims.
 
-The manuscript has about 4,554 words in the main text, five tables and three figures, with details in one supplementary file. It has not been published and is not under consideration elsewhere. Both authors have approved the manuscript and agree with its submission. The study used only publicly available, de-identified data. This research received no specific funding, and the authors have no conflicts of interest to declare. The analysis code repository will be made public at submission.
+The manuscript has about 4,832 words in the main text, five tables and three figures, with details in one supplementary file. It has not been published and is not under consideration elsewhere. Both authors have approved the manuscript and agree with its submission. The study used only publicly available, de-identified data. This research received no specific funding, and the authors have no conflicts of interest to declare. The analysis code repository will be made public at submission.
 
 Sincerely,
 

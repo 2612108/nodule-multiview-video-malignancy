@@ -55,18 +55,19 @@ def fig4_forest():
     for e, lab, col in ENCS:
         rows += [(f"{lab}, planar", RN[f"planar_V3_{e}"], col, "o", True), (f"{lab}, rendered fixed", RN[f"render_fixed_V3_{e}"], col, "s", False), (f"{lab}, rendered adaptive", RN[f"render_adaptive_V3_{e}"], col, "D", False)]
     rows2 = [("Exam Lung-RADS", DL["lungrads"], GRIS, "v", False), ("3D CNN", DL["cnn"], GRIS, "^", False), ("FMCIB probe", DL["fmcib"], GRIS, "^", False), ("Box size", DL["box_mm"], GRIS, "^", False), ("Automatic diameter", DL["auto_mm"], GRIS, "^", False),
-             ("Sybil (post hoc)", J("dlcs_extra.json")["auc"]["sybil"], GRIS, "^", False)]
+             ("Sybil (post hoc)", J("dlcs_extra.json")["auc"]["sybil"], GRIS, "^", False),
+             ("LUNA25 baseline 3D (post hoc)", J("jmi_r2_posthoc.json")["dlcs"]["luna25_3d_auc"], GRIS, "^", False), ("LUNA25 baseline 2D (post hoc)", J("jmi_r2_posthoc.json")["dlcs"]["luna25_2d_auc"], GRIS, "^", False)]
     for e, lab, col in ENCS:
         rows2 += [(f"{lab}, planar", DL[f"planar_{e}"], col, "o", True), (f"{lab}, rendered fixed", DL[f"fixed_{e}"], col, "s", False), (f"{lab}, rendered adaptive", DL[f"adaptive_{e}"], col, "D", False)]
-    fig, axs = plt.subplots(1, 2, figsize=(7.2, 5.2), gridspec_kw=dict(wspace=0.75))
-    for ax, R_, ttl, xl, ref in ((axs[0], rows, "A  NLST primary external set (nodules)", (0.68, 1.0), A["CNN"]["est"]), (axs[1], rows2, "B  DLCS held-out cohort (participants)", (0.62, 0.9), DL["cnn"]["est"])):
+    fig, axs = plt.subplots(1, 2, figsize=(6.75, 5.6), gridspec_kw=dict(wspace=0.95))
+    for ax, R_, ttl, xl, ref in ((axs[0], rows, "(a) NLST external set (nodules)", (0.68, 1.0), A["CNN"]["est"]), (axs[1], rows2, "(b) DLCS held-out cohort (participants)", (0.62, 0.9), DL["cnn"]["est"])):
         y = list(range(len(R_)))[::-1]
         for yi, (lab, d, col, mk, hollow) in zip(y, R_):
             ax.errorbar(d["est"], yi, xerr=[[d["est"] - d["ci"][0]], [d["ci"][1] - d["est"]]], fmt=mk, color=col, mfc="white" if hollow else col, ms=4.2, lw=1, capsize=0)
-        ax.set_yticks(y); ax.set_yticklabels([r[0] for r in R_], fontsize=7); ax.set_xlabel(f"AUC (95% CI); axis {xl[0]:.2f}–{xl[1]:.2f}")
-        ax.axvline(ref, color=MUTED, lw=0.9, ls="--", zorder=0); ax.grid(axis="x", color=GRID, lw=0.5)
-        ax.text(ref, -0.75, " 3D CNN", fontsize=6, color=MUTED, va="top", ha="left")
-        ax.axhline(8.5, color=GRID, lw=0.8); ax.set_xlim(*xl); ax.set_title(ttl, fontsize=8, loc="left")
+        ax.set_yticks(y); ax.set_yticklabels([r[0] for r in R_], fontsize=8); ax.tick_params(axis="x", labelsize=8); ax.set_xlabel(f"AUC (95% CI); axis {xl[0]:.2f}–{xl[1]:.2f}")
+        ax.axvline(ref, color=MUTED, lw=0.9, ls="--", zorder=0)
+        ax.text(ref, len(R_) - 0.45, " 3D CNN", fontsize=8, color=MUTED, va="bottom", ha="left")
+        ax.axhline(8.5, color=GRID, lw=0.8); ax.set_xlim(*xl); ax.set_ylim(-0.6, len(R_) - 0.1); ax.set_title(ttl, fontsize=9, loc="left", pad=14)
     save(fig, "Figure_4")
 
 
