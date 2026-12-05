@@ -37,7 +37,7 @@ def fig1():
     box(3.5, 0.85, 3.0, 1.1, f"Primary external set\n(participants not in LUNA25)\n{N['independent']['n']:,} nodules ({N['independent']['n_malig']:,} malignant)\n{N['independent']['n_pt']:,} participants")
     box(6.9, 0.85, 3.0, 1.1, f"Brock-linked subset\n{E['hypotheses']['H2']['n']:,} nodules\n({E['hypotheses']['H2']['n_malig']:,} malignant)")
     arr(6.5, 1.4, 6.9, 1.4)
-    box(0.1, 0.85, 3.0, 1.1, f"Interpretability: LIDC-IDRI\n{ST['lidc']['n']:,} nodules, {ST['lidc']['n_pt']:,} patients\nCIRDataset: {I['cir']['n_nodules']:,} nodules")
+    box(0.1, 0.85, 3.0, 1.1, f"Interpretability: LIDC-IDRI\n{ST['lidc']['n']:,} nodules, {ST['lidc']['n_pt']:,} participants\nCIRDataset: {I['cir']['n_nodules']:,} nodules")
     DL_ = J("dlcs_heldout.json"); RV_ = J("review_p6.json")["excluded"]
     box(0.1, -1.1, 3.0, 1.4, f"Held-out test: DLCS (Duke)\n{DL_['n_nodules']:,} nodules\n{DL_['n_participants']:,} participants\n{DL_['n_cancer_participants']:,} with cancer")
     SN = DL_["single_nodule_participants"]; arr(3.1, -0.4, 3.5, -0.4)

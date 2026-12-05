@@ -350,16 +350,16 @@ LUNA25 baseline models (official challenge baselines; public code and weights, u
 
 **Table S14. Renderer size estimate against the reference size, by size stratum (post hoc, 5 December 2026)**
 
-| Cohort, size stratum | Nodules | Reference size, median (mm) | Renderer estimate, median (mm) | Ratio, median | At lower clip | Kept radius below half the reference size |
-|---|---|---|---|---|---|---|
-| DLCS (largest box edge), <6 mm | 1,438 | 4.6 | 7.1 | 1.38 | 1.7% | 0.0% |
-| DLCS (largest box edge), 6–<10 mm | 672 | 7.2 | 8.9 | 1.35 | 0.1% | 0.0% |
-| DLCS (largest box edge), ≥10 mm | 377 | 14.8 | 17.7 | 1.21 | 2.9% | 5.0% |
-| NLST (annotated diameter), <6 mm | 1,387 | 4.6 | 5.3 | 1.20 | 23.5% | 0.0% |
-| NLST (annotated diameter), 6–<10 mm | 486 | 7.1 | 8.9 | 1.15 | 0.8% | 0.0% |
-| NLST (annotated diameter), ≥10 mm | 744 | 24.7 | 17.7 | 0.79 | 2.0% | 32.5% |
+| Cohort, size stratum | Nodules | Reference size, median (mm) | Renderer estimate, median (mm) | Ratio, median | At lower clip | Kept radius below half the reference size | Central attenuation below −450 HU, benign / malignant |
+|---|---|---|---|---|---|---|---|
+| DLCS (largest box edge), <6 mm | 1,438 | 4.6 | 7.1 | 1.38 | 1.7% | 0.0% | 21% / 27% |
+| DLCS (largest box edge), 6–<10 mm | 672 | 7.2 | 8.9 | 1.35 | 0.1% | 0.0% | 14% / 13% |
+| DLCS (largest box edge), ≥10 mm | 377 | 14.8 | 17.7 | 1.21 | 2.9% | 5.0% | 21% / 17% |
+| NLST (annotated diameter), <6 mm | 1,387 | 4.6 | 5.3 | 1.20 | 23.5% | 0.0% | 65% / 20% |
+| NLST (annotated diameter), 6–<10 mm | 486 | 7.1 | 8.9 | 1.15 | 0.8% | 0.0% | 22% / 5% |
+| NLST (annotated diameter), ≥10 mm | 744 | 24.7 | 17.7 | 0.79 | 2.0% | 32.5% | 21% / 28% |
 
-The renderer size estimate is the blob-filter diameter that sets the fade (tissue kept within 1.5 times the estimated radius plus 3 mm) and the adaptive field of view. Reference size: largest box edge per nodule (DLCS) or annotated diameter (NLST). Lower clip: estimate at the 4 mm minimum. Last column: fraction of nodules in which the kept radius was smaller than half the reference size, so that the fade could remove nodule tissue. DLCS, Duke Lung Cancer Screening dataset; NLST, National Lung Screening Trial.
+The renderer size estimate is the blob-filter diameter that sets the fade (tissue kept within 1.5 times the estimated radius plus 3 mm) and the adaptive field of view. Reference size: largest box edge per nodule (DLCS) or annotated diameter (NLST). Lower clip: estimate at the 4 mm minimum. Kept radius: fraction of nodules in which the kept radius was smaller than half the reference size, so that the fade could remove nodule tissue. Central attenuation: mean of the central 3×3×3 voxels; the transfer function renders tissue from −450 HU upward as an opaque surface, so fainter nodules almost vanish in the renders. DLCS classes use the participant label. DLCS, Duke Lung Cancer Screening dataset; NLST, National Lung Screening Trial.
 
 ## Supplementary figures
 
