@@ -15,7 +15,8 @@ C1, C2, C3, C4 = "#0072B2", "#D55E00", "#009E73", "#7F7F7F"   # Okabe-Ito blue, 
 
 
 def save(fig, name):
-    fig.savefig(f"{O}/{name}.png", dpi=600, bbox_inches="tight"); fig.savefig(f"{O}/{name}.pdf", bbox_inches="tight"); plt.close(fig)
+    fig.savefig(f"{O}/{name}.png", dpi=600, bbox_inches="tight", facecolor="white"); fig.savefig(f"{O}/{name}.pdf", bbox_inches="tight"); plt.close(fig)
+    from PIL import Image as _I; _im = _I.open(f"{O}/{name}.png"); _I.alpha_composite(_I.new("RGBA", _im.size, "white"), _im.convert("RGBA")).convert("RGB").save(f"{O}/{name}.png", dpi=(600, 600))  # JMI: no alpha channel
 
 
 # Figure 1: participant/nodule flow
@@ -34,7 +35,7 @@ def fig1():
     box(3.5, 2.75, 3.0, 1.1, f"Labeled lesions\n{N['all']['n']:,} nodules ({N['all']['n_malig']:,} malignant)\n{N['all']['n_pt']:,} participants")
     arr(5.0, 2.75, 5.0, 1.95); arr(5.0, 2.35, 6.9, 2.35)
     box(6.9, 2.0, 3.0, 0.75, f"Excluded: participant in LUNA25\n{N['all']['n_pt'] - N['independent']['n_pt']:,} participants, {N['all']['n'] - N['independent']['n']:,} nodules")
-    box(3.5, 0.85, 3.0, 1.1, f"Primary external set\n(participants not in LUNA25)\n{N['independent']['n']:,} nodules ({N['independent']['n_malig']:,} malignant)\n{N['independent']['n_pt']:,} participants")
+    box(3.5, 0.85, 3.0, 1.1, f"NLST independent set\n(participants not in LUNA25)\n{N['independent']['n']:,} nodules ({N['independent']['n_malig']:,} malignant)\n{N['independent']['n_pt']:,} participants")
     box(6.9, 0.85, 3.0, 1.1, f"Brock-linked subset\n{E['hypotheses']['H2']['n']:,} nodules\n({E['hypotheses']['H2']['n_malig']:,} malignant)")
     arr(6.5, 1.4, 6.9, 1.4)
     box(0.1, 0.85, 3.0, 1.1, f"Interpretability: LIDC-IDRI\n{ST['lidc']['n']:,} nodules, {ST['lidc']['n_pt']:,} participants\nCIRDataset: {I['cir']['n_nodules']:,} nodules")
@@ -60,13 +61,12 @@ def fig4_forest():
     for e, lab, col in ENCS:
         rows2 += [(f"{lab}, planar", DL[f"planar_{e}"], col, "o", True), (f"{lab}, rendered fixed", DL[f"fixed_{e}"], col, "s", False), (f"{lab}, rendered adaptive", DL[f"adaptive_{e}"], col, "D", False)]
     fig, axs = plt.subplots(1, 2, figsize=(6.75, 5.6), gridspec_kw=dict(wspace=0.95))
-    for ax, R_, ttl, xl, ref in ((axs[0], rows, "(a) NLST external set (nodules)", (0.68, 1.0), A["CNN"]["est"]), (axs[1], rows2, "(b) DLCS held-out cohort (participants)", (0.62, 0.9), DL["cnn"]["est"])):
+    for ax, R_, ttl, xl, ref in ((axs[0], rows, "(a) NLST independent set (nodules)", (0.68, 1.0), A["CNN"]["est"]), (axs[1], rows2, "(b) DLCS held-out cohort (participants)", (0.62, 0.9), DL["cnn"]["est"])):
         y = list(range(len(R_)))[::-1]
         for yi, (lab, d, col, mk, hollow) in zip(y, R_):
             ax.errorbar(d["est"], yi, xerr=[[d["est"] - d["ci"][0]], [d["ci"][1] - d["est"]]], fmt=mk, color=col, mfc="white" if hollow else col, ms=4.2, lw=1, capsize=0)
         ax.set_yticks(y); ax.set_yticklabels([r[0] for r in R_], fontsize=8); ax.tick_params(axis="x", labelsize=8); ax.set_xlabel(f"AUC (95% CI); axis {xl[0]:.2f}–{xl[1]:.2f}")
         ax.axvline(ref, color=MUTED, lw=0.9, ls="--", zorder=0)
-        ax.text(ref, len(R_) - 0.45, " 3D CNN", fontsize=8, color=MUTED, va="bottom", ha="left")
         ax.axhline(8.5, color=GRID, lw=0.8); ax.set_xlim(*xl); ax.set_ylim(-0.6, len(R_) - 0.1); ax.set_title(ttl, fontsize=9, loc="left", pad=14)
     save(fig, "Figure_4")
 
