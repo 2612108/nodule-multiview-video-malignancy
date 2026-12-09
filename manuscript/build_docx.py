@@ -11,6 +11,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from omml import eq_paragraph, v as V, t as T, cat, sub, sup, frac, par, nary, func, func_lim, hat
+from eqs_p6 import EQS
 H = os.path.dirname(os.path.abspath(__file__)); OUT = f"{H}/out"; os.makedirs(OUT, exist_ok=True); FONT = "Times New Roman"
 
 
@@ -120,6 +122,7 @@ def manuscript():
                 if os.path.exists(f): d.add_picture(f, width=Cm(16)); d.paragraphs[-1].paragraph_format.keep_with_next = True
                 q = para(d, fig[m.group(2)]); q.paragraph_format.line_spacing = 1.0
     d = Document(); base(d, spacing=1.0); d.styles["Normal"].paragraph_format.space_after = Pt(6); first = True; in_body = False
+    eq_i = 0
     TOP = ("Abstract", "Disclosures", "Code, Data, and Materials Availability", "Acknowledgments", "Biographies")
     for kind, x in blocks(main.split("\n")):
         if kind == "table": table(d, *x); continue
@@ -134,6 +137,7 @@ def manuscript():
             if l[3:].startswith("Disclosures"): in_body = False
             heading(d, l[3:], 1 if (l[3:] in TOP or re.match(r"^\d+ ", l[3:])) else 2); continue
         if l.startswith("### "): heading(d, l[4:], 3); continue
+        if l.strip() == "@EQ": eq_i += 1; eq_paragraph(d, EQS[eq_i - 1], str(eq_i), width_cm=16.0); continue
         para(d, l)
         if in_body: place(d, l)
     missing = [k for k in [f"T{t}" for t in tab] + [f"F{f}" for f in fig] if k not in done]

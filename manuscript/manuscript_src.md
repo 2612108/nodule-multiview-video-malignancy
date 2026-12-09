@@ -50,13 +50,25 @@ Held-out cohort. The Duke Lung Cancer Screening dataset (DLCS) [@dlcs; @dlcsds] 
 
 For every nodule, a 64×64×64-voxel block at 1 mm isotropic spacing was centered on the annotation. All models used this block and the window −1,000 to 400 Hounsfield units (HU). Thirteen rotation axes passed through the nodule center: the three scanner axes, six face diagonals and four body diagonals of a cube.
 
-Planar clips. For each axis, 16 planes containing the axis were sampled from 0° to 180° (48×48 mm, 224×224 pixels). Each clip showed the nodule turning about that axis (Supplementary Fig. S1).
+Planar clips. For each axis, 16 planes containing the axis were sampled from 0° to 180° (48×48 mm, 224×224 pixels). Let *V* be the block, **c** the nodule center, **a**~k~ the unit vector of axis *k*, and **u**~k~ and **w**~k~ two unit vectors orthogonal to **a**~k~ and to each other. Frame *j* of the clip about axis *k* is
 
-Rendered clips. The same block was rendered by path tracing with NVIDIA Clara Viz 0.4.2. For each axis, a camera orbited the nodule in 16 frames over 360°, with a key light that followed the camera (Fig. 2). The renderer used no annotation. It estimated the nodule radius from the image with a scale-normalized blob filter; we call this the renderer size estimate. Tissue outside the aerated lung was faded to air. A spherical fade also removed tissue beyond 1.5 times the estimated radius plus 3 mm, over a further 8 mm. This is a form of focus-and-context rendering [@viola04]. In the fixed zoom mode, the field of view was 48 mm, as in the planar clips. In the adaptive mode, it was 2.5 times the estimated diameter (12–60 mm), which removes most absolute size cues. Frames were saved as JPEG (quality 92). The renderer settings were fixed before any rendered NLST score was computed. Details are in Supplementary Sec. S2.
+@EQ
+
+where *s* and *t* run from −24 to 24 mm and *V* is sampled by trilinear interpolation. Each clip showed the nodule turning about that axis (Supplementary Fig. S1).
+
+Rendered clips. Both renderers used here follow the emission–absorption model of a volume. Along a camera ray with samples *i* = 1, …, *N* at spacing Δ, the pixel value is
+
+@EQ
+
+where *h*~i~ is the HU value of sample *i*, σ(·) the opacity of the transfer function and *c*~i~ the shaded sample color. Path tracing estimates the same medium by Monte Carlo sampling with shadows and scattering; the single-pass ray caster of amendment A7 evaluates Eq. (2) directly. The block was rendered by path tracing with NVIDIA Clara Viz 0.4.2. For each axis, a camera orbited the nodule in 16 frames over 360°, with a key light that followed the camera (Fig. 2). The renderer used no annotation. It estimated the nodule radius from the image with a scale-normalized blob filter; we call this the renderer size estimate. Tissue outside the aerated lung was faded to air. A spherical fade also removed tissue beyond 1.5 times the estimated radius plus 3 mm, over a further 8 mm. This is a form of focus-and-context rendering [@viola04]. In the fixed zoom mode, the field of view was 48 mm, as in the planar clips. In the adaptive mode, it was 2.5 times the estimated diameter (12–60 mm), which removes most absolute size cues. Frames were saved as JPEG (quality 92). The renderer settings were fixed before any rendered NLST score was computed. Details are in Supplementary Sec. S2.
 
 ### 2.4 Encoders and probe
 
-Three encoders were used frozen: VideoMAE-base [@videomae] (768-dimensional mean token), V-JEPA 2 ViT-L [@vjepa2] (1,024 dimensions) and VideoMAE v2 ViT-B [@videomaev2] (768 dimensions). Each clip gave one feature vector. The primary model, V3, averaged the 13 clip features of a nodule and fed them to a standardized logistic regression with class weighting. Its regularization was chosen by inner participant-level cross-validation within each training fold. Planar and rendered V3 had the same form, so the only difference was the clip. For the NLST and DLCS sets, the five fold models were averaged. The original protocol also tested an axial-only clip (V1) and a learned weighting of the 13 axes (V4); these are reported in the Supplementary material.
+Three encoders were used frozen: VideoMAE-base [@videomae] (768-dimensional mean token), V-JEPA 2 ViT-L [@vjepa2] (1,024 dimensions) and VideoMAE v2 ViT-B [@videomaev2] (768 dimensions). Each clip gave one feature vector. The primary model, V3, averaged the 13 clip features of a nodule and fed them to a standardized logistic regression with class weighting. Its regularization was chosen by inner participant-level cross-validation within each training fold. For nodule *n* with clips *x*~n,k~ and encoder *f*, the probe is
+
+@EQ
+
+where *ẑ*~n~ is the standardized mean feature, *y*~n~ ∈ {0, 1} the label, ℓ the log loss, ω~y~ the inverse class frequency weight and *C* the inverse regularization strength. Planar and rendered V3 had the same form, so the only difference was the clip. For the NLST and DLCS sets, the five fold models were averaged. The original protocol also tested an axial-only clip (V1) and a learned weighting of the 13 axes (V4); these are reported in the Supplementary material.
 
 ### 2.5 Comparators
 
@@ -64,7 +76,11 @@ There were four comparators. The first was a residual 3D convolutional neural ne
 
 ### 2.6 Analyses
 
-Rendered versus planar in NLST (A3, exploratory). For each encoder and zoom mode, the area under the receiver operating characteristic curve (AUC) of rendered V3 was compared with that of planar V3. This gave six contrasts, with Holm correction [@holm].
+Rendered versus planar in NLST (A3, exploratory). For each encoder and zoom mode, the area under the receiver operating characteristic curve (AUC) of rendered V3 was compared with that of planar V3. For each contrast, the difference was
+
+@EQ
+
+where *s*^R^ and *s*^P^ are the rendered and planar V3 scores, *P* and *N* are the sets of malignant and benign nodules (or, in DLCS, participants with and without cancer), and *n*~P~ and *n*~N~ are their sizes. This gave six contrasts, with Holm correction [@holm].
 
 Size and ablations (A4 and A5, prespecified). In NLST, logistic models with the log annotated diameter alone, and with the log diameter plus a V3 score, were fitted on participant-level folds. The added discrimination was the difference in out-of-fold AUC. Five ablations, with VideoMAE-base and fixed zoom, changed one element at a time. Two were applied to planar clips: JPEG compression and the renderer's spherical fade. Three were applied to rendered clips: no key light or surface shading, a 180° orbit and no fade. Each ablated arm was compared with its own reference in LUNA25 cross-validation and in NLST.
 
