@@ -40,15 +40,15 @@ def fig1():
     arr(6.8, 1.4, 7.2, 1.4)
     box(0.1, 0.85, 3.0, 1.1, f"Interpretability: LIDC-IDRI\n{ST['lidc']['n']:,} nodules, {ST['lidc']['n_pt']:,} participants\nCIRDataset: {I['cir']['n_nodules']:,} nodules")
     DL_ = J("dlcs_heldout.json"); RV_ = J("review_p6.json")["excluded"]
-    box(0.1, -1.1, 3.0, 1.4, f"Held-out test: DLCS (Duke)\n{DL_['n_nodules']:,} nodules\n{DL_['n_participants']:,} participants\n{DL_['n_cancer_participants']:,} with cancer")
-    SN = DL_["single_nodule_participants"]; arr(3.1, -0.4, 3.8, -0.4)
-    box(3.8, -0.95, 3.0, 1.1, f"Sensitivity subset: one nodule\n{SN['n']:,} participants\n({SN['n_malig']:,} with cancer)\nlabel applies to the nodule")
+    box(3.8, -1.1, 3.0, 1.4, f"Held-out test: DLCS (Duke)\n{DL_['n_nodules']:,} nodules\n{DL_['n_participants']:,} participants\n{DL_['n_cancer_participants']:,} with cancer")
+    SN = DL_["single_nodule_participants"]; arr(6.8, -0.4, 7.2, -0.4)
+    box(7.2, -1.1, 3.0, 1.4, f"Sensitivity subset: one nodule\n{SN['n']:,} participants\n({SN['n_malig']:,} with cancer)\nlabel applies to the nodule")
     # models trained on LUNA25 are applied (frozen) to every evaluation set: trunk in the gap between the columns
-    ax.plot([1.6, 1.6, 3.45, 3.45], [4.6, 4.35, 4.35, 0.58], color=INK, lw=0.7)
+    ax.plot([1.6, 1.6, 3.45, 3.45], [4.6, 4.35, 4.35, -0.4], color=INK, lw=0.7)
     ax.text(3.38, 3.3, "trained models applied", rotation=90, fontsize=6, ha="right", va="center", color=INK)
     arr(3.45, 1.4, 3.8, 1.4)  # -> NLST independent set
     ax.plot([3.45, 1.6], [2.25, 2.25], color=INK, lw=0.7); arr(1.6, 2.25, 1.6, 1.95)  # -> LIDC-IDRI (enters from the top)
-    ax.plot([3.45, 1.6], [0.58, 0.58], color=INK, lw=0.7); arr(1.6, 0.58, 1.6, 0.3)  # -> DLCS (enters from the top)
+    arr(3.45, -0.4, 3.8, -0.4)  # -> DLCS (enters from the left)
     ax.text(7.25, 3.75, f"({RV_['independent']:,} in participants not in LUNA25,\n{RV_['total'] - RV_['independent']:,} in LUNA25 participants)", fontsize=6, va="top", color=INK)
     save(fig, "Figure_1")
 
