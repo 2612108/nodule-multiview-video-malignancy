@@ -21,29 +21,33 @@ def save(fig, name):
 
 # Figure 1: participant/nodule flow
 def fig1():
-    fig, ax = plt.subplots(figsize=(7.0, 5.0)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(-1.2, 6)
+    fig, ax = plt.subplots(figsize=(7.0, 5.0)); ax.axis("off"); ax.set_xlim(0, 10.3); ax.set_ylim(-1.2, 6)
     def box(x, y, w, h, t):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08", fc="white", ec=INK, lw=0.8))
         ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=7, color=INK)
     def arr(x1, y1, x2, y2): ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="-|>", lw=0.7, color=INK))
     L, N = ST["luna25"], E["sets"]
     box(0.1, 4.6, 3.0, 1.1, f"Development: LUNA25\n{L['n']:,} nodules ({L['n_malig']:,} malignant)\n{L['n_pt']:,} participants\n5-fold participant-level CV")
-    box(3.5, 4.6, 3.0, 1.1, f"NLST expert annotations\n{ST['nlst_all_lesions']:,} lesions")
-    arr(5.0, 4.6, 5.0, 3.85)
-    box(6.9, 3.85, 3.0, 0.75, f"Excluded: no reference standard\n{ST['nlst_unlabelled']:,} lesions")
-    arr(5.0, 4.2, 6.9, 4.2)
-    box(3.5, 2.75, 3.0, 1.1, f"Labeled lesions\n{N['all']['n']:,} nodules ({N['all']['n_malig']:,} malignant)\n{N['all']['n_pt']:,} participants")
-    arr(5.0, 2.75, 5.0, 1.95); arr(5.0, 2.35, 6.9, 2.35)
-    box(6.9, 2.0, 3.0, 0.75, f"Excluded: participant in LUNA25\n{N['all']['n_pt'] - N['independent']['n_pt']:,} participants, {N['all']['n'] - N['independent']['n']:,} nodules")
-    box(3.5, 0.85, 3.0, 1.1, f"NLST independent set\n(participants not in LUNA25)\n{N['independent']['n']:,} nodules ({N['independent']['n_malig']:,} malignant)\n{N['independent']['n_pt']:,} participants")
-    box(6.9, 0.85, 3.0, 1.1, f"Brock-linked subset\n{E['hypotheses']['H2']['n']:,} nodules\n({E['hypotheses']['H2']['n_malig']:,} malignant)")
-    arr(6.5, 1.4, 6.9, 1.4)
+    box(3.8, 4.6, 3.0, 1.1, f"NLST expert annotations\n{ST['nlst_all_lesions']:,} lesions")
+    arr(5.3, 4.6, 5.3, 3.85)
+    box(7.2, 3.85, 3.0, 0.75, f"Excluded: no reference standard\n{ST['nlst_unlabelled']:,} lesions")
+    arr(5.3, 4.2, 7.2, 4.2)
+    box(3.8, 2.75, 3.0, 1.1, f"Labeled lesions\n{N['all']['n']:,} nodules ({N['all']['n_malig']:,} malignant)\n{N['all']['n_pt']:,} participants")
+    arr(5.3, 2.75, 5.3, 1.95); arr(5.3, 2.35, 7.2, 2.35)
+    box(7.2, 2.0, 3.0, 0.75, f"Excluded: participant in LUNA25\n{N['all']['n_pt'] - N['independent']['n_pt']:,} participants, {N['all']['n'] - N['independent']['n']:,} nodules")
+    box(3.8, 0.85, 3.0, 1.1, f"NLST independent set\n(participants not in LUNA25)\n{N['independent']['n']:,} nodules ({N['independent']['n_malig']:,} malignant)\n{N['independent']['n_pt']:,} participants")
+    box(7.2, 0.85, 3.0, 1.1, f"Brock-linked subset\n{E['hypotheses']['H2']['n']:,} nodules\n({E['hypotheses']['H2']['n_malig']:,} malignant)")
+    arr(6.8, 1.4, 7.2, 1.4)
     box(0.1, 0.85, 3.0, 1.1, f"Interpretability: LIDC-IDRI\n{ST['lidc']['n']:,} nodules, {ST['lidc']['n_pt']:,} participants\nCIRDataset: {I['cir']['n_nodules']:,} nodules")
     DL_ = J("dlcs_heldout.json"); RV_ = J("review_p6.json")["excluded"]
     box(0.1, -1.1, 3.0, 1.4, f"Held-out test: DLCS (Duke)\n{DL_['n_nodules']:,} nodules\n{DL_['n_participants']:,} participants\n{DL_['n_cancer_participants']:,} with cancer")
-    SN = DL_["single_nodule_participants"]; arr(3.1, -0.4, 3.5, -0.4)
-    box(3.5, -0.95, 3.0, 1.1, f"Sensitivity subset: one nodule\n{SN['n']:,} participants\n({SN['n_malig']:,} with cancer)\nlabel applies to the nodule")
-    ax.text(6.95, 3.75, f"({RV_['independent']:,} in participants not in LUNA25,\n{RV_['total'] - RV_['independent']:,} in LUNA25 participants)", fontsize=6, va="top", color=INK)
+    SN = DL_["single_nodule_participants"]; arr(3.1, -0.4, 3.8, -0.4)
+    box(3.8, -0.95, 3.0, 1.1, f"Sensitivity subset: one nodule\n{SN['n']:,} participants\n({SN['n_malig']:,} with cancer)\nlabel applies to the nodule")
+    # models trained on LUNA25 are applied (frozen) to every evaluation set: trunk in the gap between the columns
+    ax.plot([1.6, 1.6, 3.45, 3.45], [4.6, 4.35, 4.35, 0.1], color=INK, lw=0.7)
+    ax.text(3.38, 3.0, "trained models applied", rotation=90, fontsize=6, ha="right", va="center", color=INK)
+    arr(3.45, 1.4, 3.8, 1.4); arr(3.45, 1.4, 3.1, 1.4); arr(3.45, 0.1, 3.1, 0.1)
+    ax.text(7.25, 3.75, f"({RV_['independent']:,} in participants not in LUNA25,\n{RV_['total'] - RV_['independent']:,} in LUNA25 participants)", fontsize=6, va="top", color=INK)
     save(fig, "Figure_1")
 
 
