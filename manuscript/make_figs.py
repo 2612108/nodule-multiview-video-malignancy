@@ -25,7 +25,7 @@ def fig1():
     def box(x, y, w, h, t):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08", fc="white", ec=INK, lw=0.8))
         ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=7, color=INK)
-    def arr(x1, y1, x2, y2): ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="-|>", lw=0.7, color=INK))
+    def arr(x1, y1, x2, y2): ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="-|>", lw=0.7, color=INK, shrinkA=0, shrinkB=0))
     L, N = ST["luna25"], E["sets"]
     box(0.1, 4.6, 3.0, 1.1, f"Development: LUNA25\n{L['n']:,} nodules ({L['n_malig']:,} malignant)\n{L['n_pt']:,} participants\n5-fold participant-level CV")
     box(3.8, 4.6, 3.0, 1.1, f"NLST expert annotations\n{ST['nlst_all_lesions']:,} lesions")
@@ -44,9 +44,11 @@ def fig1():
     SN = DL_["single_nodule_participants"]; arr(3.1, -0.4, 3.8, -0.4)
     box(3.8, -0.95, 3.0, 1.1, f"Sensitivity subset: one nodule\n{SN['n']:,} participants\n({SN['n_malig']:,} with cancer)\nlabel applies to the nodule")
     # models trained on LUNA25 are applied (frozen) to every evaluation set: trunk in the gap between the columns
-    ax.plot([1.6, 1.6, 3.45, 3.45], [4.6, 4.35, 4.35, 0.1], color=INK, lw=0.7)
-    ax.text(3.38, 3.0, "trained models applied", rotation=90, fontsize=6, ha="right", va="center", color=INK)
-    arr(3.45, 1.4, 3.8, 1.4); arr(3.45, 1.4, 3.1, 1.4); arr(3.45, 0.1, 3.1, 0.1)
+    ax.plot([1.6, 1.6, 3.45, 3.45], [4.6, 4.35, 4.35, 0.58], color=INK, lw=0.7)
+    ax.text(3.38, 3.3, "trained models applied", rotation=90, fontsize=6, ha="right", va="center", color=INK)
+    arr(3.45, 1.4, 3.8, 1.4)  # -> NLST independent set
+    ax.plot([3.45, 1.6], [2.25, 2.25], color=INK, lw=0.7); arr(1.6, 2.25, 1.6, 1.95)  # -> LIDC-IDRI (enters from the top)
+    ax.plot([3.45, 1.6], [0.58, 0.58], color=INK, lw=0.7); arr(1.6, 0.58, 1.6, 0.3)  # -> DLCS (enters from the top)
     ax.text(7.25, 3.75, f"({RV_['independent']:,} in participants not in LUNA25,\n{RV_['total'] - RV_['independent']:,} in LUNA25 participants)", fontsize=6, va="top", color=INK)
     save(fig, "Figure_1")
 
